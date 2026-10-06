@@ -4567,7 +4567,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
             sPicTable_Sandygast,
             SIZE_32x32,
             SHADOW_SIZE_M,
-            TRACKS_NONE,
+            TRACKS_NONE_WITH_GROUND_EFFECTS,
             sAnimTable_Following_Asym,
             gOverworldPalette_Sandygast,
             gShinyOverworldPalette_Sandygast
@@ -4639,7 +4639,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
             sPicTable_Palossand,
             SIZE_32x32,
             SHADOW_SIZE_M,
-            TRACKS_NONE,
+            TRACKS_NONE_WITH_GROUND_EFFECTS,
             sAnimTable_Following,
             gOverworldPalette_Palossand,
             gShinyOverworldPalette_Palossand

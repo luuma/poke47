@@ -1638,14 +1638,12 @@ static const struct SpriteFrameImage sPicTable_QuagsireF[] = {
     overworld_ascending_frames(gObjectEventPic_QuagsireF, 4, 4),
 };
 #endif //P_GENDER_DIFFERENCES
-#if P_PALDEAN_FORMS
 static const struct SpriteFrameImage sPicTable_WooperPaldea[] = {
     overworld_ascending_frames(gObjectEventPic_WooperPaldea, 4, 4),
 };
 static const struct SpriteFrameImage sPicTable_Clodsire[] = {
     overworld_ascending_frames(gObjectEventPic_Clodsire, 4, 4),
 };
-#endif //P_PALDEAN_FORMS
 #endif //P_FAMILY_WOOPER
 
 #if P_FAMILY_MURKROW

@@ -702,9 +702,7 @@ static const u16 sAmpharosFormSpeciesIdTable[] = {
 #if P_FAMILY_WOOPER
 static const u16 sWooperFormSpeciesIdTable[] = {
     SPECIES_WOOPER,
-#if P_PALDEAN_FORMS
     SPECIES_WOOPER_PALDEA,
-#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_WOOPER

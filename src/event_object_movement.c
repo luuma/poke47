@@ -164,6 +164,7 @@ static u8 GetReflectionTypeByMetatileBehavior(u32);
 static void InitObjectPriorityByElevation(struct Sprite *, u8);
 static void ObjectEventUpdateSubpriority(struct ObjectEvent *, struct Sprite *);
 static void DoTracksGroundEffect_None(struct ObjectEvent *, struct Sprite *, u8);
+static void DoTracksGroundEffect_Unused(struct ObjectEvent *, struct Sprite *, u8);
 static void DoTracksGroundEffect_Footprints(struct ObjectEvent *, struct Sprite *, u8);
 static void DoTracksGroundEffect_FootprintsBug(struct ObjectEvent*, struct Sprite*, u8);
 static void DoTracksGroundEffect_FootprintsSpot(struct ObjectEvent*, struct Sprite*, u8);
@@ -1622,11 +1623,11 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
         y = template->y + MAP_OFFSET;
     }
     objectEvent->active = TRUE;
-    objectEvent->triggerGroundEffectsOnMove = TRUE;
+    objectEvent->triggerGroundEffectsOnMove = (template->localId != LOCALID_CAMERA);
+
     objectEvent->graphicsId = template->graphicsId;
     SetObjectEventDynamicGraphicsId(objectEvent);
-
-// doesn't fix here
+    objectEvent->disableFloorGroundEffects = (GetObjectEventGraphicsInfo(objectEvent->graphicsId)->tracks == TRACKS_NONE);
     if (IS_OW_MON_OBJ(objectEvent))
     {
         if (template->script && template->script[0] == 0x7d)
@@ -2266,6 +2267,7 @@ static void FollowerSetGraphics(struct ObjectEvent *objEvent, enum Species speci
     const struct ObjectEventGraphicsInfo *graphicsInfo = SpeciesToGraphicsInfo(species, shiny, female);
     ObjectEventSetGraphics(objEvent, graphicsInfo);
     objEvent->graphicsId = GetGraphicsIdForMon(species, shiny, female);
+    objEvent->disableFloorGroundEffects = (GetObjectEventGraphicsInfo(objEvent->graphicsId)->tracks == TRACKS_NONE);
     if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC) // Use palette from species palette table
     {
         struct Sprite *sprite = &gSprites[objEvent->spriteId];
@@ -2305,6 +2307,7 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     sprite->anims = graphicsInfo->anims;
     sprite->subspriteTables = graphicsInfo->subspriteTables;
     objEvent->inanimate = graphicsInfo->inanimate;
+    objEvent->disableFloorGroundEffects = (GetObjectEventGraphicsInfo(objEvent->graphicsId)->tracks == TRACKS_NONE);
     sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
     sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
 
@@ -10448,13 +10451,14 @@ void GroundEffect_FlowingWater(struct ObjectEvent *objEvent, struct Sprite *spri
     StartFieldEffectForObjectEvent(FLDEFF_FEET_IN_FLOWING_WATER, objEvent);
 }
 
-static void (*const sGroundEffectTracksFuncs[])(struct ObjectEvent *objEvent, struct Sprite *sprite, u8 isDeepSand) = {
-    [TRACKS_NONE] = DoTracksGroundEffect_None,
+static void (*const sGroundEffectTracksFuncs[])(struct ObjectEvent *objEvent, struct Sprite *sprite, bool8 isDeepSand) = {
+    [TRACKS_NONE] = DoTracksGroundEffect_Unused,// This is no longer called.
     [TRACKS_FOOT] = DoTracksGroundEffect_Footprints,
     [TRACKS_BIKE_TIRE] = DoTracksGroundEffect_BikeTireTracks,
     [TRACKS_SLITHER] = DoTracksGroundEffect_SlitherTracks,
     [TRACKS_SPOT] = DoTracksGroundEffect_FootprintsSpot,
     [TRACKS_BUG] = DoTracksGroundEffect_FootprintsBug,
+    [TRACKS_NONE_WITH_GROUND_EFFECTS] = DoTracksGroundEffect_None,
 };
 
 void GroundEffect_SandTracks(struct ObjectEvent *objEvent, struct Sprite *sprite)
@@ -10479,7 +10483,13 @@ static void DoTracksGroundEffect_None(struct ObjectEvent *objEvent, struct Sprit
 {
 }
 
-static void DoTracksGroundEffect_Footprints(struct ObjectEvent *objEvent, struct Sprite *sprite, u8 isDeepSand)
+static void DoTracksGroundEffect_Unused(struct ObjectEvent *objEvent, struct Sprite *sprite, bool8 isDeepSand)
+{
+    errorf("Unused. Ordinarily TRACKS_NONE should already have filtered out all ground effects in FilterOutFloorGroundEffects");
+}
+
+
+static void DoTracksGroundEffect_Footprints(struct ObjectEvent *objEvent, struct Sprite *sprite, bool8 isDeepSand)
 {
     // First half-word is a Field Effect script id. (gFieldEffectScriptPointers)
     u16 sandFootprints_FieldEffectData[3] = {
@@ -10774,21 +10784,19 @@ void filters_out_some_ground_effects(struct ObjectEvent *objEvent, u32 *flags)
     }
 }
 
-void filters_out_tracks_none_ground_effects(struct ObjectEvent *objEvent, u32 *flags)
+void FilterOutFloorGroundEffects(struct ObjectEvent *objEvent, u32 *flags)
 {
-    const struct ObjectEventGraphicsInfo *info = GetObjectEventGraphicsInfo(objEvent->graphicsId);
-    if (info->tracks == TRACKS_NONE)
+    if (objEvent->disableFloorGroundEffects)
     {
         objEvent->inShortGrass = 0;
         objEvent->inSandPile = 0;
         objEvent->inShallowFlowingWater = 0;
         *flags &= (GROUND_EFFECT_FLAG_LONG_GRASS_ON_SPAWN 
-| GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE 
-| GROUND_EFFECT_FLAG_HOT_SPRINGS 
-| GROUND_EFFECT_FLAG_SEAWEED);// keep only these
+            | GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE 
+            | GROUND_EFFECT_FLAG_HOT_SPRINGS 
+            | GROUND_EFFECT_FLAG_SEAWEED);// keep only the flags listed here
     }
 }
-
 
 void FilterOutStepOnPuddleGroundEffectIfJumping(struct ObjectEvent *objEvent, u32 *flags)
 {
@@ -10800,7 +10808,7 @@ static void DoGroundEffects_OnSpawn(struct ObjectEvent *objEvent, struct Sprite 
 {
     u32 flags;
 
-    if (objEvent->triggerGroundEffectsOnMove && objEvent->localId != OBJ_EVENT_ID_CAMERA)
+    if (objEvent->triggerGroundEffectsOnMove)
     {
         flags = 0;
         if (OW_LARGE_OW_SUPPORT && !sprite->oam.affineMode)
@@ -10808,6 +10816,7 @@ static void DoGroundEffects_OnSpawn(struct ObjectEvent *objEvent, struct Sprite 
         UpdateObjectEventElevationAndPriority(objEvent, sprite);
         GetAllGroundEffectFlags_OnSpawn(objEvent, &flags);
         SetObjectEventSpriteOamTableForLongGrass(objEvent, sprite);
+        FilterOutFloorGroundEffects(objEvent, &flags);
         DoFlaggedGroundEffects(objEvent, sprite, flags);
         objEvent->triggerGroundEffectsOnMove = FALSE;
         objEvent->disableCoveringGroundEffects = 0;
@@ -10818,7 +10827,7 @@ static void DoGroundEffects_OnBeginStep(struct ObjectEvent *objEvent, struct Spr
 {
     u32 flags;
 
-    if (objEvent->triggerGroundEffectsOnMove && objEvent->localId != OBJ_EVENT_ID_CAMERA)
+    if (objEvent->triggerGroundEffectsOnMove)
     {
         flags = 0;
         if (OW_LARGE_OW_SUPPORT && !sprite->oam.affineMode)
@@ -10827,7 +10836,7 @@ static void DoGroundEffects_OnBeginStep(struct ObjectEvent *objEvent, struct Spr
         GetAllGroundEffectFlags_OnBeginStep(objEvent, &flags);
         SetObjectEventSpriteOamTableForLongGrass(objEvent, sprite);
         filters_out_some_ground_effects(objEvent, &flags);
-        filters_out_tracks_none_ground_effects(objEvent, &flags);
+        FilterOutFloorGroundEffects(objEvent, &flags);
         DoFlaggedGroundEffects(objEvent, sprite, flags);
         objEvent->triggerGroundEffectsOnMove = FALSE;
         objEvent->disableCoveringGroundEffects = 0;
@@ -10838,14 +10847,14 @@ static void DoGroundEffects_OnFinishStep(struct ObjectEvent *objEvent, struct Sp
 {
     u32 flags;
 
-    if (objEvent->triggerGroundEffectsOnStop && objEvent->localId != OBJ_EVENT_ID_CAMERA)
+    if (objEvent->triggerGroundEffectsOnStop)
     {
         flags = 0;
         UpdateObjectEventElevationAndPriority(objEvent, sprite);
         GetAllGroundEffectFlags_OnFinishStep(objEvent, &flags);
         SetObjectEventSpriteOamTableForLongGrass(objEvent, sprite);
         FilterOutStepOnPuddleGroundEffectIfJumping(objEvent, &flags);
-        filters_out_tracks_none_ground_effects(objEvent, &flags);
+        FilterOutFloorGroundEffects(objEvent, &flags);
         DoFlaggedGroundEffects(objEvent, sprite, flags);
         if (ObjectEventDoNPCTriggers(objEvent))///////////////////// new junk in the main loop. I want this happening when not triggeronstop
             DoNPCTriggers(objEvent);

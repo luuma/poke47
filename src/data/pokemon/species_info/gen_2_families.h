@@ -3757,7 +3757,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .teachableLearnset = sQuagsireTeachableLearnset,
     },
 
-#if P_PALDEAN_FORMS
     [SPECIES_WOOPER_PALDEA] =
     {
         .baseHP        = 55,
@@ -3891,7 +3890,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .levelUpLearnset = sClodsireLevelUpLearnset,
         .teachableLearnset = sClodsireTeachableLearnset,
     },
-#endif //P_PALDEAN_FORMS
 #endif //P_FAMILY_WOOPER
 
 #if P_FAMILY_MURKROW

@@ -572,9 +572,7 @@ gCryTable::
 .if P_FAMILY_WOOPER == TRUE
 	cry Cry_Wooper
 	cry Cry_Quagsire
-.if P_PALDEAN_FORMS == TRUE
 	cry Cry_Clodsire
-.endif @ P_PALDEAN_FORMS
 .endif @ P_FAMILY_WOOPER
 .if P_FAMILY_MURKROW == TRUE
 	cry Cry_Murkrow
@@ -3126,9 +3124,7 @@ gCryTable_Reverse::
 .if P_FAMILY_WOOPER == TRUE
 	cry_reverse Cry_Wooper
 	cry_reverse Cry_Quagsire
-.if P_PALDEAN_FORMS == TRUE
 	cry_reverse Cry_Clodsire
-.endif @ P_PALDEAN_FORMS
 .endif @ P_FAMILY_WOOPER
 .if P_FAMILY_MURKROW == TRUE
 	cry_reverse Cry_Murkrow

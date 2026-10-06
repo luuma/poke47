@@ -7117,7 +7117,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             sPicTable_Dugtrio,
             SIZE_32x32,
             SHADOW_SIZE_M,
-            TRACKS_BIKE_TIRE,
+            TRACKS_NONE_WITH_GROUND_EFFECTS,
             sAnimTable_Following,
             gOverworldPalette_Dugtrio,
             gShinyOverworldPalette_Dugtrio
@@ -7275,7 +7275,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             sPicTable_DugtrioAlola,
             SIZE_32x32,
             SHADOW_SIZE_M,
-            TRACKS_BIKE_TIRE,
+            TRACKS_NONE_WITH_GROUND_EFFECTS,
             sAnimTable_Following_Asym,
             gOverworldPalette_DugtrioAlola,
             gShinyOverworldPalette_DugtrioAlola

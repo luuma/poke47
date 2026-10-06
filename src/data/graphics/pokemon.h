@@ -7818,7 +7818,6 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_GENDER_DIFFERENCES
 
-#if P_PALDEAN_FORMS
     const u32 gMonFrontPic_WooperPaldea[] = INCGFX_U32("graphics/pokemon/wooper/paldea/front.png", ".4bpp.smol");
     const u16 gMonPalette_WooperPaldea[] = INCGFX_U16("graphics/pokemon/wooper/paldea/normal.pal", ".gbapal");
     const u32 gMonBackPic_WooperPaldea[] = INCGFX_U32("graphics/pokemon/wooper/paldea/back.png", ".4bpp.smol");
@@ -7847,7 +7846,6 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Clodsire[] = INCGFX_U16("graphics/pokemon/clodsire/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
-#endif //P_PALDEAN_FORMS
 #endif //P_FAMILY_WOOPER
 
 #if P_FAMILY_MURKROW

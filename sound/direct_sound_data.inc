@@ -2247,14 +2247,12 @@ Cry_Quagsire::
 	.incbin "sound/direct_sound_samples/cries/quagsire.bin"
 .endif
 
-.if P_PALDEAN_FORMS == TRUE
 	.align 2
 Cry_Clodsire::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/clodsire.bin"
 .endif
 
-.endif @ P_PALDEAN_FORMS
 .endif @ P_FAMILY_WOOPER
 
 .if P_FAMILY_MURKROW == TRUE
