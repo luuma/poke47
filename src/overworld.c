@@ -878,6 +878,136 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
     return SetDiveWarp(CONNECTION_DIVE, x, y);
 }
 
+
+static const u8 outdoorHoennLevels[] = {
+    0,
+    0,
+    0,
+    10,//RUSTBORO
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,//LITTLEROOT
+    0,//OLDALE
+    0,
+    0,
+    0,
+    0,
+    37,//PACIFIDLOG
+    0,
+    0,
+    7,//103
+    9,//104
+    0,
+    14,//106
+    14,
+    0,
+    0,
+    19,//110
+    20,//111
+    24,//112
+    24,//113
+    25,//114
+    0,//115
+    13,//116
+    20,//117
+    20,//118
+    29,//119
+    30,//120
+    31,//121
+    0,//122
+    32,//123
+    0,//124
+    34,//125
+    34,//126
+    34,//127
+    34,//128
+    35,//129
+    36,//130
+    36,//131
+    37,//132
+    38,//133
+    0,//134
+    39,
+    39,
+    39,
+    39,
+    39,
+    39,
+    39,//DIVES
+    14,//BEACH
+    39,//DIVES
+    0,//135
+    27,//136
+    0,//137
+    0,//100
+    0,//137
+    0,//137
+    0,//137
+    0,//137
+    0,//137
+    0,//137
+    0,//137
+};
+
+
+
+void LevelToRoute(u8 mapGroup, u8 mapNum)
+{
+    if (mapGroup == 0)
+        levelEverthingTo(outdoorHoennLevels[mapNum]);
+    else if (mapGroup == MAP_GROUP(MAP_SKY_PILLAR_OUTSIDE))
+    {
+        if (mapNum == MAP_NUM(MAP_GRANITE_CAVE_B1F) )
+            levelEverthingTo(15);
+        else if (mapNum == MAP_NUM(MAP_GRANITE_CAVE_B2F) )
+            levelEverthingTo(17);
+        else if (mapNum == MAP_NUM(MAP_MAGMA_HIDEOUT_1F) )
+            levelEverthingTo(33);
+        else if (mapNum == MAP_NUM(MAP_MAGMA_HIDEOUT_4F) )
+            levelEverthingTo(34);
+        else if (mapNum == MAP_NUM(MAP_SKY_PILLAR_OUTSIDE) )
+            levelEverthingTo(39);
+        else if (mapNum == MAP_NUM(MAP_VICTORY_ROAD_1F) )
+            levelEverthingTo(43);
+        else if (mapNum == MAP_NUM(MAP_VICTORY_ROAD_B1F) )
+            levelEverthingTo(45);
+        else if (mapNum == MAP_NUM(MAP_VICTORY_ROAD_B2F) )
+            levelEverthingTo(47);
+    }
+    else if (mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM) && mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM) )
+        levelEverthingTo(13);
+    else if (mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM) && mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM) )
+        levelEverthingTo(17);// GO TO GRANITE CAVE YOU FUCK
+    else if (mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM) && mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM) )
+        levelEverthingTo(23);
+    else if (mapGroup == MAP_GROUP(MAP_LAVARIDGE_TOWN_GYM) && mapNum == MAP_NUM(MAP_LAVARIDGE_TOWN_GYM) )
+        levelEverthingTo(26);
+    else if (mapGroup == MAP_GROUP(MAP_PETALBURG_CITY_GYM) && mapNum == MAP_NUM(MAP_PETALBURG_CITY_GYM) )
+        levelEverthingTo(28);
+    else if (mapGroup == MAP_GROUP(MAP_FORTREE_CITY_GYM) && mapNum == MAP_NUM(MAP_FORTREE_CITY_GYM) )
+        levelEverthingTo(30);
+    else if (mapGroup == MAP_GROUP(MAP_MOSSDEEP_CITY_GYM) && mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_GYM) )
+        levelEverthingTo(38); // explore the ocean you disgraceful bastard!
+    else if (mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY_GYM) && mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY_GYM) )
+        levelEverthingTo(40);
+    else if (mapGroup == MAP_GROUP(MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM))
+    {
+        if (mapNum == MAP_NUM(MAP_EVER_GRANDE_CITY_HALL5)
+            levelEverthingTo(49);
+        else if (mapNum == MAP_NUM(MAP_EVER_GRANDE_CITY_HALL1)
+            levelEverthingTo(49);
+        else if (mapNum == MAP_NUM(MAP_EVER_GRANDE_CITY_HALL2)
+            levelEverthingTo(50);
+        else if (mapNum == MAP_NUM(MAP_EVER_GRANDE_CITY_HALL3)
+            levelEverthingTo(51);
+        else if (mapNum == MAP_NUM(MAP_EVER_GRANDE_CITY_HALL4)
+            levelEverthingTo(52);
+    }
+}
+
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
@@ -885,6 +1015,9 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     // Dont transition map music between BF Outside West/East
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
         TransitionMapMusic();
+    if (mapGroup <= MAP_GROUP(MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM) && )
+           LevelToRoute(mapGroup, mapNum);
+        LevelToGym();
 
     ApplyCurrentWarp();
     LoadCurrentMapData();

@@ -9,10 +9,10 @@
         "pxPerBeat": 32,
         "scrollPx": 0,
         "scrollY": 481,
-        "selectedTrack": 0,
+        "selectedTrack": 4,
         "splitter": [
-            500,
-            0,
+            438,
+            56,
             332
         ],
         "tempoLane": false

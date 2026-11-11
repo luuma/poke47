@@ -1,6 +1,7 @@
 {
     "view": {
         "editCursorTick": 0,
+        "eventList": false,
         "gridMinDenom": 0,
         "gridTriplet": false,
         "keyHeight": 11,
@@ -8,10 +9,12 @@
         "pxPerBeat": 32,
         "scrollPx": 0,
         "scrollY": 393,
-        "selectedTrack": 0,
+        "selectedTrack": 4,
         "splitter": [
-            512,
-            332
-        ]
+            636,
+            56,
+            124
+        ],
+        "tempoLane": false
     }
 }

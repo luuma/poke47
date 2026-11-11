@@ -17,7 +17,7 @@
 #endif
 
 // Shared Move Description entries
-
+f
 const u8 gNotDoneYetDescription[] = _(
     "This move can't be used. Its\n"
     "effect is in development.");
@@ -14512,7 +14512,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Techno Blast"),
         .description = COMPOUND_STRING(
             "The type varies with the\n"
-            "kind of Drive held."),
+            "Type-boosting Item held."),
         .effect = EFFECT_CHANGE_TYPE_ON_ITEM,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 120 : 85,
         .type = TYPE_NORMAL,

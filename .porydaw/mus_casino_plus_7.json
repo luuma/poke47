@@ -7,12 +7,12 @@
         "keyHeight": 4,
         "laneHeight": 48,
         "pxPerBeat": 4.788223644431644,
-        "scrollPx": 299.3617136752255,
+        "scrollPx": -121,
         "scrollY": 3,
         "selectedTrack": 1,
         "splitter": [
-            500,
-            0,
+            438,
+            56,
             332
         ],
         "tempoLane": false

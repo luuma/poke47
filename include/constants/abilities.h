@@ -361,7 +361,8 @@ enum __attribute__((packed)) Ability
     ABILITY_ARMOR_TUNING,// absolutely apeshit ability.
     ABILITY_STATIC_TOUCH,// psn tuch but its para.
     ABILITY_INCENDIARY,// sets fire spin side 50%. flareon and typhlo
-
+    ABILITY_LIFELINK,// Umbreon gliscor. heal 1/3 on KO or 1/2 if night time. to be tuned.
+    ABILITY_GOURMAND,
     ABILITIES_COUNT,
 };
 

@@ -9955,6 +9955,17 @@
       "border_filepath": "data/layouts/SeafloorCavern_Room8_2/border.bin",
       "blockdata_filepath": "data/layouts/SeafloorCavern_Room8_2/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DENWOLD",
+      "name": "RustboroCity_2_Layout",
+      "width": 40,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/RustboroCity_2/border.bin",
+      "blockdata_filepath": "data/layouts/RustboroCity_2/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

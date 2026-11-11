@@ -23,6 +23,7 @@
 #include "util.h"
 #include "battle_scripts.h"
 #include "random.h"
+#include "rtc.h"//////////////////////for ability_lifelink
 #include "text.h"
 #include "safari_zone.h"
 #include "sound.h"
@@ -4811,6 +4812,26 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     gEffectBattler = gBattlerAbility = battler;
                     SetStatChange(battler, stat, numMonsFainted);
                     BattleScriptCall(BattleScript_AbilityStatChange);
+                    effect = TRUE;
+                }
+            }
+            break;
+        case ABILITY_LIFELINK: // 1/3HP on KO. 1/2 in night. umbreon
+            {
+                if (NoAliveMonsForEitherParty())
+                    break;
+
+                u32 numMonsFainted = NumFaintedBattlersByAttacker(battler);
+                if (numMonsFainted && gBattleMons[battler].hp < gBattleMons[battler].maxHP)
+                {
+                    u32 healingModifier = 3;
+                    u32 time = GetTimeOfDay();
+                    if (time == TIME_NIGHT || time == TIME_EVENING)
+                        healingModifier = 2;
+                    gLastUsedAbility = ability;
+                    gEffectBattler = battler;
+                    SetHealAmount(battler, numMonsFainted * GetNonDynamaxMaxHP(battler) / healingModifier);
+                    BattleScriptCall(BattleScript_VoltAbsorbTerrainActivates);
                     effect = TRUE;
                 }
             }

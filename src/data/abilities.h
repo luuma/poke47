@@ -2597,7 +2597,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_STATIC_TOUCH] =
     {
         .name = _("Static Touch"),
-        .description = COMPOUND_STRING("Contact moves can Paralyze."),
+        .description = COMPOUND_STRING("Contact moves can Para."),
         .aiRating = 6,
+    },
+
+    [ABILITY_LIFELINK] =
+    {
+        .name = _("Lifelink"),
+        .description = COMPOUND_STRING("KOs heal 1/3. 1/2 at night."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_GOURMAND] =
+    {
+        .name = _("Gourmand"),
+        .description = COMPOUND_STRING("Licks when using status."),
+        .aiRating = 7,
     },
 };

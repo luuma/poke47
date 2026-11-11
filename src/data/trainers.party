@@ -4663,13 +4663,11 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Moonblast
 - Giga Drain
 
-Klefki @ Leftovers
+Furfrou Heart @ Assault Vest
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swagger
-- Foul Play
-- Thunder Wave
-- Flash Cannon
+- Retaliate
+- Last Resort
 
 Florges @ Focus Sash
 Level: 52
@@ -4905,9 +4903,9 @@ Purugly @ Sitrus Berry
 Level: 31
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - U Turn
-- Fake Out
+- Facade
 - Assist
-- Slash
+- Feint
 
 Bouffalant
 Level: 27
@@ -14715,7 +14713,7 @@ Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Smart Trainer
 
-Turtonator @ Leftovers
+Turtonator @ Heavy Duty Boots
 Level: 38
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Rapid Spin
@@ -14723,7 +14721,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Dragon Pulse
 - Sunny Day
 
-Delphox @ Flame Orb
+Delphox @ Heavy Duty Boots
 Level: 38
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sunny Day
@@ -14731,7 +14729,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hex
 - Overheat
 
-Pyroar @ Life Orb
+Pyroar @ Heavy Duty Boots
 Level: 40
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Overheat
@@ -14739,7 +14737,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Burning Bulwark
 - Strength
 
-Heatmor @ White Herb
+Heatmor @ Heavy Duty Boots
 Level: 43
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Overheat
@@ -14758,7 +14756,7 @@ Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
 AI: Smart Trainer
 
-Turtonator @ Leftovers
+Turtonator @ Heavy Duty Boots
 Level: 41
 Ability: Drought
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe

@@ -4285,6 +4285,9 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RAYQUAZA_APPEARS_EXTENDED)        \
     X(MUS_CREED_OF_THE_KINGS_COURIER) \
     X(MUS_DENWOLD) \
+    X(HAVE_I_GOT_NEWS_FOR_YOU) \
+    X(MUS_VS_EVIL_FUNK) \
+    X(MUS_WE_LOVE_YOU_AMY) \
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \
