@@ -134,6 +134,9 @@ static bool32 CanBeInfinitelyConfused(enum BattlerId battler)
 
 static enum ItemEffect TryBerserkGene(enum BattlerId battler)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)// hack for bouffalant to hold it.
+        return ITEM_NO_EFFECT;
+
     if (CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_EQUAL, GetBattlerAbility(battler)) && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_EQUAL, GetBattlerAbility(battler)))
         return ITEM_NO_EFFECT;
 
@@ -341,7 +344,7 @@ static enum ItemEffect TryJabocaBerry(enum BattlerId battlerDef, enum BattlerId 
      && IsBattleMovePhysical(gCurrentMove)
      && !IsAbilityAndRecord(battlerAtk, GetBattlerAbility(battlerAtk), ABILITY_MAGIC_GUARD))
     {
-        s32 jabocaDamage = GetNonDynamaxMaxHP(battlerAtk) / 8;
+        s32 jabocaDamage = GetNonDynamaxMaxHP(battlerAtk) / 4;// doubled because bro. rocky helmet.
         if (GetBattlerAbility(battlerDef) == ABILITY_RIPEN)
             jabocaDamage *= 2;
         SetPassiveDamageAmount(battlerAtk, jabocaDamage);
@@ -365,7 +368,7 @@ static enum ItemEffect TryRowapBerry(enum BattlerId battlerDef, enum BattlerId b
      && IsBattleMoveSpecial(gCurrentMove)
      && !IsAbilityAndRecord(battlerAtk, GetBattlerAbility(battlerAtk), ABILITY_MAGIC_GUARD))
     {
-        s32 rowapDamage = GetNonDynamaxMaxHP(battlerAtk) / 8;
+        s32 rowapDamage = GetNonDynamaxMaxHP(battlerAtk) / 4;
         if (GetBattlerAbility(battlerDef) == ABILITY_RIPEN)
             rowapDamage *= 2;
         SetPassiveDamageAmount(battlerAtk, rowapDamage);

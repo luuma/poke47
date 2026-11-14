@@ -891,4 +891,67 @@ SINGLE_BATTLE_TEST("POKE47: Electric Terrain VOLT absorb restores 1/4hp on use")
 }
 
 
+DOUBLE_BATTLE_TEST("POKE47: lifelink restores 1/2 health per KO, night OR evening")
+{
+    GIVEN {
+        PLAYER(SPECIES_UMBREON) { Ability(ABILITY_LIFELINK); HP(1); MaxHP(100); }
+        PLAYER(SPECIES_SKARMORY) { HP(1); }
+        OPPONENT(SPECIES_ABRA) { HP(1); }
+        OPPONENT(SPECIES_ABRA) { HP(1); }
+        OPPONENT(SPECIES_ABRA);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); SEND_OUT(opponentLeft, 2); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
+        MESSAGE("The opposing Abra fainted!");
+        MESSAGE("The opposing Abra fainted!");
+        ABILITY_POPUP(playerLeft, ABILITY_LIFELINK);
+        HP_BAR(playerLeft, damage: -99);
+    }
+}
+
+DOUBLE_BATTLE_TEST("POKE47: lifelink restores 1/3 health per KO, day")
+{
+    GIVEN {
+        PLAYER(SPECIES_UMBREON) { Ability(ABILITY_LIFELINK); HP(1); MaxHP(100); }
+        PLAYER(SPECIES_SKARMORY) { HP(1); }
+        OPPONENT(SPECIES_ABRA) { HP(1); }
+        OPPONENT(SPECIES_ABRA) { HP(1); }
+        OPPONENT(SPECIES_ABRA);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); SEND_OUT(opponentLeft, 2); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
+        MESSAGE("The opposing Abra fainted!");
+        MESSAGE("The opposing Abra fainted!");
+        ABILITY_POPUP(playerLeft, ABILITY_LIFELINK);
+        HP_BAR(playerLeft, damage: -66);
+    }
+}
+
+
+DOUBLE_BATTLE_TEST("POKE47: lifelink restores no HP when heal blocked")
+{
+    GIVEN {
+        PLAYER(SPECIES_UMBREON) { Ability(ABILITY_LIFELINK); HP(1); MaxHP(100); }
+        PLAYER(SPECIES_SKARMORY) { HP(1); }
+        OPPONENT(SPECIES_ABRA) { HP(1); }
+        OPPONENT(SPECIES_ABRA) { HP(1); }
+        OPPONENT(SPECIES_ABRA);
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_HEAL_BLOCK, target: playerLeft); 
+MOVE(playerLeft, MOVE_EARTHQUAKE); 
+SEND_OUT(opponentLeft, 2); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
+        MESSAGE("The opposing Abra fainted!");
+        MESSAGE("The opposing Abra fainted!");
+        NONE_OF {
+            ABILITY_POPUP(playerLeft, ABILITY_LIFELINK);
+            HP_BAR(playerLeft);
+        }
+    }
+}
+
+
 /// ANALYTIC. NOT MOve relearner sadly.

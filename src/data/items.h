@@ -3028,9 +3028,9 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_HONEY,
         .description = COMPOUND_STRING(
-            "Attracts wild\n"
-            "Pokémon when used.\n"
-            "Ups bugs' Defense."),
+            "Attracts Pokémon\n"
+            "when used. Halves\n"
+            "Super Eff. on BUGs."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_FIELD,
@@ -12087,7 +12087,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "If hit by a physical\n"
             "move, it will hurt\n"
-            "the attacker a bit."),
+            "the attacker 1/4."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12105,7 +12105,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "If hit by a special\n"
             "move, it will hurt\n"
-            "the attacker a bit."),
+            "the attacker 1/4."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -16161,6 +16161,22 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_ExpShare,
         .iconPic = gItemIcon_ExpShare,
         .iconPalette = gItemIconPalette_ExpShare,
+    },
+    [ITEM_CONDUCTORS_BATON] =
+    {
+        .name = ITEM_NAME("Conductor's Baton"),
+        .price = 2468,
+        .holdEffect = HOLD_EFFECT_CONDUCTORS_BATON,
+        .description = COMPOUND_STRING(
+            "Makes KRICKETUNE\n"
+            "Super Effective."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Leek,
+        .iconPalette = gItemIconPalette_Leek,
     },
 };
 

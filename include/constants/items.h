@@ -1081,6 +1081,7 @@ enum __attribute__((packed)) Item
     ITEM_RANDOMISER,// UNDER gauntlet northwest
     ITEM_EXP_ALL,// AT POKEDEX
     ITEM_OVAL_CHARM,// 	why the 	fuck is this saying there are multiple definitions.
+    ITEM_CONDUCTORS_BATON,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

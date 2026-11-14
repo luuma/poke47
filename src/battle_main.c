@@ -3296,14 +3296,14 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
     Ai_UpdateSwitchInData(battler);
 }
 
-\*
+/*
     if ((GetBattlerAbility(battler) == ABILITY_RECEIVER || GetBattlerAbility(battler) == ABILITY_POWER_OF_ALCHEMY)
      && GetBattlerHoldEffectIgnoreAbility(battler) != HOLD_EFFECT_ABILITY_SHIELD
      && !gAbilitiesInfo[gBattleMons[faintedBattler].ability].cantBeCopied)
     {
         gBattleMons[battler].volatiles.overwrittenAbility = volatilesCopy->overwrittenAbility;
     }
-*\
+*/
 
 
 void FaintClearSetData(enum BattlerId battler, struct Volatiles *volatilesCopy)// needs volatilescopy for the reddit win. Think I'm also going to be able to do a current ability transfer thing for Plus and for Receiver. oo. and trace. . . . 

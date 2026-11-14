@@ -878,7 +878,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
     return SetDiveWarp(CONNECTION_DIVE, x, y);
 }
 
-
+/*
 static const u8 outdoorHoennLevels[] = {
     0,
     0,
@@ -1007,6 +1007,7 @@ void LevelToRoute(u8 mapGroup, u8 mapNum)
             levelEverthingTo(52);
     }
 }
+*/
 
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
@@ -1015,9 +1016,9 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     // Dont transition map music between BF Outside West/East
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
         TransitionMapMusic();
-    if (mapGroup <= MAP_GROUP(MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM) && )
-           LevelToRoute(mapGroup, mapNum);
-        LevelToGym();
+    //if (mapGroup <= MAP_GROUP(MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM) && )
+           //LevelToRoute(mapGroup, mapNum);
+        //LevelToGym();
 
     ApplyCurrentWarp();
     LoadCurrentMapData();

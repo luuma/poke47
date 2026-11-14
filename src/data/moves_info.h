@@ -17,7 +17,7 @@
 #endif
 
 // Shared Move Description entries
-f
+
 const u8 gNotDoneYetDescription[] = _(
     "This move can't be used. Its\n"
     "effect is in development.");

@@ -3612,7 +3612,7 @@ const struct {
     {
         .species = SPECIES_BRAVIARY,
         .moves = {MOVE_DOUBLE_EDGE, MOVE_BRAVE_BIRD, MOVE_SKY_DROP, MOVE_SUPERPOWER},
-        .level = 41,// 44 35 NO ai
+        .level = 40,// 44 35 NO ai
         .dynlevel = 10,
         .item = ITEM_CLEAR_AMULET,
         .speciesBuddy = SPECIES_PACHIRISU,
@@ -3625,7 +3625,7 @@ const struct {
         .dynlevel = 10,
         .item = ITEM_CLEAR_AMULET,
         .speciesBuddy = SPECIES_INCINEROAR,
-        .levelBuddy = 36,
+        .levelBuddy = 35,
     },
 /// altar 5, CUT, sdef AND satk, saprotroph //ScriptSetTotemBoost must be used lmao. 12-14
     {
@@ -3653,41 +3653,41 @@ const struct {
     {
         .species = SPECIES_WO_CHIEN,
         .moves = {MOVE_INFESTATION, MOVE_SLUDGE_BOMB, MOVE_LEECH_SEED, MOVE_RAZOR_LEAF},
-        .level = 60,
+        .level = 55,
         .dynlevel = 10,
         .item = ITEM_SCOPE_LENS,
     },
     {
         .species = SPECIES_KYOGRE,
         .moves = {MOVE_ORIGIN_PULSE, MOVE_ICY_WIND, MOVE_DAZZLING_GLEAM, MOVE_WAVE_CRASH},
-        .level = 55,
+        .level = 52,
         .dynlevel = 10,
         .item = ITEM_COVERT_CLOAK,
     },
     {
         .species = SPECIES_KYUREM,
         .moves = {MOVE_GLACIATE, MOVE_HAZE, MOVE_BREAKING_SWIPE, MOVE_CALM_MIND},
-        .level = 55,
+        .level = 52,
         .item = ITEM_CLEAR_AMULET,
     },
     {
         .species = SPECIES_GUZZLORD,
         .moves = {MOVE_EXPANDING_FORCE, MOVE_PSYCHIC_TERRAIN, MOVE_BRUTAL_SWING, MOVE_BREAKING_SWIPE},
-        .level = 55,
+        .level = 52,
         .dynlevel = 10,
         .item = ITEM_CLEAR_AMULET,
     },
     {
         .species = SPECIES_GROUDON,
         .moves = {MOVE_PRECIPICE_BLADES, MOVE_ROCK_SLIDE, MOVE_EARTH_POWER, MOVE_ERUPTION},
-        .level = 55,
+        .level = 52,
         .dynlevel = 10,
         .item = ITEM_COVERT_CLOAK,
     },
     {
         .species = SPECIES_ARCEUS_FLYING,
         .moves = {MOVE_COUNTER, MOVE_REVERSAL, MOVE_AURA_SPHERE, MOVE_CRIT_UP_HIT},
-        .level = 60,
+        .level = 55,
         .dynlevel = 10,
         .item = ITEM_SKY_PLATE,
     },

@@ -4822,7 +4822,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     break;
 
                 u32 numMonsFainted = NumFaintedBattlersByAttacker(battler);
-                if (numMonsFainted && gBattleMons[battler].hp < gBattleMons[battler].maxHP)
+                if (numMonsFainted 
+                    && gBattleMons[battler].hp < gBattleMons[battler].maxHP
+                    && !gBattleMons[battler].volatiles.healBlock)
                 {
                     u32 healingModifier = 3;
                     u32 time = GetTimeOfDay();
@@ -5160,7 +5162,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         case ABILITY_VOLT_ABSORB:
             if (gBattleMons[battler].hp < gBattleMons[battler].maxHP
              && gFieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN
-             && !gBattleMons[battler].volatiles.terrainAbilityDone)
+             && !gBattleMons[battler].volatiles.terrainAbilityDone
+             && !gBattleMons[battler].volatiles.healBlock)
             {
                 gEffectBattler = battler;
                 SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 4);
@@ -7482,7 +7485,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
         break;
     case HOLD_EFFECT_DEEP_SEA_TOOTH:
-        if (gBattleMons[battlerAtk].species == SPECIES_BIBAREL && IsBattleMoveSpecial(move))
+        if (atkBaseSpeciesId == SPECIES_BIBAREL && IsBattleMoveSpecial(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
         break;
     case HOLD_EFFECT_LIGHT_BALL:
@@ -7724,11 +7727,6 @@ ignore 1/3 of target's lowest defense stat, factoring in stat changes but not ma
     case HOLD_EFFECT_METAL_POWDER:
         if (gBattleMons[battlerDef].species == SPECIES_DITTO && usesDefStat && !(gBattleMons[battlerDef].volatiles.transformed))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
-        break;
-    case HOLD_EFFECT_HONEY:
-        if ((IS_BATTLER_OF_TYPE(battlerDef, TYPE_BUG)) 
-	 && usesDefStat)
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.3));
         break;
     case HOLD_EFFECT_EVIOLITE:
         {
@@ -8092,6 +8090,14 @@ static inline uq4_12_t GetDefenderItemsModifier(struct DamageContext *ctx)
             if (ctx->aiCalc && AI_DAMAGES_THROUGH_BERRIES)
                 ctx->aiCheckBerryModifier = TRUE;
             return (ctx->abilities[ctx->battlerDef] == ABILITY_RIPEN) ? UQ_4_12(0.25) : UQ_4_12(0.5);
+        }
+        break;
+    case HOLD_EFFECT_HONEY:
+        if (ctx->typeEffectivenessModifier >= UQ_4_12(2.0) && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_BUG))
+        {
+            if (ctx->updateFlags)
+                gSpecialStatuses[ctx->battlerDef].berryReduced = TRUE;
+            return (UQ_4_12(0.5));
         }
         break;
     default:
@@ -8640,6 +8646,13 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
         if (ctx->updateFlags)
             RecordItemEffectBattle(ctx->battlerDef, HOLD_EFFECT_RING_TARGET);
     }
+    if (gBattleMons[ctx->battlerAtk].species == SPECIES_KRICKETUNE && ctx->holdEffects[ctx->battlerAtk] == HOLD_EFFECT_CONDUCTORS_BATON)
+    {
+        mod = UQ_4_12(2.0);
+        if (ctx->updateFlags)
+            RecordItemEffectBattle(ctx->battlerAtk, HOLD_EFFECT_CONDUCTORS_BATON);
+    }
+
     else if (gBattleMons[ctx->battlerDef].volatiles.miracleEye && mod == UQ_4_12(0.0))// miracle eye works on all immunities
         mod = UQ_4_12(1.0);
     else if ((ctx->moveType == TYPE_FIGHTING || ctx->moveType == TYPE_NORMAL) && defType == TYPE_GHOST && gBattleMons[ctx->battlerDef].volatiles.foresight && mod == UQ_4_12(0.0))

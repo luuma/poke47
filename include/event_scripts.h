@@ -588,6 +588,7 @@ extern const u8 EventScript_FieldPoison[];
 extern const u8 EventScript_EggHatch[];
 extern const u8 LittlerootTown_BrendansHouse_2F_EventScript_WallClock[];
 extern const u8 LittlerootTown_MaysHouse_2F_EventScript_WallClock[];
+extern const u8 Route119_WeatherInstitute_1F_EventScript_Bed[];
 extern const u8 AbnormalWeather_EventScript_EndEventAndCleanup_1[];
 extern const u8 IslandCave_EventScript_OpenRegiEntrance[];
 extern const u8 MauvilleCity_EventScript_RegisterWallyCall[];

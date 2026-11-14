@@ -1749,6 +1749,275 @@ const u8 *GetTrainerALoseText(void)
     return gStringVar4;
 }
 
+const u8 *const Roxanne_LineTable[] =
+{
+    [0] = COMPOUND_STRING("ROXANNE quotes\nstats to herself."),
+    [1] = COMPOUND_STRING("Smells like old\nbooks."),
+    [2] = COMPOUND_STRING("Set in stone."),
+    [3] = COMPOUND_STRING("The GYM rumbles."),
+};
+
+const u8 *const Brawly_LineTable[] =
+{
+    [0] = COMPOUND_STRING("Brawly does a\nhang ten sign."),
+    [1] = COMPOUND_STRING("Smells of seafoam\nand perspiration."),
+    [2] = COMPOUND_STRING("{B_BUFF1} with\nthe steel chair!"),
+    [3] = COMPOUND_STRING("Cagematch!"),
+};
+
+const u8 *const Wattson_LineTable[] =
+{
+    [0] = COMPOUND_STRING("WATTSON is\ngiggling."),
+    [1] = COMPOUND_STRING("The lights flicker."),
+    [2] = COMPOUND_STRING("Smells like ozone"),
+    [3] = COMPOUND_STRING("Static crackles\nin your hair."),
+    [4] = COMPOUND_STRING("WATTSON's beard\nstands on end."),
+    [5] = COMPOUND_STRING("Let the fun begin!"),
+};
+
+const u8 *const Flannery_LineTable[] =
+{
+    [0] = COMPOUND_STRING("FLANNERY chews\nher lip."),
+    [1] = COMPOUND_STRING("Heat shimmers."),
+    [2] = COMPOUND_STRING("It's a sauna\nin here."),
+    [3] = COMPOUND_STRING("FLANNERY thinks of\nHEAVY-DUTY BOOTS."),
+    [4] = COMPOUND_STRING("FLANNERY hasn't\nbroken sweat."),
+    [5] = COMPOUND_STRING("To a crisp."),
+};
+
+const u8 *const Norman_LineTable[] =
+{
+    [0] = COMPOUND_STRING("NORMAN's eyes\nglisten intently."),
+    [1] = COMPOUND_STRING("He's proud of you."),
+    [2] = COMPOUND_STRING("Smells like steak\nand lumber."),
+    [3] = COMPOUND_STRING("Wish MOM could\nsee this."),
+};
+
+const u8 *const Winona_LineTable[] =
+{
+    [0] = COMPOUND_STRING("A breeze ruffles\nyour hair."),
+    [1] = COMPOUND_STRING("WINONA poses like\nher POKéMON."),
+    [2] = COMPOUND_STRING("The windows and\ndoors fly open"),
+    [3] = COMPOUND_STRING("The eye of the\nhurricane."),
+};
+
+const u8 *const TateLiza_LineTable[] =
+{
+    [0] = COMPOUND_STRING("The twins wink at\nyou simultaneously."),
+    [1] = COMPOUND_STRING("In perfect unison."),
+    [2] = COMPOUND_STRING("In total harmony."),
+    [3] = COMPOUND_STRING("In lockstep."),
+    [4] = COMPOUND_STRING("In sync."),
+    [5] = COMPOUND_STRING("TATE laughs at\nLIZA's in-joke."),
+    [6] = COMPOUND_STRING("LIZA laughs at\nTATE's in-joke."),
+    [7] = COMPOUND_STRING("Truly unnatural\nABILITY!"),
+};
+
+const u8 *const Glacia_LineTable[] =
+{
+    [0] = COMPOUND_STRING("GLACIA touches a\nhand to her cheek."),
+    [1] = COMPOUND_STRING("It's absolutely\nfreezing."),
+    [2] = COMPOUND_STRING("Breath hitches in\nyour throat."),
+    [3] = COMPOUND_STRING("A smile curls on\nGLACIA's lips."),
+    [4] = COMPOUND_STRING("Avalanche risk."),
+};
+
+const u8 *const Sidney_LineTable[] =
+{
+    [0] = COMPOUND_STRING("SIDNEY pulls a\ndistracting face."),
+    [1] = COMPOUND_STRING("SIDNEY chuckles\ndarkly."),
+    [2] = COMPOUND_STRING("SIDNEY flips a\npoker chip."),
+    [3] = COMPOUND_STRING("Smells like a\nbowling alley."),
+    [4] = COMPOUND_STRING("The ELITE FOUR.\nHere goes."),
+};
+
+const u8 *const Phoebe_LineTable[] =
+{
+    [0] = COMPOUND_STRING("PHOEBE stares right\nthrough you."),
+    [1] = COMPOUND_STRING("PHOEBE stares at\n{B_BUFF1} and nods."),
+    [2] = COMPOUND_STRING("Smells like\nincense."),
+    [3] = COMPOUND_STRING("The hairs on your\nneck are on end."),
+    [4] = COMPOUND_STRING("One down.\nThree to go."),
+};
+
+const u8 *const Juan_LineTable[] =
+{
+    [0] = COMPOUND_STRING("JUAN signs merchandise\nof his own face."),
+    [1] = COMPOUND_STRING("JUAN blows a kiss\nto the ceiling."),
+    [2] = COMPOUND_STRING("Smells overwhelmingly\nof rosewater."),
+    [3] = COMPOUND_STRING("JUAN is slaying."),
+    [4] = COMPOUND_STRING("Blinding glitter."),
+    [5] = COMPOUND_STRING("Two down.\nTwo to go."),
+};
+
+const u8 *const Drake_LineTable[] =
+{
+    [0] = COMPOUND_STRING("DRAKE flicks\nhis cloak."),
+    [1] = COMPOUND_STRING("Smells like\nsmoke and cinders."),
+    [2] = COMPOUND_STRING("It's terrifyingly\nquiet."),
+    [3] = COMPOUND_STRING("{B_BUFF1} is\nsteadying itself."),
+    [4] = COMPOUND_STRING("{B_BUFF1} is\nbracing itself."),
+    [5] = COMPOUND_STRING("Three down.\nJust one more."),
+};
+
+const u8 *const Wallace_LineTable[] =
+{
+    [0] = COMPOUND_STRING("It's so close you\ncan taste it."),
+    [1] = COMPOUND_STRING("WALLACE won't go\ndown without a fight."),
+    [2] = COMPOUND_STRING("Victory hangs\nin the balance."),
+    [3] = COMPOUND_STRING("WALLACE laughs\nloudly."),
+    [4] = COMPOUND_STRING("The floor is\nsoaked."),
+    [5] = COMPOUND_STRING("{B_BUFF1} is\namped up!"),
+    [6] = COMPOUND_STRING("{B_BUFF1}\ndoesn't falter!"),
+};
+
+const u8 *const Archie_LineTable[] =
+{
+    [0] = COMPOUND_STRING("Archie bares\nhis teeth."),
+    [1] = COMPOUND_STRING("A titanic\nforce is watching."),
+    [2] = COMPOUND_STRING("The cavern\nshakes"),
+    [3] = COMPOUND_STRING("Just this once,\nyou can save it."),
+    [4] = COMPOUND_STRING("Cavewater,\nstalagmites."),
+};
+
+const u8 *const Maxie_LineTable[] =
+{
+    [0] = COMPOUND_STRING("MAXIE adjusts\nhis glasses."),
+    [1] = COMPOUND_STRING("Inferno."),
+    [2] = COMPOUND_STRING("The volcano\ntrembles."),
+    [3] = COMPOUND_STRING("Molten rock."),
+    [4] = COMPOUND_STRING("Fire, and then,\nnothing."),
+};
+
+const u8 *const Brendan_LineTable[] =
+{
+    [0] = COMPOUND_STRING("BRENDAN can't wait\nto see you win."),
+    [1] = COMPOUND_STRING("BRENDAN tries\nnot to grin."),
+    [2] = COMPOUND_STRING("A crowd is\ngathering!"),
+    [3] = COMPOUND_STRING("People in the STORE\ncheer you on!"),
+    [4] = COMPOUND_STRING("{B_BUFF1}\nlooks happy!"),
+};
+
+const u8 *const May_LineTable[] =
+{
+    [0] = COMPOUND_STRING("MAY is getting\nreally into it!"),
+    [1] = COMPOUND_STRING("MAY punches\nthe air!"),
+    [2] = COMPOUND_STRING("A crowd is\ngathering!"),
+    [3] = COMPOUND_STRING("People in the STORE\ncheer you on!"),
+    [4] = COMPOUND_STRING("{B_BUFF1}\nlooks happy!"),
+};
+
+void GetTrainerAInBattleTextForTurn(void)
+{
+    const u8 *string = gText_WhatWillPkmnDo;
+
+    switch(TRAINER_BATTLE_PARAM.opponentA)//This should obviously be table ptr passed through the trainerbattle macro, not a fucking switch statement.
+    {
+    case TRAINER_ROXANNE_1:
+    case TRAINER_ROXANNE_2:
+    case TRAINER_ROXANNE_3:
+    case TRAINER_ROXANNE_4:
+    case TRAINER_ROXANNE_5:
+        string = Roxanne_LineTable[Random() % 4]; break;
+    case TRAINER_BRAWLY_1:
+    case TRAINER_BRAWLY_2:
+    case TRAINER_BRAWLY_3:
+    case TRAINER_BRAWLY_4:
+    case TRAINER_BRAWLY_5:
+        string = Brawly_LineTable[Random() % 4]; break;
+    case TRAINER_WATTSON_1:
+    case TRAINER_WATTSON_2:
+    case TRAINER_WATTSON_3:
+    case TRAINER_WATTSON_4:
+    case TRAINER_WATTSON_5:
+        string = Wattson_LineTable[Random() % 6]; break;
+    case TRAINER_FLANNERY_1:
+    case TRAINER_FLANNERY_2:
+    case TRAINER_FLANNERY_3:
+    case TRAINER_FLANNERY_4:
+    case TRAINER_FLANNERY_5:
+        string = Flannery_LineTable[Random() % 6]; break;
+    case TRAINER_NORMAN_1:
+    case TRAINER_NORMAN_2:
+    case TRAINER_NORMAN_3:
+    case TRAINER_NORMAN_4:
+    case TRAINER_NORMAN_5:
+        string = Norman_LineTable[Random() % 4]; break;
+    case TRAINER_WINONA_1:
+    case TRAINER_WINONA_2:
+    case TRAINER_WINONA_3:
+    case TRAINER_WINONA_4:
+    case TRAINER_WINONA_5:
+        string = Winona_LineTable[Random() % 4]; break;
+    case TRAINER_TATE_AND_LIZA_1:
+    case TRAINER_TATE_AND_LIZA_2:
+    case TRAINER_TATE_AND_LIZA_3:
+    case TRAINER_TATE_AND_LIZA_4:
+    case TRAINER_TATE_AND_LIZA_5:
+        string = TateLiza_LineTable[Random() % 8]; break;
+    case TRAINER_JUAN_1:
+    case TRAINER_JUAN_2:
+    case TRAINER_JUAN_3:
+    case TRAINER_JUAN_4:
+    case TRAINER_JUAN_5:
+        string = Glacia_LineTable[Random() % 5]; break;
+    case TRAINER_SIDNEY:
+    {
+        string = Sidney_LineTable[Random() % 5];
+        break;
+    }
+    case TRAINER_PHOEBE:
+    {
+        string = Phoebe_LineTable[Random() % 5];
+        break;
+    }
+    case TRAINER_GLACIA:
+    {
+        string = Juan_LineTable[Random() % 6];
+        break;
+    }
+    case TRAINER_DRAKE:
+    {
+        string = Drake_LineTable[Random() % 6];
+        break;
+    }
+    case TRAINER_WALLACE:
+    {
+        string = Wallace_LineTable[Random() % 7];
+        break;
+    }
+    case TRAINER_MAXIE_MT_CHIMNEY:
+    case TRAINER_MAXIE_MAGMA_HIDEOUT:
+    {
+        string = Maxie_LineTable[Random() % 5];
+        break;
+    }
+    case TRAINER_ARCHIE:
+    {
+        string = Archie_LineTable[Random() % 5];
+        break;
+    }
+    case TRAINER_MAY_LILYCOVE_TREECKO:
+    case TRAINER_MAY_LILYCOVE_TORCHIC:
+    case TRAINER_MAY_LILYCOVE_MUDKIP:
+    {
+        string = May_LineTable[Random() % 6];
+        break;
+    }
+    case TRAINER_BRENDAN_LILYCOVE_TREECKO:
+    case TRAINER_BRENDAN_LILYCOVE_TORCHIC:
+    case TRAINER_BRENDAN_LILYCOVE_MUDKIP:
+    {
+        string = Brendan_LineTable[Random() % 6];
+        break;
+    }
+    default:
+        break;
+    }
+    BattleStringExpandPlaceholdersToDisplayedString(string);
+}
+
+
 const u8 *GetTrainerBLoseText(void)
 {
     StringExpandPlaceholders(gStringVar4, ReturnEmptyStringIfNull(TRAINER_BATTLE_PARAM.defeatTextB));

@@ -3982,7 +3982,14 @@ static enum MoveComparisonResult CompareResistBerryEffects(enum BattlerId battle
         if (gAiLogicData->resistBerryAffected[battlerAtk][battlerDef][moveSlot1] && !gAiLogicData->resistBerryAffected[battlerAtk][battlerDef][moveSlot2])
             return MOVE_LOST_COMPARISON;
     }
+    if (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_HONEY && IS_BATTLER_OF_TYPE(battlerDef, TYPE_BUG))//added. play around vespiquen
+    {
+        if (gAiLogicData->effectiveness[battlerAtk][battlerDef][moveSlot2] > gAiLogicData->effectiveness[battlerAtk][battlerDef][moveSlot1])
+            return MOVE_WON_COMPARISON;
 
+        if (gAiLogicData->effectiveness[battlerAtk][battlerDef][moveSlot1] > gAiLogicData->effectiveness[battlerAtk][battlerDef][moveSlot2])
+            return MOVE_LOST_COMPARISON;
+    }
     return MOVE_NEUTRAL_COMPARISON;
 }
 
@@ -4104,7 +4111,7 @@ static void AI_CompareDamagingMoves(enum BattlerId battlerAtk, enum BattlerId ba
                     // Comparing KOs
                     if (noOfHits[currId] == 1)
                     {
-                        // If one move is berry-resisted, use the other one
+                        // If one move is berry-resisted, use the other one // modded to also do this for honey.
                         switch (CompareResistBerryEffects(battlerAtk, battlerDef, currId, compareId))
                         {
                         case MOVE_WON_COMPARISON:

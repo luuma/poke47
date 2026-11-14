@@ -1557,8 +1557,8 @@
 #define FLAG_GRACIDEA                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
 #define FLAG_PAI_SHINY_HONEDGE                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
 #define FLAG_RECEIVED_CASTFORMT                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
-#define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
+#define FLAG_KEYSTONE_ON_ALTAR                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
+#define FLAG_SPIRITOMB_CHARGED                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
 #define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
 #define FLAG_UNUSED_0x906                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
 #define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
@@ -1623,7 +1623,7 @@
 #define FLAG_DAILY_ALOLAN_EXEGGUTOR                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
 #define FLAG_DAILY_LAPRAS                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
 #define FLAG_DAILY_KECLEON                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
+#define FLAG_NORMAN_TALKED_TODAY                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
 #define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
 #define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
 #define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
