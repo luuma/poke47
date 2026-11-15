@@ -272,8 +272,8 @@
 #define VAR_FADE_STEP_COUNTER                                0x40FA // USED
 #define VAR_WILD_AI_FLAGS                                0x40FB // used gauntlet island
 #define VAR_GAUNTLET_A                                0x40FC // 
-#define VAR_UNUSED_0x40FD			0x40FD //unused!! 
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+#define VAR_SECRET_BASE_XY             0x40FD 
+#define VAR_UNUSED_0x40fE			0x40FE   // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 #define VARS_END                                         0x40FF

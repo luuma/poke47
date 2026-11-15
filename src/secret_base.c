@@ -430,7 +430,6 @@ static void Task_EnterSecretBase(u8 taskId)
         secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
         if (gSaveBlock1Ptr->secretBases[secretBaseIdx].numTimesEntered < 255)
             gSaveBlock1Ptr->secretBases[secretBaseIdx].numTimesEntered++;
-
         SetSecretBaseWarpDestination();
         WarpIntoMap();
         gFieldCallback = FieldCB_ContinueScriptHandleMusic;
@@ -447,6 +446,8 @@ void EnterSecretBase(void)
     CreateTask(Task_EnterSecretBase, 0);
     FadeScreen(FADE_TO_BLACK, 0);
     SetDynamicWarp(0, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE);
+    if (VarGet(VAR_CURRENT_SECRET_BASE) == 0)
+        VarSet(VAR_SECRET_BASE_XY, (gSaveBlock1Ptr->dynamicWarp.x << 8 | gSaveBlock1Ptr->dynamicWarp.y));// it's the player's secret base, therefore set warps.
 }
 
 bool8 SecretBaseMapPopupEnabled(void)
@@ -861,6 +862,8 @@ void MoveOutOfSecretBaseFromOutside(void)
     temp = gSaveBlock1Ptr->secretBases[0].numSecretBasesReceived;
     ClearSecretBase(&gSaveBlock1Ptr->secretBases[0]);
     gSaveBlock1Ptr->secretBases[0].numSecretBasesReceived = temp;
+    //VarSet(VAR_PLAYER_SECRET_BASE_MAP, 0);
+    //VarSet(VAR_SECRET_BASE_XY, 0);
 }
 
 static u8 GetNumRegisteredSecretBases(void)

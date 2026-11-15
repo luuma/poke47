@@ -60,7 +60,7 @@ struct RegionMap {
     /*0x034*/ u32 bg2pc;
     /*0x030*/ u32 bg2pb;
     /*0x038*/ u32 bg2pd;
-    /*0x03c*/ s32 unk_03c;
+    /*0x03c*/ s32 unk_03c;//map zoom locations
     /*0x040*/ s32 unk_040;
     /*0x044*/ s32 unk_044;
     /*0x048*/ s32 unk_048;
@@ -96,7 +96,14 @@ struct RegionMap {
     /*0x081*/ u8 charBaseIdx;
     /*0x082*/ u8 mapBaseIdx;
     /*0x083*/ bool8 bgManaged;
-    /*0x084*/ u8 filler_084[0x100];
+    /*0x084*/ struct Sprite *secretBaseSprite; //unused. s32 unk_03c
+    /*0x088*/ u16 baseIconTileTag;//uu
+    /*0x08a*/ u16 baseIconPaletteTag;//uu
+    /*0x08c*/ u16 baseIconSpritePosX;//
+    /*0x08e*/ u16 baseIconSpritePosY;//
+    /*0x090*/ mapsec_u16_t baseMapSecId;
+    /*0x092*/ u16 padding_04a;
+    /*0x094*/ u8 filler_084[0x90];
     /*0x184*/ u8 cursorSmallImage[0x100];
     /*0x284*/ u8 cursorLargeImage[0x600];
 }; // size = 0x884
@@ -123,6 +130,7 @@ void FreeRegionMapIconResources(void);
 mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);
 void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag);
 void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
+void CreateRegionMapBaseIcon(u16 tileTag, u16 paletteTag);
 bool32 IsEventIslandMapSecId(mapsec_u8_t mapSecId);
 u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
 u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);

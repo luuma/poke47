@@ -52,6 +52,7 @@ enum {
     TAG_CURSOR,
     TAG_PLAYER_ICON,
     TAG_FLY_ICON,
+    TAG_BASE_ICON,
 };
 
 // Window IDs for the fly map
@@ -131,6 +132,7 @@ static const u16 sRegionMapPlayerIcon_RedPal[] = INCGFX_U16("graphics/pokenav/re
 static const u8 sRegionMapPlayerIcon_RedGfx[] = INCGFX_U8("graphics/pokenav/region_map/red_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_LeafPal[] = INCGFX_U16("graphics/pokenav/region_map/leaf_icon.pal", ".gbapal");
 static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/region_map/leaf_icon.png", ".4bpp");
+static const u8 sRegionMapPlayerIcon_BaseGfx[] = INCGFX_U8("graphics/pokenav/region_map/base_icon.png", ".4bpp");
 
 #include "data/region_map/region_map_layout.h"
 #include "data/region_map/region_map_layout_kanto.h"
@@ -840,9 +842,15 @@ void FreeRegionMapIconResources(void)
     if (sRegionMap->playerIconSprite != NULL)
     {
         DestroySprite(sRegionMap->playerIconSprite);
-        FreeSpriteTilesByTag(sRegionMap->playerIconTileTag);
+        FreeSpriteTilesByTag(sRegionMap->playerIconTileTag);// actually never written
         FreeSpritePaletteByTag(sRegionMap->playerIconPaletteTag);
     }
+    //if (sRegionMap->playerIconSprite != NULL)
+    //{
+       // DestroySprite(sRegionMap->secretBaseSprite);
+    //    FreeSpriteTilesByTag(sRegionMap->baseIconTileTag);
+    //    FreeSpritePaletteByTag(sRegionMap->baseIconPaletteTag);
+    //}
 }
 
 u8 DoRegionMapInputCallback(void)
@@ -1373,6 +1381,59 @@ static void InitMapBasedOnPlayerLocation(void)
     }
     sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
+
+    if (gSaveBlock1Ptr->secretBases[0].secretBaseId != 0)
+    {
+        sRegionMap->baseMapSecId = VarGet(VAR_SECRET_BASE_MAP);
+        mapHeader = Overworld_GetMapHeaderByGroupAndId(sMapHealLocations[sRegionMap->baseMapSecId][0], sMapHealLocations[sRegionMap->baseMapSecId][1]);
+        mapWidth = mapHeader->mapLayout->width;
+        mapHeight = mapHeader->mapLayout->height;
+
+        x = VarGet(VAR_SECRET_BASE_XY) >> 8;
+        y = VarGet(VAR_SECRET_BASE_XY) & 0xFF;
+        xOnMap = x;
+
+        dimensionScale = mapWidth / gRegionMapEntries[sRegionMap->baseMapSecId].width;
+        if (dimensionScale == 0)
+        {
+            dimensionScale = 1;
+        }
+        x /= dimensionScale;
+        if (x >= gRegionMapEntries[sRegionMap->baseMapSecId].width)
+        {
+            x = gRegionMapEntries[sRegionMap->baseMapSecId].width - 1;
+        }
+
+        dimensionScale = mapHeight / gRegionMapEntries[sRegionMap->baseMapSecId ].height;
+        if (dimensionScale == 0)
+        {
+            dimensionScale = 1;
+        }
+        y /= dimensionScale;
+        if (y >= gRegionMapEntries[sRegionMap->baseMapSecId].height)
+        {
+            y = gRegionMapEntries[sRegionMap->baseMapSecId].height - 1;
+        }
+
+        switch (sRegionMap->baseMapSecId)
+        {
+        case MAPSEC_ROUTE_114:
+            if (y != 0)
+                x = 0;
+            break;
+        case MAPSEC_ROUTE_121:
+            x = 0;
+            if (xOnMap > 14)
+                x++;
+            if (xOnMap > 28)
+                x++;
+            if (xOnMap > 54)
+                x++;
+            break;
+        }
+        sRegionMap->baseIconSpritePosX = gRegionMapEntries[sRegionMap->baseMapSecId].x + x + MAPCURSOR_X_MIN;
+        sRegionMap->baseIconSpritePosY = gRegionMapEntries[sRegionMap->baseMapSecId].y + y + MAPCURSOR_Y_MIN;
+    }
 }
 
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
@@ -1816,6 +1877,33 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     }
 }
 
+void CreateRegionMapBaseIcon(u16 tileTag, u16 paletteTag)
+{
+    u8 spriteId;
+    struct SpriteSheet sheet = {sRegionMapPlayerIcon_BaseGfx, 0x80, tileTag};
+    struct SpritePalette palette = {sRegionMapPlayerIcon_RedPal, paletteTag};
+    struct SpriteTemplate template = {tileTag, paletteTag, &sRegionMapPlayerIconOam, sRegionMapPlayerIconAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy};
+
+    sheet.data = sRegionMapPlayerIcon_BaseGfx;
+    palette.data = sRegionMapPlayerIcon_RedPal;
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+    spriteId = CreateSprite(&template, 0, 0, 1);
+    sRegionMap->secretBaseSprite = &gSprites[spriteId];
+    if (!sRegionMap->zoomed)
+    {
+        sRegionMap->secretBaseSprite->x = sRegionMap->baseIconSpritePosX * 8 + 4;
+        sRegionMap->secretBaseSprite->y = sRegionMap->baseIconSpritePosY * 8 + 4;
+        sRegionMap->secretBaseSprite->invisible = FALSE;
+    }
+    else
+    {
+        sRegionMap->secretBaseSprite->x = sRegionMap->playerIconSpritePosX * 16 - 0x30;
+        sRegionMap->secretBaseSprite->y = sRegionMap->playerIconSpritePosY * 16 - 0x42;
+        sRegionMap->secretBaseSprite->callback = SpriteCB_PlayerIconMapZoomed;
+    }
+}
+
 static void HideRegionMapPlayerIcon(void)
 {
     if (sRegionMap->playerIconSprite != NULL)
@@ -2029,6 +2117,7 @@ void CB2_OpenFlyMap(void)
         InitRegionMap(&sFlyMap->regionMap, FALSE);
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
+        CreateRegionMapBaseIcon(TAG_BASE_ICON, TAG_BASE_ICON);
         sFlyMap->mapSecId = sFlyMap->regionMap.mapSecId;
         StringFill(sFlyMap->nameBuffer, CHAR_SPACE, MAP_NAME_LENGTH);
         sDrawFlyDestTextWindow = TRUE;
@@ -2566,6 +2655,12 @@ void SetFlyDestination(struct RegionMap* regionMap)
 
     if (flyDestination != WARP_ID_NONE)
         SetWarpDestinationToHealLocation(flyDestination);
+    else if (gSaveBlock1Ptr->secretBases[0].secretBaseId != 0 && VarGet(VAR_SECRET_BASE_MAP) == regionMap->mapSecId)//inherent assumption that all secret bases are map group 0, as are all flyable maps, which is true in vanilla. also no fretting about gauntlet island either
+    {
+        u32 x = (VarGet(VAR_SECRET_BASE_XY) >> 8);
+        u32 y = (VarGet(VAR_SECRET_BASE_XY) & 0xFF);
+        SetWarpDestination(sMapHealLocations[regionMap->mapSecId][0], sMapHealLocations[regionMap->mapSecId][1], WARP_ID_NONE, x, y);
+    }
     else
         SetWarpDestinationToMapWarp(sMapHealLocations[regionMap->mapSecId][0], sMapHealLocations[regionMap->mapSecId][1], sMapHealLocations[regionMap->mapSecId][3]);
 }

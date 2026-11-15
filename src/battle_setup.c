@@ -1769,7 +1769,7 @@ const u8 *const Wattson_LineTable[] =
 {
     [0] = COMPOUND_STRING("WATTSON is\ngiggling."),
     [1] = COMPOUND_STRING("The lights flicker."),
-    [2] = COMPOUND_STRING("Smells like ozone"),
+    [2] = COMPOUND_STRING("Smells like ozone."),
     [3] = COMPOUND_STRING("Static crackles\nin your hair."),
     [4] = COMPOUND_STRING("WATTSON's beard\nstands on end."),
     [5] = COMPOUND_STRING("Let the fun begin!"),
@@ -1797,7 +1797,7 @@ const u8 *const Winona_LineTable[] =
 {
     [0] = COMPOUND_STRING("A breeze ruffles\nyour hair."),
     [1] = COMPOUND_STRING("WINONA poses like\nher POKéMON."),
-    [2] = COMPOUND_STRING("The windows and\ndoors fly open"),
+    [2] = COMPOUND_STRING("The windows and\ndoors fly open."),
     [3] = COMPOUND_STRING("The eye of the\nhurricane."),
 };
 
@@ -1828,7 +1828,7 @@ const u8 *const Sidney_LineTable[] =
     [1] = COMPOUND_STRING("SIDNEY chuckles\ndarkly."),
     [2] = COMPOUND_STRING("SIDNEY flips a\npoker chip."),
     [3] = COMPOUND_STRING("Smells like a\nbowling alley."),
-    [4] = COMPOUND_STRING("The ELITE FOUR.\nHere goes."),
+    [4] = COMPOUND_STRING("The ELITE FOUR\ngauntlet begins."),
 };
 
 const u8 *const Phoebe_LineTable[] =
@@ -1874,10 +1874,10 @@ const u8 *const Wallace_LineTable[] =
 const u8 *const Archie_LineTable[] =
 {
     [0] = COMPOUND_STRING("Archie bares\nhis teeth."),
-    [1] = COMPOUND_STRING("A titanic\nforce is watching."),
+    [1] = COMPOUND_STRING("A titanic force\nis watching."),
     [2] = COMPOUND_STRING("The cavern\nshakes"),
     [3] = COMPOUND_STRING("Just this once,\nyou can save it."),
-    [4] = COMPOUND_STRING("Cavewater,\nstalagmites."),
+    [4] = COMPOUND_STRING("Cavewater and\nstalagmites."),
 };
 
 const u8 *const Maxie_LineTable[] =
@@ -1912,7 +1912,7 @@ void GetTrainerAInBattleTextForTurn(void)
     const u8 *string = gText_WhatWillPkmnDo;
 
     switch(TRAINER_BATTLE_PARAM.opponentA)//This should obviously be table ptr passed through the trainerbattle macro, not a fucking switch statement.
-    {
+    {// shouldn't be random()should be turn number. where's that stored lmao
     case TRAINER_ROXANNE_1:
     case TRAINER_ROXANNE_2:
     case TRAINER_ROXANNE_3:
