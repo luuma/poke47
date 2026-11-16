@@ -3835,6 +3835,10 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    //    objectEvent->triggerGroundEffectsOnMove = FALSE; why this no work : (
+    //    objectEvent->disableCoveringGroundEffects = TRUE;
+    //    objectEvent->disableFloorGroundEffects = TRUE;
+
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         task->tState++;
