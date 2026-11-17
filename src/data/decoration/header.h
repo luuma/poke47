@@ -1998,10 +1998,70 @@ const struct Decoration gDecorations[] =
         .category = DECORCAT_DOLL,
         .price = 3000,
         .description = COMPOUND_STRING(
-                "A PIKACHU doll.\n"
+        "A PORYGON2 doll.\n"
         "Place it on a mat\n"
         "or a desk."),
         .tiles = DecorGfx_PORYGON2_DOLL,
+        .icon = {NULL, NULL},
+    },
+
+    [DECOR_BED] = // from norman
+    {
+        .id = DECOR_BED,
+        .name = _("CAMPING BED"),
+        .permission = DECORPERM_SOLID_FLOOR,
+        .shape = DECORSHAPE_1x2,
+        .category = DECORCAT_ORNAMENT,
+        .price = 6000,
+        .description = COMPOUND_STRING(
+            "A camping bed.\n"
+            "It allows you to\n"
+            "rest your POKéMON."),
+        .tiles = DecorGfx_BED,
+        .icon = {NULL, NULL},
+    },
+    [DECOR_CLOCK] = // from tate
+    {
+        .id = DECOR_CLOCK,
+        .name = _("CLOCK"),
+        .permission = DECORPERM_NA_WALL,
+        .shape = DECORSHAPE_1x1,
+        .category = DECORCAT_POSTER,
+        .price = 1500,
+        .description = COMPOUND_STRING(
+            "A hanging CLOCK\n"
+            "that tells the time."),
+        .tiles = DecorGfx_CLOCK_BLUE,
+        .icon = {NULL, NULL},
+    },
+    [DECOR_FEEDER] = // from winona. maybe. means i have to code failsafes for full ornament pockets
+    {
+        .id = DECOR_FEEDER,
+        .name = _("{POKEBLOCK} FEEDER"),
+        .permission = DECORPERM_SOLID_FLOOR,
+        .shape = DECORSHAPE_1x2,
+        .category = DECORCAT_ORNAMENT,
+        .price = 6000,
+        .description = COMPOUND_STRING(
+            "This feeder lets\n"
+            "{POKEBLOCK}s lure\n"
+            "POKéMON to your base."),
+        .tiles = DecorGfx_FEEDER,
+        .icon = {NULL, NULL},
+    },
+    [DECOR_POT] =
+    {
+        .id = DECOR_POT,
+        .name = _("BERRY POT"),
+        .permission = DECORPERM_SOLID_FLOOR,
+        .shape = DECORSHAPE_1x1,
+        .category = DECORCAT_ORNAMENT,
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "A plant pot.\n"
+            "It allows you to\n"
+            "plant BERRIES."),
+        .tiles = DecorGfx_POT,
         .icon = {NULL, NULL},
     }
 };

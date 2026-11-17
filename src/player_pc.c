@@ -22,6 +22,7 @@
 #include "party_menu.h"
 #include "player_pc.h"
 #include "script.h"
+#include "secret_base.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -499,6 +500,7 @@ static void PlayerPC_TurnOff(u8 taskId)
         else
             ScriptContext_SetupScript(LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC);
     }
+
     else
     {
         ScriptContext_Enable();

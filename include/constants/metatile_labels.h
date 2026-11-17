@@ -885,6 +885,12 @@
 #define METATILE_SecretBase_YellowBalloon               0x340
 #define METATILE_SecretBase_YellowBrick_Bottom          0x22E
 #define METATILE_SecretBase_YellowBrick_Top             0x226
+#define METATILE_SecretBase_basebed_bottom              0x2FF
+#define METATILE_SecretBase_basebed_top                 0x2F7
+#define METATILE_SecretBase_baseblueclock               0x335
+#define METATILE_SecretBase_basepot                     0x2FC
+#define METATILE_SecretBase_pokeblockfeederbase         0x2FD
+#define METATILE_SecretBase_pokeblockfeederbasebase     0x2FE
 
 // gTileset_SeviiIslands123
 #define METATILE_SeviiIslands123_Door            0x297

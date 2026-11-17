@@ -7,6 +7,7 @@
 #include "pokeblock.h"
 #include "safari_zone.h"
 #include "script.h"
+#include "secret_base.h"
 #include "string_util.h"
 #include "tv.h"
 #include "constants/game_stat.h"
@@ -133,6 +134,7 @@ static void ClearAllPokeblockFeeders(void)
 
 void GetPokeblockFeederInFront(void)
 {
+
     s16 x, y;
     u16 i;
 
@@ -206,6 +208,17 @@ struct Pokeblock *SafariZoneGetActivePokeblock(void)
 void SafariZoneActivatePokeblockFeeder(u8 pkblId)
 {
     s16 x, y;
+    if (CurMapIsSecretBase())
+        {
+            // Initialize Pokeblock feeder
+            GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+            sPokeblockFeeders[9].mapNum = gSaveBlock1Ptr->location.mapNum;
+            sPokeblockFeeders[9].pokeblock = gSaveBlock1Ptr->pokeblocks[pkblId];
+            sPokeblockFeeders[9].stepCounter = 100;
+            sPokeblockFeeders[9].x = x;
+            sPokeblockFeeders[9].y = y;
+            return;
+        }
     u8 i;
 
     for (i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)

@@ -665,3 +665,22 @@ const u16 DecorGfx_PIKACHU2_DOLL[] = {
 const u16 DecorGfx_PORYGON2_DOLL[] = {
     OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL
 };
+
+const u16 DecorGfx_BED[] = {
+    DECOR_TILE(basebed_top),
+    DECOR_TILE(basebed_bottom)
+};
+
+const u16 DecorGfx_CLOCK_BLUE[] = {
+    DECOR_TILE(baseblueclock)
+};
+
+const u16 DecorGfx_FEEDER[] = {
+    DECOR_TILE(pokeblockfeederbase),
+    DECOR_TILE(pokeblockfeederbasebase)
+};
+
+const u16 DecorGfx_POT[] = {
+    DECOR_TILE(basepot)
+};
+

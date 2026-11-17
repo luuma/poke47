@@ -1519,6 +1519,9 @@ static bool8 IsFloorOrBoardAndHole(u16 behaviorAt, const struct Decoration *deco
 
         if (MetatileBehavior_IsNormal(behaviorAt))
             return TRUE;
+
+        if (MetatileBehavior_IsIndoorEncounter(behaviorAt))
+            return TRUE;
     }
 
     return FALSE;

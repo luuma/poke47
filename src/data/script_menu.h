@@ -49,6 +49,7 @@ static const struct MenuAction MultichoiceList_BasePCNoRegistry[] =
 {
     {gText_Decoration2},
     {gText_PackUp},
+    {COMPOUND_STRING("HOME PC")},
     {gText_Exit},
 };
 

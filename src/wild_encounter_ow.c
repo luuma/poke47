@@ -15,8 +15,10 @@
 #include "overworld.h"
 #include "random.h"
 #include "roamer.h"
+#include "safari_zone.h"
 #include "script.h"
 #include "script_movement.h"
+#include "secret_base.h"
 #include "sprite.h"
 #include "sound.h"
 #include "task.h"
@@ -809,7 +811,7 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y)
     u32 headerId = GetCurrentMapWildMonHeaderId();
     u32 metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
-    if (headerId == HEADER_NONE)
+    if (headerId == HEADER_NONE || (CurMapIsSecretBase() && SafariZoneGetActivePokeblock() == NULL))
     {
         if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS)
         {

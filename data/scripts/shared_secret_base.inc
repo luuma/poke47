@@ -62,9 +62,18 @@ SecretBase_EventScript_PCMainMenuWithoutRegister::
 	switch VAR_RESULT
 	case 0, SecretBase_EventScript_PCDecorationMenu
 	case 1, SecretBase_EventScript_PCPackUp
-	case 2, SecretBase_EventScript_PCTurnOff
+	case 2, SecretBase_EventScript_AccessPlayersPC
+	case 3, SecretBase_EventScript_PCTurnOff
 	case MULTI_B_PRESSED, SecretBase_EventScript_PCTurnOff
 	end
+
+SecretBase_EventScript_AccessPlayersPC::
+	playse SE_PC_LOGIN
+	msgbox gText_AccessedPlayersPC, MSGBOX_DEFAULT
+	special PlayerPC
+	goto SecretBase_EventScript_PCMainMenuWithoutRegister
+	end
+
 
 SecretBase_EventScript_PCPackUp::
 	msgbox SecretBase_Text_AllDecorationsWillBeReturned, MSGBOX_YESNO
@@ -190,15 +199,20 @@ SecretBase_EventScript_BattleTowerShield::
 	end
 
 SecretBase_EventScript_ToyTV::
-	msgbox SecretBase_Text_ToyTV, MSGBOX_SIGN
+	msgbox SecretBase_Text_ToyTV, MSGBOX_DEFAULT
+        goto_if_eq VAR_FACING, DIR_NORTH, EventScript_TV
+        closemessage
 	end
 
 SecretBase_EventScript_SeedotTV::
-	msgbox SecretBase_Text_SeedotTV, MSGBOX_SIGN
+	msgbox SecretBase_Text_SeedotTV, MSGBOX_DEFAULT
+        goto_if_eq VAR_FACING, DIR_NORTH, EventScript_TV
+        closemessage
 	end
 
 SecretBase_EventScript_SkittyTV::
-	msgbox SecretBase_Text_SkittyTV, MSGBOX_SIGN
+	msgbox SecretBase_Text_SkittyTV, MSGBOX_DEFAULT
+        goto_if_eq VAR_FACING, DIR_NORTH, EventScript_TV
 	end
 
 SecretBase_Text_SmallIndentInWall::
