@@ -1283,6 +1283,38 @@ static u16 GetDecorationElevation(u8 decoration, u8 tileIndex)
     }
 }
 
+void SetDecorationBerry(u8 x, u8 y)// pretty sure this is poor. but looping in opposite direction is smart here. means objevent id can always have berry id. we update berry from it splantpot
+{
+    u8 i;
+    u8 j;
+
+    for (i = NUM_DECORATION_FLAGS - 1; i >= (NUM_DECORATION_FLAGS - 10); i--)
+    {
+
+        if (FlagGet(FLAG_DECORATION_1 + i) == TRUE)
+        {
+            FlagClear(FLAG_DECORATION_1 + i);
+            for (j = 0; j < gMapHeader.events->objectEventCount; j++)
+            {
+                if (gMapHeader.events->objectEvents[j].flagId == FLAG_DECORATION_1 + i)
+                    break;
+            }
+            VarSet(
+                VAR_OBJ_GFX_ID_0 + (gMapHeader.events->objectEvents[j].graphicsId - OBJ_EVENT_GFX_VAR_0),
+                OBJ_EVENT_GFX_BERRY_TREE);//OBJ_EVENT_GFX_BERRY_TREE);
+
+            gSpecialVar_0x8005 = gMapHeader.events->objectEvents[j].localId;
+            gSpecialVar_0x8006 = x;
+            gSpecialVar_0x8007 = y;
+            u8 objectEventId = TrySpawnObjectEvent(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+            TryMoveObjectEventToMapCoords(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, gSpecialVar_0x8006, gSpecialVar_0x8007);
+            TryOverrideObjectEventTemplateCoords(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+            TryOverrideTemplateCoordsForObjectEvent(&gObjectEvents[objectEventId], MOVEMENT_TYPE_BERRY_TREE_GROWTH);
+            break;
+        }
+    }
+}
+
 static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, u16 decoration)
 {
     u16 i, j;
@@ -1318,6 +1350,10 @@ static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, 
                 MapGridSetMetatileEntryAt(x, y, (gDecorations[decoration].tiles[j * decWidth + i] + (NUM_TILES_IN_PRIMARY | overlapsWall)) | impassableFlag | elevation);
             else
                 MapGridSetMetatileIdAt(x, y, (gDecorations[decoration].tiles[j * decWidth + i] + (NUM_TILES_IN_PRIMARY | overlapsWall)) | impassableFlag);
+            if (gDecorations[decoration].id == DECOR_POT)
+            {
+                SetDecorationBerry(x - MAP_OFFSET, y - MAP_OFFSET);
+            }
         }
     }
 }
@@ -1584,7 +1620,7 @@ static bool8 CanPlaceDecoration(u8 taskId, const struct Decoration *decoration)
                 curX = gTasks[taskId].tCursorX + j;
                 behaviorAt = MapGridGetMetatileBehaviorAt(curX, curY);
                 layerType = GetAttributeByMetatileIdAndMapLayout(NUM_TILES_IN_PRIMARY + decoration->tiles[(mapY - 1 - i) * mapX + j], METATILE_ATTRIBUTE_LAYER_TYPE, FALSE);
-                if (!MetatileBehavior_IsNormal(behaviorAt) && !IsSecretBaseTrainerSpot(behaviorAt, layerType))
+                if (!(MetatileBehavior_IsNormal(behaviorAt) || MetatileBehavior_IsIndoorEncounter(behaviorAt)) && !IsSecretBaseTrainerSpot(behaviorAt, layerType))
                     return FALSE;
 
                 if (!IsntInitialPosition(taskId, curX, curY, layerType))
@@ -1601,7 +1637,7 @@ static bool8 CanPlaceDecoration(u8 taskId, const struct Decoration *decoration)
             curX = gTasks[taskId].tCursorX + j;
             behaviorAt = MapGridGetMetatileBehaviorAt(curX, curY);
             layerType = GetAttributeByMetatileIdAndMapLayout(NUM_TILES_IN_PRIMARY + decoration->tiles[j], METATILE_ATTRIBUTE_LAYER_TYPE, FALSE);
-            if (!MetatileBehavior_IsNormal(behaviorAt) && !MetatileBehavior_IsSecretBaseNorthWall(behaviorAt))
+            if (!(MetatileBehavior_IsNormal(behaviorAt) || MetatileBehavior_IsIndoorEncounter(behaviorAt)) && !MetatileBehavior_IsSecretBaseNorthWall(behaviorAt))
                 return FALSE;
 
             if (!IsntInitialPosition(taskId, curX, curY, layerType))

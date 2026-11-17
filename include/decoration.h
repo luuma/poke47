@@ -71,5 +71,6 @@ void ShowDecorationCategoriesWindow(u8 taskId);
 void CopyDecorationCategoryName(u8 *dest, u8 category);
 bool8 IsSelectedDecorInThePC(void);
 u8 AddDecorationIconObject(u8 decor, s16 x, s16 y, u8 priority, u16 tilesTag, u16 paletteTag);
+void SetDecorationBerry(u8 x, u8 y);
 
 #endif //GUARD_DECORATION_H

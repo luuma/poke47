@@ -3,7 +3,6 @@
   "name": "SecretBase_YellowCave4",
   "layout": "LAYOUT_SECRET_BASE_YELLOW_CAVE4",
   "music": "MUS_FORTREE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SECRET_BASE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -90,7 +89,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_10",
       "script": "0x0",
       "flag": "FLAG_DECORATION_5"
     },
@@ -103,7 +102,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_9",
       "script": "0x0",
       "flag": "FLAG_DECORATION_6"
     },
@@ -116,7 +115,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_8",
       "script": "0x0",
       "flag": "FLAG_DECORATION_7"
     },
@@ -129,7 +128,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_7",
       "script": "0x0",
       "flag": "FLAG_DECORATION_8"
     },
@@ -142,7 +141,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_6",
       "script": "0x0",
       "flag": "FLAG_DECORATION_9"
     },
@@ -155,7 +154,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_5",
       "script": "0x0",
       "flag": "FLAG_DECORATION_10"
     },
@@ -168,7 +167,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_4",
       "script": "0x0",
       "flag": "FLAG_DECORATION_11"
     },
@@ -181,7 +180,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_3",
       "script": "0x0",
       "flag": "FLAG_DECORATION_12"
     },
@@ -194,7 +193,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_2",
       "script": "0x0",
       "flag": "FLAG_DECORATION_13"
     },
@@ -207,7 +206,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_SECRET_BASE_1",
       "script": "0x0",
       "flag": "FLAG_DECORATION_14"
     }
@@ -222,5 +221,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

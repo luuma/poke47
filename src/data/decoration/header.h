@@ -2055,10 +2055,10 @@ const struct Decoration gDecorations[] =
         .name = _("BERRY POT"),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
-        .category = DECORCAT_ORNAMENT,
+        .category = DECORCAT_PLANT,
         .price = 1000,
         .description = COMPOUND_STRING(
-            "A plant pot.\n"
+            "A low trough.\n"
             "It allows you to\n"
             "plant BERRIES."),
         .tiles = DecorGfx_POT,

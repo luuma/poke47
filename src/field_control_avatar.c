@@ -551,6 +551,17 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return EventScript_Questionnaire;
     if (MetatileBehavior_IsTrainerHillTimer(metatileBehavior) == TRUE)
         return EventScript_TrainerHillTimer;
+    if (MetatileBehavior_IsBerryTreeSoil(metatileBehavior) == TRUE && CurMapIsSecretBase())
+    {
+        u8 objectEventId;
+        objectEventId = GetObjectEventIdByPosition(position->x, position->y, position->elevation);
+        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].localId != LOCALID_PLAYER)
+        {
+            gSelectedObjectEvent = objectEventId;
+            gSpecialVar_LastTalked = gObjectEvents[GetObjectEventIdByPosition(position->x, position->y, position->elevation)].localId;
+            return BerryTreeScript;// workaround for secret bases doing nothing otherwise. 
+        }
+    }
     if (IS_FRLG)
     {
         if (MetatileBehavior_IsFood(metatileBehavior) == TRUE)

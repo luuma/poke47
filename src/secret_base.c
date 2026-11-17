@@ -580,6 +580,11 @@ void InitSecretBaseDecorationSprites(void)
         if (decorations[i] == DECOR_NONE)
             continue;
 
+        if (gDecorations[decorations[i]].id == DECOR_POT && VarGet(VAR_SECRET_BASE_INITIALIZED))
+        {
+            SetDecorationBerry((decorationPositions[i] >> 4), (decorationPositions[i] & 0xF));
+        }
+
         permission = gDecorations[decorations[i]].permission;
         category = gDecorations[decorations[i]].category;
         if (permission == DECORPERM_SPRITE)
