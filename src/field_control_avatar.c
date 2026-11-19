@@ -539,8 +539,6 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return LittlerootTown_BrendansHouse_2F_EventScript_WallClock;// new
     if (MetatileBehavior_IsRedClock(metatileBehavior) == TRUE)
         return LittlerootTown_MaysHouse_2F_EventScript_WallClock;// new
-    if (MetatileBehavior_IsBed(metatileBehavior) == TRUE)
-        return Route119_WeatherInstitute_1F_EventScript_Bed;// new
     if (MetatileBehavior_IsBlueprint(metatileBehavior) == TRUE)
         return EventScript_Blueprint;
     if (MetatileBehavior_IsPlayerFacingWirelessBoxResults(metatileBehavior, direction) == TRUE)

@@ -684,3 +684,7 @@ const u16 DecorGfx_POT[] = {
     DECOR_TILE(basepot)
 };
 
+const u16 DecorGfx_VENDING[] = {
+    DECOR_TILE(VendingTop),
+    DECOR_TILE(Vending)
+};

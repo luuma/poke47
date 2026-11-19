@@ -1457,14 +1457,6 @@ bool8 MetatileBehavior_IsRedClock(u8 metatileBehavior)
         return FALSE;
 }
 
-bool8 MetatileBehavior_IsBed(u8 metatileBehavior)
-{
-    if (metatileBehavior == MB_RESTING_BED)
-        return TRUE;
-    else
-        return FALSE;
-}
-
 bool8 MetatileBehavior_IsBlueprint(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_BLUEPRINT)

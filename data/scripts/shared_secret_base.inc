@@ -192,6 +192,8 @@ SecretBase_EventScript_ShieldOrToyTV::
 	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_ToyTV
 	goto_if_eq VAR_RESULT, 2, SecretBase_EventScript_SeedotTV
 	goto_if_eq VAR_RESULT, 3, SecretBase_EventScript_SkittyTV
+	goto_if_eq VAR_RESULT, 4, LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine
+	goto_if_eq VAR_RESULT, 5, Route119_WeatherInstitute_1F_EventScript_Bed
 	end
 
 SecretBase_EventScript_BattleTowerShield::

@@ -1944,8 +1944,6 @@ void CheckInteractedWithFriendsFurnitureBottom(void)
     case METATILE_SecretBase_ColorfulPlant_BaseRight2:
     case METATILE_SecretBase_BigPlant_BaseLeft1:
     case METATILE_SecretBase_BigPlant_BaseRight1:
-    case METATILE_SecretBase_BigPlant_BaseLeft2:
-    case METATILE_SecretBase_BigPlant_BaseRight2:
     case METATILE_SecretBase_GorgeousPlant_BaseLeft1:
     case METATILE_SecretBase_GorgeousPlant_BaseRight1:
     case METATILE_SecretBase_GorgeousPlant_BaseLeft2:

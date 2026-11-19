@@ -3127,7 +3127,7 @@ static enum Species GetBerryPestSpecies(u8 berryId)
                     return SPECIES_AIPOM;
                     break;
                 case BERRY_COLOR_GREEN:
-                    return SPECIES_CATERPIE;
+                    return SPECIES_PINECO;
                     break;
                 case BERRY_COLOR_YELLOW:
                     return SPECIES_KAKUNA;

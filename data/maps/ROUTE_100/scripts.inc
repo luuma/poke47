@@ -14,6 +14,7 @@ ROUTE_100_OnFrame::
 	.2byte 0
 
 
+route100_displayislandbounties::
 Route100_EventScript_TrainerTips::
 	msgbox Route100_Text_TrainerTipsGauntletIsland, MSGBOX_SIGN
 	end
@@ -48,6 +49,18 @@ Route100_EventScript_YouLostThereforeLossPoints::
         releaseall
         end
 
+
+Route100_LossPointsShop::
+        lock
+        goto_if_ne VAR_GAUNTLET_LOSS_POINTS, 0, gauntletgoshopping
+        msgbox Route100_Text_LossPointsNone
+        release
+        end
+
+
+gauntletgoshopping::
+        call_if_set FLAG_TEMP_1, gauntletfastmsglosspointshop
+        call_if_unset FLAG_TEMP_1, gauntletslowmsglosspointshop
 gaunteltfuckingyouhavesomepoints::
 	goto_if_eq VAR_GAUNTLET_LOSS_POINTS, 0, gauntletreleasened @perhaps should do the free loss point here but this would be strange messages.
 	buffernumberstring STR_VAR_1, VAR_GAUNTLET_LOSS_POINTS
@@ -56,6 +69,27 @@ gaunteltfuckingyouhavesomepoints::
 gauntletreleasened::
         releaseall
         end
+
+gauntletfastmsglosspointshop::
+        msgbox Route100_Text_LossPointsShop
+        return
+
+gauntletslowmsglosspointshop::
+        msgbox Route100_Text_LossPointsShopNew
+        setflag FLAG_TEMP_1
+        return
+
+Route100_Text_LossPointsNone:
+	.string "You have no GAUNTLET ISLAND LOSS\n"
+	.string "POINTS. Be more willing to lose.$"
+
+
+Route100_Text_LossPointsShopNew:
+	.string "What? Teleporting? Don't be silly,\n"
+ 	.string "child, I just walked here. Geheh.\p"
+Route100_Text_LossPointsShop:
+	.string "Welcome to the LOSS POINT shop.$"
+
 
 Route100_Text_LossPointsHave:
 	.string "{PLAYER} has {STR_VAR_1} LOSS POINTS.\n"
@@ -314,7 +348,7 @@ Route100_Text_MoreThanOnePartyMember:
 	.string "if you wouldn't mind.$"
 
 
-Route100_FUCKIT::
+Route100_DEBUG::
 	lock
         call_if_lt VAR_GAUNTLET_LOSS_POINTS, 10, Route100_setto999losspoints
 	goto Route100_LossPointShop

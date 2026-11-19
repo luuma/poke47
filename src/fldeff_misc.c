@@ -1174,6 +1174,22 @@ void InteractWithShieldOrTVDecoration(void)
 
         VarSet(VAR_SECRET_BASE_LOW_TV_FLAGS, VarGet(VAR_SECRET_BASE_LOW_TV_FLAGS) | SECRET_BASE_USED_TV);
         break;
+    case METATILE_SecretBase_Vending:
+        gSpecialVar_Result = 4;
+
+        if (!VarGet(VAR_CURRENT_SECRET_BASE))
+            return;
+
+        break;
+    case METATILE_SecretBase_basebed_top:
+    case METATILE_SecretBase_basebed_bottom:
+        gSpecialVar_Result = 5;
+
+        if (!VarGet(VAR_CURRENT_SECRET_BASE))
+            return;
+
+        break;
+
     }
 }
 

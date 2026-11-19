@@ -6,6 +6,7 @@
 #include "item.h"
 #include "pokemon_storage_system.h"
 #include "pokemon.h"
+#include "pokedex.h"
 #include "random.h"
 #include "script.h"
 #include "caps.h"
@@ -84,6 +85,38 @@ static void InitGauntletBagItems(void)//COPY of initpyramiditems but gives some 
     return;
 }
 
+
+static const u16 sGauntletRewardPokemon[][3] = // IF FLAG UNSET, THIS IS ADDED TO ALTERING CAVE.
+{
+    [0] = {SPECIES_TURTWIG, SPECIES_VIRIZION, 20},/////
+    [1] = {SPECIES_CHIMCHAR, SPECIES_COBALION, 20},////////
+    [2] = {SPECIES_PIPLUP, SPECIES_KELDEO, 20},/////////
+    [3] = {SPECIES_MUNNA, SPECIES_UXIE, 20},//////////
+    [4] = {SPECIES_KLINK, SPECIES_MESPRIT, 20},//////
+    [5] = {SPECIES_FLABEBE, SPECIES_AZELF, 20},////////
+    [6] = {SPECIES_RESHIRAM, SPECIES_DIALGA, 50},
+    [7] = {SPECIES_ZEKROM, SPECIES_PALKIA, 50},
+    [8] = {SPECIES_KYUREM, SPECIES_GIRATINA, 50},
+    [9] = {SPECIES_HEATMOR, SPECIES_HEATRAN, 20},
+    [10] = {SPECIES_GLAMEOW, SPECIES_REGIGIGAS, 5},///
+    [11] = {SPECIES_MINCCINO, SPECIES_TERRAKION, 15},/////////
+    [12] = {SPECIES_POPPLIO, SPECIES_XERNEAS, 50},
+    [13] = {SPECIES_LITTEN, SPECIES_YVELTAL, 50},
+    [14] = {SPECIES_ROWLET, SPECIES_ZYGARDE, 50},
+    [15] = {SPECIES_GRUBBIN, SPECIES_COSMOG, 5},//////////
+    [16] = {SPECIES_AXEW, SPECIES_NECROZMA, 45},
+    [17] = {SPECIES_REGIGIGAS, SPECIES_ARCEUS, 80},
+    [18] = {SPECIES_PUMPKABOO, SPECIES_VICTINI, 15},////////////////
+    [19] = {SPECIES_KRICKETOT, SPECIES_MELOETTA, 15},////////
+    [20] = {SPECIES_TAPU_FINI, SPECIES_HOOPA, 50},
+    [21] = {SPECIES_TAPU_BULU, SPECIES_VOLCANION, 50},
+    [22] = {SPECIES_TAPU_LELE, SPECIES_MAGEARNA, 50},
+    [23] = {SPECIES_TAPU_KOKO, SPECIES_ZERAORA, 50}
+};
+
+// FOR THE UI, all we do is assemble a string in strvar4 and print it. the usual lmao. text colour to display previous completions, which is done via the dex flag of the mon. 
+// At a later stage, we must replace this dex flag check with something proper.
+
 static bool32 GauntletPartySetup(void)
 {
     //if (GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES) != SPECIES_NONE)
@@ -122,6 +155,24 @@ static bool32 GauntletPartySetup(void)
     }
     GiveMonInitialMoveset(&gParties[B_TRAINER_PLAYER][0]);
     CalculateMonStats(&gParties[B_TRAINER_PLAYER][0]);
+
+    if (!FlagGet(FLAG_ALTERING_CAVE_ENC))// if we have no uncollected legendary in altering cave
+    {
+        species = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES);
+        VarSet(VAR_ALTERING_CAVE_ENC, 0);//clear 
+        VarSet(VAR_ALTERING_CAVE_ENC_LV, 15);
+        u32 i;
+        for (i=0; i<24; i++)
+        {
+            enum Species bountyspecies = sGauntletRewardPokemon[i][1];
+            if (sGauntletRewardPokemon[i][0] == species 
+&& !GetSetPokedexFlag(SpeciesToNationalPokedexNum(bountyspecies), FLAG_GET_CAUGHT))// check devolved form vs reward
+            {
+                VarSet(VAR_ALTERING_CAVE_ENC, bountyspecies);
+                VarSet(VAR_ALTERING_CAVE_ENC_LV, sGauntletRewardPokemon[i][2]);
+            }
+        }
+    }
     return TRUE;
 }
 static u8 Squash(struct Pokemon *mon1, struct BoxPokemon *checkingMon)

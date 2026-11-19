@@ -226,13 +226,28 @@ GauntletIsland_AltarSpeed::
     setvar VAR_0x8008, STAT_SPEED
     call GauntletIsland_AltarBlessing
     setflag FLAG_GAUNTLET_SPEED_ALTAR
+    call_if_lt VAR_ALTERING_CAVE_WILD_SET, 9, GauntletIsland_IncrementAlteringCave @ 9 = num_ALTERING_CAVE_TABLES
+    call_if_ge VAR_ALTERING_CAVE_WILD_SET, 9, GauntletIsland_AlteringCaveTo1
     msgbox GauntletIsland_AltarSpeedVictory
+    call_if_ne VAR_ALTERING_CAVE_ENC, 0, GauntletIsland_AlteringCaveBounty
 GauntletIsland_AltarSpeedjUMP::
     goto_if_gt VAR_GAUNTLET_7, 0, GauntletIsland_AltarQuiet
     goto_if_eq VAR_GAUNTLET_7, 0, GauntletIsland_Boon7
     releaseall
     end
 
+GauntletIsland_AlteringCaveTo1:
+    setvar VAR_ALTERING_CAVE_WILD_SET, 1
+    return
+
+GauntletIsland_IncrementAlteringCave:
+    addvar VAR_ALTERING_CAVE_WILD_SET, 1
+    return
+
+GauntletIsland_AlteringCaveBounty:
+    setflag FLAG_ALTERING_CAVE_ENC
+    msgbox GauntletIsland_AltarSpeedVisitor
+    return
 
 GauntletIsland_AltarSpeedInscription:
 	.string "An engraving on the ALTAR reads\n"
@@ -246,7 +261,13 @@ GauntletIsland_AltarSpeedTouch:
 GauntletIsland_AltarSpeedVictory:
 	.string "The light of judgment heals you.\n"
 	.string "Your party's SPEED stat potential\l"
-	.string "is now maximised.$"
+	.string "is now maximised.\n"
+	.string "You sensed something, somewhere\n"
+	.string "was ALTERED.$"
+
+GauntletIsland_AltarSpeedVisitor:
+	.string "In fact, that ALTERED CAVE\n"
+	.string "may have a special visitor.$"
 
 
 GauntletIsland_AltarTWIN::

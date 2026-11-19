@@ -2005,7 +2005,7 @@ const struct Decoration gDecorations[] =
         .icon = {NULL, NULL},
     },
 
-    [DECOR_BED] = // from norman
+    [DECOR_BED] = // from aaron maybe??
     {
         .id = DECOR_BED,
         .name = _("CAMPING BED"),
@@ -2038,7 +2038,7 @@ const struct Decoration gDecorations[] =
     {
         .id = DECOR_FEEDER,
         .name = _("{POKEBLOCK} FEEDER"),
-        .permission = DECORPERM_SOLID_FLOOR,
+        .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
         .category = DECORCAT_ORNAMENT,
         .price = 6000,
@@ -2049,7 +2049,7 @@ const struct Decoration gDecorations[] =
         .tiles = DecorGfx_FEEDER,
         .icon = {NULL, NULL},
     },
-    [DECOR_POT] =
+    [DECOR_POT] = // maybe from dad gym
     {
         .id = DECOR_POT,
         .name = _("BERRY POT"),
@@ -2062,6 +2062,21 @@ const struct Decoration gDecorations[] =
             "It allows you to\n"
             "plant BERRIES."),
         .tiles = DecorGfx_POT,
+        .icon = {NULL, NULL},
+    },
+    [DECOR_VENDING] = // would be funny if sold in sale and, once bought, a setmaptile deleted a vending machine on the top floor.
+    {
+        .id = DECOR_VENDING,
+        .name = _("VENDING MCHN"),
+        .permission = DECORPERM_BEHIND_FLOOR,
+        .shape = DECORSHAPE_1x2,
+        .category = DECORCAT_ORNAMENT,
+        .price = 10000,
+        .description = COMPOUND_STRING(
+            "A machine that\n"
+            "is stocked by\n"
+            "a secret guild."),
+        .tiles = DecorGfx_VENDING,
         .icon = {NULL, NULL},
     }
 };

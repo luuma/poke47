@@ -2565,6 +2565,8 @@ bool8 ScrCmd_setwildbattle(struct ScriptContext *ctx)
     return FALSE;
 }
 
+
+
 bool8 ScrCmd_dowildbattle(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
@@ -3883,6 +3885,50 @@ void BufferCountBerries(struct ScriptContext *ctx)
 }
 
 
+bool8 ScrCmd_AlteringCaveLegendary(struct ScriptContext *ctx)
+{
+    enum Species species = VarGet(VAR_ALTERING_CAVE_ENC);
+    u8 level =  VarGet(VAR_ALTERING_CAVE_ENC_LV);
+
+    Script_RequestEffects(SCREFF_V1);
+
+    CreateScriptedWildMon(species, level, ITEM_NONE);
+    sIsScriptedWildDouble = FALSE;
+    return FALSE;
+}
+
+void alteringcavevartolocalidALTERINGCAVEENCOUNTER(struct ScriptContext *ctx)
+{
+    enum Species species = VarGet(VAR_ALTERING_CAVE_ENC);
+
+    if(!(GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT)))
+    {
+        FlagClear(FLAG_ALTERING_CAVE_ENCOUNTER_OBJECT);
+        VarSet(VAR_OBJ_GFX_ID_0, (OBJ_EVENT_MON + species));
+        gSpecialVar_0x8005 = LOCALID_ALTERINGCAVEENCOUNTER;
+        u32 loc = species % 3;
+        if (loc == 1)
+        {
+            gSpecialVar_0x8006 = 18;
+            gSpecialVar_0x8007 = 15;
+        }
+        else if (loc == 2)
+        {
+            gSpecialVar_0x8006 = 7;
+            gSpecialVar_0x8007 = 15;
+        }
+        else
+        {
+            gSpecialVar_0x8006 = 27;
+            gSpecialVar_0x8007 = 11;
+        }
+        TrySpawnObjectEvent(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+        TryMoveObjectEventToMapCoords(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, gSpecialVar_0x8006, gSpecialVar_0x8007);
+        TryOverrideObjectEventTemplateCoords(gSpecialVar_0x8005, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+    }
+}
+
+    
 
 bool8 dolegendarybattleincdouble(struct ScriptContext *ctx)
 {

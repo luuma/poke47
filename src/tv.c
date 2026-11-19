@@ -303,8 +303,8 @@ static const struct {
         .location = MAP_NUM(MAP_ROUTE118),
     },
     {
-        .species = SPECIES_CASTFORM,
-        .moves = {MOVE_RAIN_DANCE, MOVE_HAIL, MOVE_DISARM, MOVE_SUNNY_DAY},
+        .species = SPECIES_TANGELA,
+        .moves = {MOVE_CONSTRICT, MOVE_ABSORB, MOVE_DISARM, MOVE_BIND},
         .level = 25,
         .location = MAP_NUM(MAP_ROUTE119),
     },
@@ -468,19 +468,33 @@ static const struct {
 
 // (safari zone) alolans
 
-// (trees postgame, 33% chance, colour dependent) kakuna caterpie aipom illumise heracross wurmple. (5% chance, any tree) munchlax
+// (trees postgame, 33% chance, colour dependent) kakuna pineco aipom illumise heracross wurmple. (5% chance, any tree) munchlax
 
 // (game corner postgame) teddiursa delibird voltorb igglybuff cleffa togepi mimejr wynaut porygon 
 // (weather institute) castform
 
-/// todo: altering cave daily somehow (snubbull, sentret, machop, tangela, happiny?, mareep)
+// todo: altering cave daily somehow (snubbull, sentret, machop, tangela, happiny?, mareep)
 
+/// secret bases: pidgey spearow hoenn starters snubbull happiny ELekid magby
+
+// STEVENS room : solrock lunatone bagon
+
+// ALTERING CAVE LOOP 
+//ONIX RHYHORN LARVITAR CHARMANDER
+//PINSIR YANMA CATERPIE BULBASAUR
+//PSYDUCK SLOWPOKE MARILL SQUIRTLE
+//SLUGMA TORKOAL MACHOP CYNDAQUIL
+//CORPHISH SNEASEL MAKUHITA TOTODILE
+//CACNEA TRAPINCH DUNSPARCE CHIKORITA
+//DROWZEE FARFETCHD KANGASKHAN FEEBAS
+//SKARMORY SWINUB PHANPY BELDUM
+//UNOWN
 
 // so many. probably not this patch.
-// starters legendaries
-//  pidgey spearow ekans oddish, psyd, machop, ponta, slowp,  farf, dodo, onix, drowzz, rhorn, chansey, tangela, kanga, staryu, electa, magb, pinsir, tauros, 
-// sentret hoothoot chinchou natu, mareep, marill, sunkern, yanma, murkrow, unown, pineco, dunsparce, gligar, snubbull, qwilf, sneasle, teddiursa, slugma, swinub, skarm, houndour, phanpy, stantler, miltank, larv
-// poochyena lotad, seedot, taillow, slakoth, makuhita, skitty, meditite, electrike, plusle, minun, carv, torkoal, spinda, trapinch, cacnea, zangoos, seviper, solrock, lunatone, barboach, corph, feebas, duskull tropius chingling absol, relicanth, luvdisc, bagon, beldum 
+// legendaries
+// ekans ponta, dodo, staryu, tauros, 
+// sentret hoothoot chinchou natu, mareep, sunkern, yanma, murkrow, GLIGAR, qwilf, teddiursa, houndour, stantler, miltank, larv
+// poochyena, lotad, seedot, taillow, slakoth, makuhita, skitty, meditite, electrike, plusle, minun, carv, spinda, zangoos, seviper, solrock, lunatone, barboach, duskull tropius chingling absol, relicanth, luvdisc, 
 // reaper cloth protector magmarizer electirizer
 
 
