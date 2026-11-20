@@ -360,6 +360,7 @@ static void DebugAction_Give_DayCareEgg(u8 taskId);
 static void DebugAction_Sound_SE(u8 taskId);
 static void DebugAction_Sound_SE_SelectId(u8 taskId);
 static void DebugAction_Sound_MUS(u8 taskId);
+static void DebugAction_Sound_MUS2(u8 taskId);
 static void DebugAction_Sound_MUS_SelectId(u8 taskId);
 
 static void DebugAction_BerryFunctions_ClearAll(u8 taskId);
@@ -3952,6 +3953,52 @@ static void DebugAction_Sound_SE_SelectId(u8 taskId)
         m4aSongNumStop(gTasks[taskId].tCurrentSong);
     }
 }
+
+
+void DebugJukebox(void)
+{
+    FreezeObjectEvents();
+    LockPlayerFieldControls();
+    CreateTask(DebugAction_Sound_MUS2, 5);
+    UnlockPlayerFieldControls();
+
+}
+
+
+void DebugMenuMove(void)
+{
+    sDebugMenuListData = AllocZeroed(sizeof(*sDebugMenuListData));
+    sDebugMenuListData->menuType = DEBUG_BASIC_MENU;
+    Debug_ShowMenu(DebugTask_HandleMenuInput_General, sDebugMenu_Actions_Main);
+}
+
+void DebugAction_Sound_MUS2(u8 taskId)
+{
+    u8 windowId;
+    HideMapNamePopUpWindow();
+    LoadMessageBoxAndBorderGfx();
+    windowId = AddWindow(&sDebugMenuWindowTemplateSound);
+    DrawStdWindowFrame(windowId, FALSE);
+
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+
+    StopMapMusic(); //Stop map music to better hear new music
+
+    gTasks[taskId].func = DebugAction_Sound_MUS_SelectId;
+    gTasks[taskId].tSubWindowId = windowId;
+    gTasks[taskId].tInput = FindSong(SONG_MUS, SONG_FIRST_GE, MUS_DUMMY);
+    gTasks[taskId].tDigit = 0;
+    gTasks[taskId].tCurrentSong = gTasks[taskId].tInput;
+
+    // Display initial song
+    StringCopy(gStringVar2, gText_DigitIndicator[0]);
+    ConvertIntToDecimalStringN(gStringVar3, gTasks[taskId].tInput, STR_CONV_MODE_LEADING_ZEROS, DEBUG_NUMBER_DIGITS_ITEMS);
+    StringCopyPadded(gStringVar1, sSongNames[gTasks[taskId].tInput], CHAR_SPACE, 35);
+    StringExpandPlaceholders(gStringVar4, sDebugText_Sound_Music_ID);
+    AddTextPrinterParameterized(windowId, DEBUG_MENU_FONT, gStringVar4, 0, 0, 0, NULL);
+}
+
+
 
 static void DebugAction_Sound_MUS(u8 taskId)
 {

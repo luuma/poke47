@@ -881,6 +881,9 @@
 #define METATILE_SecretBase_TropicalPlant_Base2         0x2DB
 #define METATILE_SecretBase_TropicalPlant_Top           0x2D2
 #define METATILE_SecretBase_TropicalPlant_TopWall       0x2D3
+#define METATILE_SecretBase_Vending                     0x2EA
+#define METATILE_SecretBase_VendingTop                  0x2FA
+#define METATILE_SecretBase_VendingTop2                 0x2FB
 #define METATILE_SecretBase_Wall_TopMid                 0x202
 #define METATILE_SecretBase_YellowBalloon               0x340
 #define METATILE_SecretBase_YellowBrick_Bottom          0x22E
@@ -889,12 +892,9 @@
 #define METATILE_SecretBase_basebed_top                 0x2F7
 #define METATILE_SecretBase_baseblueclock               0x335
 #define METATILE_SecretBase_basepot                     0x2FC
+#define METATILE_SecretBase_pokeblockfeederbase         0x2EE
+#define METATILE_SecretBase_pokeblockfeederbase2        0x2EF
 #define METATILE_SecretBase_pokeblockfeederbasebase     0x2FE
-#define METATILE_SecretBase_Vending               0x2EA
-#define METATILE_SecretBase_VendingTop            0x2FA
-#define METATILE_SecretBase_VendingTop2           0x2FB
-#define METATILE_SecretBase_pokeblockfeederbase   0x2EE
-#define METATILE_SecretBase_pokeblockfeederbase2  0x2EF
 
 // gTileset_SeviiIslands123
 #define METATILE_SeviiIslands123_Door            0x297

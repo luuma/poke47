@@ -195,7 +195,9 @@ Debug_EventScript_Text_AllIVs:
 	.string "IVs: HP{CLEAR_TO 55}{HIGHLIGHT LIGHT_RED}ATK{CLEAR_TO 85}{HIGHLIGHT TRANSPARENT}DEF{CLEAR_TO 115}{HIGHLIGHT LIGHT_RED}SPEED{CLEAR_TO 145}{HIGHLIGHT TRANSPARENT}SPATK{CLEAR_TO 175}{HIGHLIGHT LIGHT_RED}SPDEF{CLEAR_TO 205}{HIGHLIGHT TRANSPARENT}\n{STR_VAR_3}$"
 
 Debug_EventScript_Script_1::
-	release
+	lockall
+	callnative DebugJukebox
+	lockall
 	end
 
 Debug_EventScript_Script_2::
@@ -204,7 +206,7 @@ Debug_EventScript_Script_2::
         goto gauntlet_boon_handler
 
 Debug_EventScript_Script_3::
-	release
+	callnative DebugMenuMove
 	end
 
 Debug_EventScript_Script_4::
