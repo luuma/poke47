@@ -2156,5 +2156,14 @@ extern const u8 gText_OakThisIsListOfPokemon[];
 extern const u8 gText_Boy[];
 extern const u8 gText_Girl[];
 
+extern const u8 gText_lightgrayqmarks[];
+extern const u8 gText_green[];
+extern const u8 gText_darkgray[];
+extern const u8 gText_lightgray[];
+extern const u8 gText_bountyspacer1[];
+extern const u8 gText_bountyspacer2[];
+extern const u8 gText_bountyspacer3[];
+extern const u8 gText_BOUNTIES[];
+extern const u8 gText_para[];
 
 #endif // GUARD_STRINGS_H

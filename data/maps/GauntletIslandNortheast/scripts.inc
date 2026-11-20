@@ -246,6 +246,9 @@ GauntletIsland_IncrementAlteringCave:
 
 GauntletIsland_AlteringCaveBounty:
     setflag FLAG_ALTERING_CAVE_ENC
+    playmoncry VAR_ALTERING_CAVE_ENC, CRY_MODE_ENCOUNTER
+    delay 40
+    waitmoncry
     msgbox GauntletIsland_AltarSpeedVisitor
     return
 

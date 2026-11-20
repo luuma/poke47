@@ -4,11 +4,14 @@
 #include "event_data.h"
 #include "field_specials.h"
 #include "item.h"
+#include "palette.h"
 #include "pokemon_storage_system.h"
 #include "pokemon.h"
 #include "pokedex.h"
 #include "random.h"
 #include "script.h"
+#include "strings.h"
+#include "text_window.h"
 #include "caps.h"
 
 // boons
@@ -39,6 +42,7 @@ static u8 GetGauntletBoon(enum GauntletTypes type, enum GauntletRarity rarity, u
 static void DoGauntletBoonList(u8 stapleWeight, u8 commonWeight, u8 rareWeight, u8 epicWeight);
 static bool8 dynmultipushFromGauntletVar(u32 id);
 static void ResetGauntletVars(void);
+static void Task_DisplayBounties(u8 taskId);
 
 
 static void RespawnAbout24RandomGauntletItemBalls(void)
@@ -105,7 +109,7 @@ static const u16 sGauntletRewardPokemon[][3] = // IF FLAG UNSET, THIS IS ADDED T
     [14] = {SPECIES_ROWLET, SPECIES_ZYGARDE, 50},
     [15] = {SPECIES_GRUBBIN, SPECIES_COSMOG, 5},//////////
     [16] = {SPECIES_AXEW, SPECIES_NECROZMA, 45},
-    [17] = {SPECIES_REGIGIGAS, SPECIES_ARCEUS, 80},
+    [17] = {SPECIES_REGIGIGAS, SPECIES_ARCEUS_NORMAL, 80},
     [18] = {SPECIES_PUMPKABOO, SPECIES_VICTINI, 15},////////////////
     [19] = {SPECIES_KRICKETOT, SPECIES_MELOETTA, 15},////////
     [20] = {SPECIES_TAPU_FINI, SPECIES_HOOPA, 50},
@@ -116,6 +120,99 @@ static const u16 sGauntletRewardPokemon[][3] = // IF FLAG UNSET, THIS IS ADDED T
 
 // FOR THE UI, all we do is assemble a string in strvar4 and print it. the usual lmao. text colour to display previous completions, which is done via the dex flag of the mon. 
 // At a later stage, we must replace this dex flag check with something proper.
+
+void DisplayBounties(void)
+{
+    u8 taskId;
+    LockPlayerFieldControls();
+    taskId = CreateTask(Task_DisplayBounties, 0);
+}
+
+
+static const struct WindowTemplate sWindowTemplate_Rankings =
+{
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 4,
+    .width = 24,
+    .height = 13,
+    .paletteNum = 15,
+    .baseBlock = 1
+};
+static const u8 sTextColor[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+
+
+#define tState             data[0]
+#define tWindowId          data[1]
+
+static void Task_DisplayBounties(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    switch (tState)
+    {
+    case 0:
+        tWindowId = AddWindow(&sWindowTemplate_Rankings);
+        PutWindowTilemap(tWindowId);
+        FillWindowPixelBuffer(tWindowId, PIXEL_FILL(0));
+        LoadUserWindowBorderGfx_(tWindowId, 541, BG_PLTT_ID(13));
+        DrawStdFrameWithCustomTileAndPalette(tWindowId, FALSE, 541, 13);
+        break;
+    case 1:
+        // Print header text
+    u32 i;
+            StringCopy(gStringVar4, gText_BOUNTIES);
+    for(i=0; i<24;i++)
+    {
+        if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(sGauntletRewardPokemon[i][1]), FLAG_GET_CAUGHT))
+        {
+            StringCopy(gStringVar1, gText_green);
+            StringAppend(gStringVar1, GetSpeciesName(sGauntletRewardPokemon[i][0]));
+        }
+        else if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sGauntletRewardPokemon[i][0]), FLAG_GET_SEEN))
+        {
+            StringCopy(gStringVar1, gText_lightgrayqmarks);
+        }
+        else if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(sGauntletRewardPokemon[i][0]), FLAG_GET_CAUGHT))
+        {
+            StringCopy(gStringVar1, gText_darkgray);
+            StringAppend(gStringVar1, GetSpeciesName(sGauntletRewardPokemon[i][0]));
+        }
+        else
+        {
+            StringCopy(gStringVar1, gText_lightgray);
+            StringAppend(gStringVar1, GetSpeciesName(sGauntletRewardPokemon[i][0]));
+        }
+        if (i%4 == 0)
+            StringAppend(gStringVar1, gText_bountyspacer1);
+        else if (i%4 == 1)
+            StringAppend(gStringVar1, gText_bountyspacer2);
+        else if (i%4 == 2)
+            StringAppend(gStringVar1, gText_bountyspacer3);
+        else
+            StringAppend(gStringVar1,  gText_para); 
+        StringAppend(gStringVar4, gStringVar1);
+    }
+        AddTextPrinterParameterized3(tWindowId, FONT_SMALL, 1, 1, sTextColor, 0, gStringVar4);
+        CopyWindowToVram(tWindowId, COPYWIN_FULL);
+        break;
+    case 2:
+        if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
+            break;
+        else
+            return;
+    case 3:
+        ClearStdWindowAndFrameToTransparent(tWindowId, TRUE);
+        ClearWindowTilemap(tWindowId);
+        RemoveWindow(tWindowId);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        UnlockPlayerFieldControls();
+        tState = 0;
+        return;
+    }
+    tState++;
+}
 
 static bool32 GauntletPartySetup(void)
 {

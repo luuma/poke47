@@ -197,7 +197,8 @@ Debug_EventScript_Text_AllIVs:
 Debug_EventScript_Script_1::
 	lockall
 	callnative DebugJukebox
-	lockall
+	waitstate
+	releaseall
 	end
 
 Debug_EventScript_Script_2::

@@ -15,6 +15,12 @@ ROUTE_100_OnFrame::
 
 
 route100_displayislandbounties::
+	lock
+        callnative DisplayBounties
+        waitstate
+        release
+        end
+
 Route100_EventScript_TrainerTips::
 	msgbox Route100_Text_TrainerTipsGauntletIsland, MSGBOX_SIGN
 	end
@@ -52,6 +58,7 @@ Route100_EventScript_YouLostThereforeLossPoints::
 
 Route100_LossPointsShop::
         lock
+        faceplayer
         goto_if_ne VAR_GAUNTLET_LOSS_POINTS, 0, gauntletgoshopping
         msgbox Route100_Text_LossPointsNone
         release

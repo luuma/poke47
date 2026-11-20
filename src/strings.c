@@ -975,6 +975,15 @@ const u8 gText_ByeByeVar1[] = _("Bye-bye, {STR_VAR_2}!");
 const u8 gText_XSentOverY[] = _("{STR_VAR_1} sent over {STR_VAR_3}.");
 const u8 gText_TakeGoodCareOfX[] = _("Take good care of {STR_VAR_3}!");
 
+const u8 gText_lightgrayqmarks[] = _("{COLOR LIGHT_GRAY}???");
+const u8 gText_green[] = _("{COLOR GREEN}");
+const u8 gText_darkgray[] = _("{COLOR DARK_GRAY}");
+const u8 gText_lightgray[] = _("{COLOR LIGHT_GRAY}");
+const u8 gText_bountyspacer3[] = _("{CLEAR_TO 141}");
+const u8 gText_bountyspacer2[] = _("{CLEAR_TO 94}");
+const u8 gText_bountyspacer1[] = _("{CLEAR_TO 47}");
+const u8 gText_para[] = _("\n");
+const u8 gText_BOUNTIES[] = _("{CLEAR_TO 19}{FONT_NORMAL}GAUNTLET CHALLENGE BOUNTIES\n{CLEAR_TO 9}{FONT_SMALL}{COLOR WHITE}Beat 4th ALTAR and visit Altering Cave\n");
 const u8 gText_ThreeQuestionMarks[] = _("???");
 const u8 gText_MaxHP[] = _("MAX. HP");
 const u8 gText_Attack[] = _("ATTACK");
