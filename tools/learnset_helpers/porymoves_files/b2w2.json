@@ -79611,7 +79611,6 @@
       "MOVE_SUBSTITUTE",
       "MOVE_ROCK_SMASH",
       "MOVE_CUT",
-      "MOVE_SURF",
       "MOVE_STRENGTH"
     ],
     "EggMoves": [],
@@ -79740,8 +79739,7 @@
       "MOVE_U_TURN",
       "MOVE_SUBSTITUTE",
       "MOVE_TRICK_ROOM",
-      "MOVE_ROCK_SMASH",
-      "MOVE_STRENGTH"
+      "MOVE_ROCK_SMASH"
     ],
     "EggMoves": [],
     "TutorMoves": [

@@ -3562,11 +3562,12 @@ const struct {
         .levelBuddy = 18,
     },
     {
-        .species = SPECIES_BRONZONG, //////////aight post ai nd nerfs. What if klang? might be op?
-        .moves = {MOVE_CONFUSION, MOVE_MIRROR_SHOT, MOVE_HYPNOSIS, MOVE_SPEED_SWAP},
+        .species = SPECIES_FERROTHORN, //////////REPLACES BRONZONG (CONFUSE RAY MIRRRO SHOT TRICK ROOM HEX ORAN)
+///BELIEVE this is doable. 
+        .moves = {MOVE_GRASS_KNOT, MOVE_METAL_CLAW, MOVE_LEECH_SEED, MOVE_SANDSTORM},
         .level = 19,
         .dynlevel = 0,
-        .item = ITEM_ORAN_BERRY,
+        .item = ITEM_STICKY_BARB,
         .speciesBuddy = SPECIES_BRONZOR,
         .levelBuddy = 16,
 

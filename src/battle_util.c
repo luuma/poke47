@@ -4042,6 +4042,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_SLOW_START:
+            if (gBattleMons[battler].volatiles.slowStartTimer != 0)
+                break;
+            // fallthrough yesssssssss. yyyessssss. 
         case ABILITY_ARMOR_TUNING:
             if (IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(battler))

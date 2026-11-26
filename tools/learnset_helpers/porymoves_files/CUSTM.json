@@ -30021,7 +30021,7 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_QUICK_ATTACK",
-      "MOVE_LEER",
+      "MOVE_COACHING",
       "MOVE_HELPING_HAND",
       "MOVE_WORK_UP",
       "MOVE_METAL_CLAW",
@@ -30052,7 +30052,7 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_QUICK_ATTACK",
-      "MOVE_LEER",
+      "MOVE_COACHING",
       "MOVE_HELPING_HAND",
       "MOVE_WORK_UP",
       "MOVE_SMACK_DOWN",
@@ -30083,7 +30083,7 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_QUICK_ATTACK",
-      "MOVE_LEER",
+      "MOVE_COACHING",
       "MOVE_HELPING_HAND",
       "MOVE_WORK_UP",
       "MOVE_MAGICAL_LEAF",
@@ -30287,10 +30287,9 @@
       "MOVE_DOUBLE_KICK",
       "MOVE_RETALIATE",
       "MOVE_AQUA_TAIL",
-      "MOVE_TAKE_DOWN",
-      "MOVE_SACRED_SWORD",
+      "MOVE_COACHING",
+      "MOVE_WATERFALL",
       "MOVE_SWORDS_DANCE",
-      "MOVE_HYDRO_PUMP",
       "MOVE_CLOSE_COMBAT"
     ],
     "EggMoves": [],
@@ -30325,6 +30324,7 @@
       "MOVE_PSYCHIC",
       "MOVE_HYPER_VOICE",
       "MOVE_ROLE_PLAY",
+      "MOVE_POWER_UP_PUNCH",
       "MOVE_CLOSE_COMBAT",
       "MOVE_PERISH_SONG"
     ],

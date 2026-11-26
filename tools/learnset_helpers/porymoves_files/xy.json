@@ -75970,7 +75970,6 @@
       "MOVE_ROCK_SMASH",
       "MOVE_CONFIDE",
       "MOVE_CUT",
-      "MOVE_SURF",
       "MOVE_STRENGTH"
     ],
     "EggMoves": [],
@@ -76091,8 +76090,7 @@
       "MOVE_ROCK_SMASH",
       "MOVE_POWER_UP_PUNCH",
       "MOVE_DAZZLING_GLEAM",
-      "MOVE_CONFIDE",
-      "MOVE_STRENGTH"
+      "MOVE_CONFIDE"
     ],
     "EggMoves": [],
     "TutorMoves": [

@@ -450,13 +450,62 @@ MtChimney_EventScript_AquaPoochyena::
 MtChimney_EventScript_MeteoriteMachine::
 	lockall
 	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_EventScript_MachineOn
-	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_EventScript_MachineOff
+	goto_if_set FLAG_RECEIVED_COSMOG, MtChimney_EventScript_MachineOff
+	playmoncry SPECIES_COSMOG, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
 	msgbox MtChimney_Text_RemoveTheMeteorite, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_LeaveMeteoriteAlone
 	msgbox MtChimney_Text_PlayerRemovedMeteorite, MSGBOX_DEFAULT
 	giveitem ITEM_METEORITE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_METEORITE
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_COSMOG
+	givemon SPECIES_COSMOG, 1, ITEM_BEAST_BALL
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, MeteoriteMachine_ReceiveCosmogParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, MeteoriteMachine_ReceiveCosmogPC
+	goto Common_EventScript_NoMoreRoomForPokemon
+	end
+
+MeteoriteMachine_ReceiveCosmogParty::
+	call MeteoriteMachine_ReceiveCosmogFanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MeteoriteMachine_Setflag
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto MeteoriteMachine_Setflag
+	end
+
+MeteoriteMachine_ReceiveCosmogPC::
+	call MeteoriteMachine_ReceiveCosmogFanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MeteoriteMachine_SendCosmogToPCT
+	call Common_EventScript_NameReceivedBoxMon
+	goto Route119_WeatherInstitute_2F_EventScript_SendCastformToPCT
+	end
+
+MeteoriteMachine_SendCosmogToPCT::
+	call Common_EventScript_TransferredToPC
+	goto MeteoriteMachine_Setflag
+	end
+
+MeteoriteMachine_ReceiveCosmogFanfare::
+	playfanfare MUS_OBTAIN_ITEM
+	message Route119_WeatherInstitute_2F_Text_PlayerReceivedCastformT
+	waitmessage
+	waitfanfare
+	playmoncry SPECIES_COSMOG, CRY_MODE_NORMAL
+	delay 40
+	waitmoncry
+	bufferspeciesname STR_VAR_1, SPECIES_COSMOG
+	return
+
+Route119_WeatherInstitute_2F_Text_PlayerReceivedCastformT:
+	.string "{PLAYER} was joined by a very\n$"
+	.string "odd little creature…?$"
+
+
+MeteoriteMachine_Setflag::
+	setflag FLAG_RECEIVED_COSMOG
 	releaseall
 	end
 
