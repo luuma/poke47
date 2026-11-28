@@ -4,7 +4,7 @@ voice_group route104
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_slap_bass, 43, 205, 103, 200
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_18, 0, 3, 5, 7
 	voice_directsound 60, 0, DirectSoundWaveData_pinball_11_vibraphone, 255, 241, 0, 232
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_piano1_48, 255, 250, 0, 239
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

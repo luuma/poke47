@@ -490,7 +490,7 @@ MeteoriteMachine_SendCosmogToPCT::
 
 MeteoriteMachine_ReceiveCosmogFanfare::
 	playfanfare MUS_OBTAIN_ITEM
-	message Route119_WeatherInstitute_2F_Text_PlayerReceivedCastformT
+	message MeteoriteMachine_Text_ReceiveCosmog
 	waitmessage
 	waitfanfare
 	playmoncry SPECIES_COSMOG, CRY_MODE_NORMAL
@@ -499,7 +499,7 @@ MeteoriteMachine_ReceiveCosmogFanfare::
 	bufferspeciesname STR_VAR_1, SPECIES_COSMOG
 	return
 
-Route119_WeatherInstitute_2F_Text_PlayerReceivedCastformT:
+MeteoriteMachine_Text_ReceiveCosmog:
 	.string "{PLAYER} was joined by a very\n$"
 	.string "odd little creature…?$"
 
