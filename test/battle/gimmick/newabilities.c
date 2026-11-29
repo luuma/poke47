@@ -3,6 +3,52 @@
 #include "battle_ai_util.h"
 
 
+SINGLE_BATTLE_TEST("POKE47: Null Omnistab", s16 damage)
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_SILVALLY; }
+    PARAMETRIZE { species = SPECIES_TYPE_NULL; }
+
+    GIVEN {
+        PLAYER(species);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN {MOVE(player, MOVE_X_SCISSOR); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.5), results[1].damage); // 
+    }
+}
+
+SINGLE_BATTLE_TEST("POKE47: Null Ignores Sand and hail")
+{
+    GIVEN {
+        PLAYER(SPECIES_TYPE_NULL) { Ability(ABILITY_NONE); }
+        OPPONENT(SPECIES_FERROTHORN);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SANDSTORM); MOVE(opponent, MOVE_LEECH_SEED);}
+        TURN { MOVE(player, MOVE_HAIL);}
+    } SCENE {
+        NONE_OF { HP_BAR(player); }
+        HP_BAR(opponent);
+        NONE_OF { HP_BAR(player); }
+    }
+}
+
+
+SINGLE_BATTLE_TEST("POKE47: Null not ground immune")
+{
+    GIVEN {
+        PLAYER(SPECIES_TYPE_NULL) { Ability(ABILITY_NONE); }
+        OPPONENT(SPECIES_FERROTHORN);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_EARTHQUAKE);}
+    } SCENE {
+        HP_BAR(player);
+    }
+}
+
 SINGLE_BATTLE_TEST("POKE47: wonderland sets wonder room")
 {
     GIVEN {

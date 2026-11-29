@@ -4734,7 +4734,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 59,
         .baseSpAttack  = 95,
         .baseSpDefense = 95,
-        .types = MON_TYPES(TYPE_NORMAL),
+        .types = MON_TYPES(TYPE_NULL),// Is always "battler of type" for the purposes of everything, granting spore immunity and immunity to all status.
         .catchRate = 3,
         .expYield = 107,
         .evYield_HP = 2,
@@ -4752,10 +4752,10 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 19,
         .weight = 1205,
         .description = COMPOUND_STRING(
-            "Due to the danger that this synthetic\n"
-            "Pokémon may go on a rampage, it wears a\n"
-            "control mask to restrain its capabilities.\n"
-            "It has some hidden special power."),
+            "The control mask that restrains this\n"
+            "Pokémon's capabilities appears to make\n"
+            "it posess both every type and no type.\n"
+            "It was synthesised for use as a weapon."),
         .pokemonScale = 256,
         .pokemonOffset = 1,
         .trainerScale = 326,

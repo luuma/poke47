@@ -33,7 +33,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_BATTLE_ARMOR] =
     {
         .name = _("Battle Armor"),
-        .description = COMPOUND_STRING("Prevents crits and effects."),
+        .description = COMPOUND_STRING("Prevents critical hits."),
         .aiRating = 2,
         .breakable = TRUE,
     },
