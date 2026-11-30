@@ -37,6 +37,37 @@ SINGLE_BATTLE_TEST("POKE47: Armor Break style effect, on Rattled")
     }
 }
 
+
+DOUBLE_BATTLE_TEST("POKE47: Overload Multihit2")
+{
+    GIVEN {
+        PLAYER(SPECIES_LANTURN) { Ability(ABILITY_VOLT_ABSORB); HP(1); MaxHP(400); }
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_OVERLOAD); }
+    } SCENE {
+        HP_BAR(playerRight);
+        HP_BAR(playerRight);
+        HP_BAR(playerRight);
+    }
+}
+
+SINGLE_BATTLE_TEST("POKE47: Overload Multihit")
+{
+    GIVEN {
+        PLAYER(SPECIES_LANTURN) { Ability(ABILITY_VOLT_ABSORB); HP(1); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_OVERLOAD); }
+    } SCENE {
+        HP_BAR(player);
+        HP_BAR(player);
+        HP_BAR(player);
+    }
+}
+
 SINGLE_BATTLE_TEST("POKE47: Gravity does two turns. Challenging to test becase")
 {
     s16 sandstormDamage;

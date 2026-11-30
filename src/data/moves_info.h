@@ -17793,7 +17793,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "An attack that changes\n"
             "with type boost items."),
         .effect = EFFECT_CHANGE_TYPE_ON_ITEM,
-        .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 120 : 90,
+        .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 105 : 90,// Mixed buff to 131 power but also you get null 
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 10,
@@ -24829,7 +24829,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Interrogates to confuse the\n"
             "foe and make it Wimp Out."),
         .effect = EFFECT_HIT,
-        .power = 30,
+        .power = 40,
         .type = TYPE_NORMAL,
         .accuracy = 90,
         .pp = 10,
@@ -24854,5 +24854,46 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .sketchBanned = TRUE,// surely. surely too fast on viv. Inherently fucked up.
         .battleAnimScript = gBattleAnimMove_Confide,
+    },
+    [MOVE_NULL_FACTOR] = // unused, I expect the combo is that of Forests Curse just stronger. it's cool and simple but i like that inherently genesect gets this type and would rather keep access running like that.
+    {
+        .name = COMPOUND_STRING("Null: Factor"),
+        .description = COMPOUND_STRING(
+            "The target gains all types.\n"
+            "Changes no type matchups."),
+        .effect = EFFECT_THIRD_TYPE,
+        .power = 0,
+        .type = TYPE_NULL,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .type = TYPE_NULL },
+        .zMove = { .effect = Z_EFFECT_ALL_STATS_UP_1 },
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Conversion,
+    },
+    [MOVE_NULL_CHAIN] = //Christ this is complex.
+    {
+        .name = COMPOUND_STRING("Null: Chain"),
+        .description = COMPOUND_STRING(
+            "Emits nothingness thrice,\n"
+            "activating abilities."),
+        .effect = EFFECT_HIT,
+        .power = 25,
+        .type = TYPE_NULL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_FOES_AND_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .strikeCount = 3,
+        .battleAnimScript = gBattleAnimMove_BrutalSwing,
     },
 };

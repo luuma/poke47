@@ -6172,14 +6172,14 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler)
         gBattleStruct->dynamicMoveType = moveType | F_DYNAMIC_TYPE_SET;
 
     moveType = GetBattleMoveType(move);
-    if ((gFieldStatuses & STATUS_FIELD_ION_DELUGE && moveType == TYPE_NORMAL)
+    if ((gFieldStatuses & STATUS_FIELD_ION_DELUGE && (moveType == TYPE_NORMAL || moveType == TYPE_NULL))
      || gBattleMons[battler].volatiles.electrified)
         gBattleStruct->dynamicMoveType = TYPE_ELECTRIC | F_DYNAMIC_TYPE_SET;
 
     // Check if a gem should activate.
     u32 effect = GetMoveEffect(move);
     if (holdEffect == HOLD_EFFECT_GEMS
-        && GetBattleMoveType(move) == GetItemSecondaryId(heldItem)
+        && (GetBattleMoveType(move) == GetItemSecondaryId(heldItem) || moveType == TYPE_NULL)
         && effect != EFFECT_PLEDGE
         && effect != EFFECT_OHKO)
     {

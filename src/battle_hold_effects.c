@@ -276,9 +276,9 @@ static enum ItemEffect TryWeaknessPolicy(enum BattlerId battlerDef)
 static enum ItemEffect TrySnowball(enum BattlerId battlerDef)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
-
+    enum Type type = GetBattleMoveType(gCurrentMove);
     if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
-     && GetBattleMoveType(gCurrentMove) == TYPE_ICE)
+     && (type == TYPE_ICE || type == TYPE_NULL))
     {
         SetStatChange(battlerDef, STAT_ATK, 1);
         BattleScriptCall(BattleScript_ItemStatChange);
@@ -291,9 +291,10 @@ static enum ItemEffect TrySnowball(enum BattlerId battlerDef)
 static enum ItemEffect TryLuminousMoss(enum BattlerId battlerDef)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
+    enum Type type = GetBattleMoveType(gCurrentMove);
 
     if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
-     && GetBattleMoveType(gCurrentMove) == TYPE_WATER)
+     && (type == TYPE_WATER || type == TYPE_NULL))
     {
         SetStatChange(battlerDef, STAT_SPDEF, 1);
         BattleScriptCall(BattleScript_ItemStatChange);
@@ -306,9 +307,10 @@ static enum ItemEffect TryLuminousMoss(enum BattlerId battlerDef)
 static enum ItemEffect TryCellBattery(enum BattlerId battlerDef)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
+    enum Type type = GetBattleMoveType(gCurrentMove);
 
     if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
-     && GetBattleMoveType(gCurrentMove) == TYPE_ELECTRIC)
+     && (type == TYPE_ELECTRIC|| type == TYPE_NULL))
     {
         SetStatChange(battlerDef, STAT_ATK, 1);
         BattleScriptCall(BattleScript_ItemStatChange);
@@ -321,9 +323,10 @@ static enum ItemEffect TryCellBattery(enum BattlerId battlerDef)
 static enum ItemEffect TryAbsorbBulb(enum BattlerId battlerDef)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
+    enum Type type = GetBattleMoveType(gCurrentMove);
 
     if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
-     && GetBattleMoveType(gCurrentMove) == TYPE_WATER)
+     && (type == TYPE_WATER || type == TYPE_NULL))
     {
         SetStatChange(battlerDef, STAT_SPATK, 1);
         BattleScriptCall(BattleScript_ItemStatChange);

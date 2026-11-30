@@ -935,6 +935,8 @@ enum __attribute__((packed)) Move
     MOVE_MITOSIS,// Concept: clone yourself at half health im reuniclus fuck yeah.
     MOVE_SEA_GUARDIAN,// Concept: make a phione. Expect to cut some of these but phione passive based.
     MOVE_CRACK_THE_SUSPECT,// Conditional fast roar that confuses: cycle enemy team into spikes a la riolu prankster copycat - but with requirements, and with 45 base speed. puzzle for players to theorycraft round, I hope. Decent midgame utility.
+    MOVE_NULL_FACTOR,
+    MOVE_NULL_CHAIN,
 
 
 /// ADDITIONS FOR ALTERED EMERALD

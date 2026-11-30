@@ -8078,6 +8078,21 @@ static void Cmd_settypetorandomresistance(void)
     }
     else
     {
+        if (typeToCheck == TYPE_NULL)
+        {
+            if (IS_BATTLER_OF_TYPE(gBattlerAttacker, TYPE_NULL))// Actually always checks TYPE NULL due to my structure of this macro lol.
+            {
+                gBattlescriptCurrInstr = cmd->failInstr;
+            }             
+            else
+            {
+                SET_BATTLER_TYPE(gBattlerAttacker, TYPE_NULL);
+                PREPARE_TYPE_BUFFER(gBattleTextBuff1, TYPE_NULL);
+                gBattlescriptCurrInstr = cmd->nextInstr;
+                return;
+            }
+        }
+
         u32 i, resistTypes = 0;
 
         for (i = 0; i < NUMBER_OF_MON_TYPES; i++) // Find all types that resist.
