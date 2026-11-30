@@ -22475,6 +22475,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u16 gMonPalette_SilvallyFairy[] = INCGFX_U16("graphics/pokemon/silvally/fairy/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_SilvallyFairy[] = INCGFX_U16("graphics/pokemon/silvally/fairy/shiny.pal", ".gbapal");
+
+    const u16 gMonPalette_SilvallyNull[] = INCGFX_U16("graphics/pokemon/silvally/null/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_SilvallyNull[] = INCGFX_U16("graphics/pokemon/silvally/null/shiny.pal", ".gbapal");
+
 #endif //P_FAMILY_TYPE_NULL
 
 #if P_FAMILY_MINIOR

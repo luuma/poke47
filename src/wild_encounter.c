@@ -1318,11 +1318,13 @@ static bool8 TryGetHoldInfluencedWildMonIndex(const struct WildPokemon *wildMon,
     u32 itemId = (GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM));
     if (GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SANITY_IS_EGG))
         return FALSE;
-    else if (GetItemHoldEffect(itemId) != holdEffect)
-        return FALSE;
-    else if (Random() % 2 != 0)
+    if (GetItemHoldEffect(itemId) != holdEffect)
         return FALSE;
     enum Type type = GetItemSecondaryId(itemId);
+    if (type == TYPE_NULL)
+        return FALSE;
+    if (Random() % 2 != 0)
+        return FALSE;
     return TryGetRandomWildMonIndexByType(wildMon, type, size, monIndex);
 }
 //ADDED

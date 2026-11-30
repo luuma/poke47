@@ -4734,7 +4734,8 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 59,
         .baseSpAttack  = 95,
         .baseSpDefense = 95,
-        .types = MON_TYPES(TYPE_NULL),// Is always "battler of type" for the purposes of everything, granting spore immunity and immunity to all status.
+        .types = MON_TYPES(TYPE_NULL),// Is always "battler of type" for the purposes of everything, 
+        //granting immunity to powder and all status except sleep, immunity to weather damage, weather def boosts, rototiller boosts, omnistab, and 
         .catchRate = 3,
         .expYield = 107,
         .evYield_HP = 2,
@@ -4885,6 +4886,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
     [SPECIES_SILVALLY_DRAGON]   = SILVALLY_SPECIES_INFO(TYPE_DRAGON,   Dragon),
     [SPECIES_SILVALLY_DARK]     = SILVALLY_SPECIES_INFO(TYPE_DARK,     Dark),
     [SPECIES_SILVALLY_FAIRY]    = SILVALLY_SPECIES_INFO(TYPE_FAIRY,    Fairy),
+    [SPECIES_SILVALLY_NULL]    = SILVALLY_SPECIES_INFO(TYPE_NULL,    Null),
 #endif //P_FAMILY_TYPE_NULL
 
 #if P_FAMILY_MINIOR
