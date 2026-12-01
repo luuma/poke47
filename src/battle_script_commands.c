@@ -3303,36 +3303,33 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
         if ((gBattleMons[effectBattler].status1 & argStatus)
          && (NumAffectedSpreadMoveTargets() > 1 || !IsMoveEffectBlockedByTarget(abilities[effectBattler])))
         {
+            u32 existingStatus = gBattleMons[effectBattler].status1;
             gBattleScripting.battler = effectBattler;
-            gBattleMons[effectBattler].status1 &= ~(argStatus);
+            gBattleMons[effectBattler].status1 &= ~(existingStatus);
             BtlController_EmitSetMonData(effectBattler, 0, REQUEST_STATUS_BATTLE, 0, 4, &gBattleMons[effectBattler].status1);
             MarkBattlerForControllerExec(effectBattler);
             BattleScriptPush(battleScript);
 
-            switch (argStatus)
+            if (STATUS1_SLEEP & existingStatus)// refactor to handle status_any properly rather than passing an arg.
             {
-            case STATUS1_PARALYSIS:
-                gBattlescriptCurrInstr = BattleScript_TargetPRLZHeal;
-                break;
-            case STATUS1_SLEEP:
                 TryDeactivateSleepClause(effectBattler, gBattlerPartyIndexes[effectBattler]);
                 gBattlescriptCurrInstr = BattleScript_TargetWokeUp;
-                break;
-            case STATUS1_BURN:
-                gBattlescriptCurrInstr = BattleScript_TargetBurnHeal;
-                break;
-            case STATUS1_FREEZE:
-                gBattlescriptCurrInstr = BattleScript_BattlerDefrosted;
-                break;
-            case STATUS1_FROSTBITE:
-                gBattlescriptCurrInstr = BattleScript_BattlerFrostbiteHealed;
-                break;
-            case STATUS1_POISON:
-            case STATUS1_TOXIC_POISON:
-            case STATUS1_PSN_ANY:
-                gBattlescriptCurrInstr = BattleScript_TargetPoisonHealed;
-                break;
             }
+
+            if (STATUS1_PARALYSIS & existingStatus)
+                gBattlescriptCurrInstr = BattleScript_TargetPRLZHeal;
+
+            else if (STATUS1_BURN & existingStatus)
+                gBattlescriptCurrInstr = BattleScript_TargetBurnHeal;
+
+            else if (STATUS1_FREEZE & existingStatus)
+                gBattlescriptCurrInstr = BattleScript_BattlerDefrosted;
+
+            else if (STATUS1_FROSTBITE & existingStatus)
+                gBattlescriptCurrInstr = BattleScript_BattlerFrostbiteHealed;
+
+            else if (STATUS1_PSN_ANY & existingStatus)
+                gBattlescriptCurrInstr = BattleScript_TargetPoisonHealed;
         }
         break;
     }

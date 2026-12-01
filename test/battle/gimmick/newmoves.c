@@ -37,11 +37,31 @@ SINGLE_BATTLE_TEST("POKE47: Armor Break style effect, on Rattled")
     }
 }
 
+SINGLE_BATTLE_TEST("POKE47: Null Flood status clearing")
+{
+    GIVEN {
+        PLAYER(SPECIES_SPIRITOMB) { Ability(ABILITY_RATTLED); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_TOXIC); }
+        TURN { MOVE(player, MOVE_NULL_FLOOD); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, player);
+        ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
+        STATUS_ICON(opponent, badPoison: TRUE);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_NULL_FLOOD, player);
+        NONE_OF{
+            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
+            STATUS_ICON(opponent, badPoison: TRUE);
+        }
+    }
+}
+
 
 DOUBLE_BATTLE_TEST("POKE47: Overload Multihit2")
 {
     GIVEN {
-        PLAYER(SPECIES_LANTURN) { Ability(ABILITY_VOLT_ABSORB); HP(1); MaxHP(400); }
+        PLAYER(SPECIES_LANTURN) { Ability(ABILITY_MOTOR_DRIVE); HP(1); MaxHP(400); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);

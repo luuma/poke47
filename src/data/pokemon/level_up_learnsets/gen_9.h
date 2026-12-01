@@ -15685,7 +15685,7 @@ static const struct LevelUpMove sPyukumukuLevelUpLearnset[] = {
 
 #if P_FAMILY_TYPE_NULL
 static const struct LevelUpMove sTypeNullLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_NULL_CHAIN),
+    LEVEL_UP_MOVE( 1, MOVE_NULL_FLOOD),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 5, MOVE_RAGE),
@@ -15712,7 +15712,7 @@ static const struct LevelUpMove sSilvallyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_MULTI_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_IMPRISON),
-    LEVEL_UP_MOVE( 1, MOVE_NULL_CHAIN),
+    LEVEL_UP_MOVE( 1, MOVE_NULL_FLOOD),
     LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
     LEVEL_UP_MOVE( 1, MOVE_POISON_FANG),
     LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),

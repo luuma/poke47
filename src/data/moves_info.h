@@ -23752,7 +23752,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_SPECIAL,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_PLUS,
-            .spDef = 1,
+            .spDef = 6,
             .chance = 100,
         }),
         .makesContact = TRUE,
@@ -24125,7 +24125,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
-    [MOVE_OVERLOAD] =
+    [MOVE_OVERLOAD] =//fails if neutralised...
     {
         .name = COMPOUND_STRING("Overload"),
         .description = COMPOUND_STRING(
@@ -24878,22 +24878,26 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Conversion,
     },
-    [MOVE_NULL_CHAIN] = //Christ this is complex.
+    [MOVE_NULL_FLOOD] = //Christ this is complex.
     {
-        .name = COMPOUND_STRING("Null: Chain"),
+        .name = COMPOUND_STRING("Null: Flood"),
         .description = COMPOUND_STRING(
-            "Emits nothingness thrice,\n"
-            "activating abilities."),
+            "A nothingness clears\n"
+            "status, procs abilities."),
         .effect = EFFECT_HIT,
-        .power = 25,
+        .power = 70,
         .type = TYPE_NULL,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_FOES_AND_ALLY,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .makesContact = TRUE,
-        .strikeCount = 3,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .status = STATUS1_ANY },
+        .ignoresSubstitute = TRUE,
+        .ignoresProtect = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_REMOVE_STATUS,
+        }),
         .battleAnimScript = gBattleAnimMove_BrutalSwing,
     },
 };
