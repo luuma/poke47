@@ -1970,7 +1970,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     [EFFECT_BROIL] =
     {
         .battleScript = BattleScript_EffectStatChange,
-        .battleTvScore = 0, // TODO: Assign points
+        .battleTvScore = 4, // TODO: Assign points
+    },
+
+    [EFFECT_FIRST_TURN_ONLY_CORROSIVE] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 5, // TODO: Assign points
     },
 };
 

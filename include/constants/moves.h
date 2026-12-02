@@ -937,6 +937,7 @@ enum __attribute__((packed)) Move
     MOVE_CRACK_THE_SUSPECT,// Conditional fast roar that confuses: cycle enemy team into spikes a la riolu prankster copycat - but with requirements, and with 45 base speed. puzzle for players to theorycraft round, I hope. Decent midgame utility.
     MOVE_NULL_FACTOR,
     MOVE_NULL_FLOOD,
+    MOVE_ITCHY_POLLEN,
 
 
 /// ADDITIONS FOR ALTERED EMERALD

@@ -2118,6 +2118,12 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || !CanBattlerGetOrLoseItem(battlerDef, battlerAtk, gBattleMons[battlerAtk].item)
           || DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
             ADJUST_SCORE(-10);
+    case EFFECT_FIRST_TURN_ONLY_CORROSIVE:
+        if (!IsBattlersFirstTurn(battlerAtk))
+            ADJUST_SCORE(-10);
+        if (HasChoiceEffect(battlerAtk))
+            ADJUST_SCORE(-5);
+        // fallthrough
     case EFFECT_KNOCK_OFF:
     case EFFECT_CORROSIVE_GAS:
         if (aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)

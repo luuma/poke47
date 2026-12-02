@@ -24900,4 +24900,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         }),
         .battleAnimScript = gBattleAnimMove_BrutalSwing,
     },
+    [MOVE_ITCHY_POLLEN] =
+    {
+        .name = COMPOUND_STRING("Itchy Pollen"),
+        .description = COMPOUND_STRING(
+            "Moves 1st and flinches on\n"
+            "turn 1. Removes foe's item."),
+        .priority = B_UPDATED_MOVE_DATA >= GEN_5 ? 3 : 1,
+        .makesContact = B_UPDATED_MOVE_DATA >= GEN_4,
+        .effect = EFFECT_FIRST_TURN_ONLY_CORROSIVE,
+        .power = 10,
+        .type = TYPE_POISON,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 100,
+        }),
+        .zMove = { .effect = Z_EFFECT_DEF_UP_1 },
+        .magicCoatAffected = TRUE,
+        .powderMove = TRUE,
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_STARTLE_PREV_MON : CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = COMBO_STARTER_FAKE_OUT,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Powder,
+        .validApprenticeMove = TRUE,
+    },
 };

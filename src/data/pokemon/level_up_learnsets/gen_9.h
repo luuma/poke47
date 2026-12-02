@@ -8025,7 +8025,7 @@ static const struct LevelUpMove sLuxrayLevelUpLearnset[] = {
 };
 static const struct LevelUpMove sBudewLevelUpLearnset[] = {
         LEVEL_UP_MOVE(1, MOVE_ABSORB),
-        LEVEL_UP_MOVE(1, MOVE_GROWTH),
+        LEVEL_UP_MOVE(1, MOVE_ITCHY_POLLEN),
         LEVEL_UP_MOVE(4, MOVE_WATER_SPORT),
         LEVEL_UP_MOVE(7, MOVE_STUN_SPORE),
         LEVEL_UP_MOVE(10, MOVE_MEGA_DRAIN),
@@ -8056,7 +8056,7 @@ static const struct LevelUpMove sRoseliaLevelUpLearnset[] = {
         LEVEL_UP_MOVE(48, MOVE_MAGICAL_LEAF),
         LEVEL_UP_MOVE(52, MOVE_SLUDGE_BOMB),
         LEVEL_UP_MOVE(55, MOVE_SLEEP_POWDER),
-        LEVEL_UP_MOVE(58, MOVE_FAKE_OUT),
+        LEVEL_UP_MOVE(58, MOVE_ITCHY_POLLEN),
         LEVEL_UP_MOVE(61, MOVE_PETAL_DANCE),
         LEVEL_UP_END
 };
@@ -8084,8 +8084,9 @@ static const struct LevelUpMove sRoseradeLevelUpLearnset[] = {
         LEVEL_UP_MOVE(48, MOVE_MAGICAL_LEAF),
         LEVEL_UP_MOVE(52, MOVE_STORM_THROW),
         LEVEL_UP_MOVE(55, MOVE_SLEEP_POWDER),
-        LEVEL_UP_MOVE(58, MOVE_FAKE_OUT),
+        LEVEL_UP_MOVE(58, MOVE_ITCHY_POLLEN),
         LEVEL_UP_MOVE(61, MOVE_PETAL_DANCE),
+        LEVEL_UP_MOVE(63, MOVE_FAKE_OUT),
         LEVEL_UP_END
 };
 static const struct LevelUpMove sCranidosLevelUpLearnset[] = {

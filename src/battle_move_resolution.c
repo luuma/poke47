@@ -1253,6 +1253,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         if (DoesDestinyBondFail(cv->battlerAtk))
             battleScript = BattleScript_ButItFailed;
         break;
+    case EFFECT_FIRST_TURN_ONLY_CORROSIVE:
     case EFFECT_FIRST_TURN_ONLY:
         if (!IsBattlersFirstTurn(cv->battlerAtk) || gSpecialStatuses[cv->battlerAtk].backUpTarget)
             battleScript = BattleScript_ButItFailed;
@@ -3526,6 +3527,7 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
+        case EFFECT_FIRST_TURN_ONLY_CORROSIVE:
         case EFFECT_KNOCK_OFF:
             if (gBattleMons[battlerDef].item != ITEM_NONE
              && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)

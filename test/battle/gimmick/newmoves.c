@@ -1196,3 +1196,29 @@ DOUBLE_BATTLE_TEST("POKE47: AE Magic Mirror doesn't bounce spread moves or those
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLARE_BLITZ, playerLeft);
     }
 }
+
+SINGLE_BATTLE_TEST("POKE47: Itchy Pollen")
+{
+    enum Item item;
+
+    PARAMETRIZE { item = ITEM_NONE; }
+    PARAMETRIZE { item = ITEM_POTION; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ITCHY_POLLEN); }
+    } SCENE {
+        MESSAGE("Wobbuffet used Itchy Pollen!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ITCHY_POLLEN, player);
+        if (item == ITEM_POTION) {
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF, opponent);
+        }
+        NONE_OF{
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+        }
+    } THEN {
+        EXPECT_EQ(opponent->item, ITEM_NONE);
+    }
+}

@@ -315,6 +315,7 @@ bool32 ShouldRecordStatusMove(enum Move move)
         case EFFECT_TOXIC_SPIKES:
             return RandomPercentage(RNG_AI_ASSUME_STATUS_MEDIUM_ODDS, ASSUME_STATUS_MEDIUM_ODDS);
         // Low odds
+        case EFFECT_FIRST_TURN_ONLY_CORROSIVE:
         case EFFECT_ENTRAINMENT:
         case EFFECT_FIXED_PERCENT_DAMAGE:
         case EFFECT_GASTRO_ACID:

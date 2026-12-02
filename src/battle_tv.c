@@ -801,6 +801,7 @@ static void AddMovePoints(u8 caseId, u16 arg1, u8 arg2, u8 arg3)
         case EFFECT_FIXED_HP_DAMAGE:
             baseFromEffect *= (GetMoveFixedHPDamage(move) / 20);
             break;
+        case EFFECT_FIRST_TURN_ONLY_CORROSIVE:
         case EFFECT_FIRST_TURN_ONLY:
             if (MoveHasAdditionalEffectWithChance(move, MOVE_EFFECT_FLINCH, 100))
                 baseFromEffect += 3;
