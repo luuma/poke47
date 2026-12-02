@@ -181,6 +181,11 @@ struct SpriteTemplate
     const struct SpriteFrameImage *images;
     const union AffineAnimCmd *const *affineAnims;
     SpriteCallback callback;
+    u16 compressedFast:1;
+    u16 freeable:1;
+    u16 padding1:14;
+    u16 padding2;
+    void (*freeFunction)(struct Sprite *);
 };
 
 // UB: template pointer is often used to point to temporary storage,
@@ -233,12 +238,16 @@ struct Sprite
              u16 usingSheet:1;              //0x40
              u16 anchored:1;                //0x80
 
-    /*0x40*/ u16 sheetTileStart;
+    /*0x40*/ u16 sheetTileStart:10;
+             bool16 compressedFast:1;
+             u16 freeable:1;
+             u16 unused:4;
 
     /*0x42*/ u8 subspriteTableNum:6;
              u8 subspriteMode:2;
 
     /*0x43*/ u8 subpriority;
+             void (*freeFunction)(struct Sprite *);
 };
 
 struct OamMatrix
