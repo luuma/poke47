@@ -99,6 +99,41 @@
 // table to avoid ugly powing on gba (courtesy of doesnt)
 // this returns (i^2.5)/4
 // the quarters cancel so no need to re-quadruple them in actual calculation
+
+
+static const enum MoveEffect unownlookup[] = 
+{
+    MOVE_EFFECT_RAGE,            //A
+    MOVE_EFFECT_BURN,           //b
+    MOVE_EFFECT_THROAT_CHOP,   //C
+    MOVE_EFFECT_DEFOG,            //D
+    MOVE_EFFECT_SPITE,          //E
+    MOVE_EFFECT_SEA_OF_FIRE,    //F
+    MOVE_EFFECT_GRASSY_TERRAIN, //G
+    MOVE_EFFECT_HAIL,            //h
+    MOVE_EFFECT_ION_DELUGE,      //I
+    MOVE_EFFECT_RECYCLE_BERRIES, //J
+    MOVE_EFFECT_PSYCHIC_NOISE,    //K
+    MOVE_EFFECT_LEECH_SEED,       //L
+    MOVE_EFFECT_PAYDAY,           //m
+    MOVE_EFFECT_NIGHTMARE,        //N
+    MOVE_EFFECT_CLEAR_SMOG,        //O
+    MOVE_EFFECT_PARALYSIS,    //P
+    MOVE_EFFECT_EERIE_SPELL,      //Q
+    MOVE_EFFECT_RAINBOW,          //R
+    MOVE_EFFECT_SALT_CURE,        //S
+    MOVE_EFFECT_TOXIC,    //T
+    MOVE_EFFECT_LIGHT_SCREEN,     //U
+    MOVE_EFFECT_REFLECT,          //V
+    MOVE_EFFECT_WRAP,             //W
+    MOVE_EFFECT_PREVENT_ESCAPE_SIDE, //X
+    MOVE_EFFECT_AROMATHERAPY,       //Y
+    MOVE_EFFECT_CORE_ENFORCER,      //Z
+    MOVE_EFFECT_NONE,  //!
+    MOVE_EFFECT_NONE   //?
+};
+
+
 static const s32 sExperienceScalingFactors[] =
 {
     0,
@@ -3031,6 +3066,37 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
             }
         }
         break;
+    case MOVE_EFFECT_UNOWN_ALTERATION:
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+            if (GET_BASE_SPECIES_ID(species) == SPECIES_UNOWN)
+            {
+                u32 unown = max(0, species + 1 - SPECIES_UNOWN_B );// a goes to floor.
+                switch (species)
+                {
+                case SPECIES_UNOWN_QUESTION:
+                case SPECIES_UNOWN_EXCLAMATION:
+                    if (RandomChance(RNG_STENCH, 1, 25)// lmao
+                    && !MoveHasAdditionalEffect(gCurrentMove, MOVE_EFFECT_FLINCH))
+                    {
+                        SetMoveEffect(gBattlerAttacker, gBattlerTarget, MOVE_EFFECT_FLINCH, gBattlescriptCurrInstr, NO_FLAGS);
+                        //effect++;
+                    }
+                    break;
+                default:
+                    enum MoveEffect moveEffect = unownlookup[unown];
+                    if (!MoveHasAdditionalEffect(gCurrentMove, moveEffect))
+                    {
+                        SetMoveEffect(gBattlerAttacker, gBattlerTarget, moveEffect, gBattlescriptCurrInstr, NO_FLAGS);
+                        //effect++;// could make it target just struck foes. 
+                    }
+                    break;
+                }
+            }
+        }
+        break;
+
     case MOVE_EFFECT_RAINBOW:
         i = GetBattlerSide(effectBattler);
         if (gSideStatuses[i] & SIDE_STATUS_RAINBOW)
@@ -12432,7 +12498,7 @@ void BS_JumpIfCanGigantamax(void)
         gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-void BS_TryFlingHoldEffect(void)
+void BS_TryFlingHoldEffect(void)// UNUSED
 {
     NATIVE_ARGS();
     enum HoldEffect holdEffect = GetItemHoldEffect(gBattleStruct->flingItem);
