@@ -23353,6 +23353,7 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
+      "MOVE_FLING",
       "MOVE_SILVER_WIND",
       "MOVE_QUIVER_DANCE",
       "MOVE_DEFENSE_CURL",
@@ -23373,6 +23374,7 @@
       "MOVE_VICTORY_DANCE",
       "MOVE_FIRST_IMPRESSION",
       "MOVE_U_TURN",
+      "MOVE_PSYCHO_CUT",
       "MOVE_BATON_PASS"
     ],
     "EggMoves": [],

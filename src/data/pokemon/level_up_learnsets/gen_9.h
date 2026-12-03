@@ -1512,6 +1512,7 @@ static const struct LevelUpMove sRaticateLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(33, MOVE_FORBIDDEN_FANG),
     LEVEL_UP_MOVE(36, MOVE_ENDEAVOR),
+    LEVEL_UP_MOVE(39, MOVE_FACADE),
     LEVEL_UP_END
 };
 
@@ -1555,6 +1556,7 @@ static const struct LevelUpMove sRaticateAlolaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(33, MOVE_FORBIDDEN_FANG),
     LEVEL_UP_MOVE(36, MOVE_ENDEAVOR),
+    LEVEL_UP_MOVE(39, MOVE_FACADE),
     LEVEL_UP_END
 };
 #endif //P_ALOLAN_FORMS
@@ -7995,6 +7997,7 @@ static const struct LevelUpMove sLuxioLevelUpLearnset[] = {
 };
 static const struct LevelUpMove sLuxrayLevelUpLearnset[] = {
         LEVEL_UP_MOVE(0, MOVE_TAKE_DOWN),
+        LEVEL_UP_MOVE(1, MOVE_PSYCHO_SHIFT),
         LEVEL_UP_MOVE(1, MOVE_FIRE_FANG),
         LEVEL_UP_MOVE(1, MOVE_ICE_FANG),
         LEVEL_UP_MOVE(1, MOVE_RISING_VOLTAGE),
@@ -8253,6 +8256,7 @@ static const struct LevelUpMove sWormadamTrashLevelUpLearnset[] = {
 
 static const struct LevelUpMove sMothimLevelUpLearnset[] = {
         LEVEL_UP_MOVE(0, MOVE_SILVER_WIND),
+        LEVEL_UP_MOVE(1, MOVE_FLING),
         LEVEL_UP_MOVE(1, MOVE_QUIVER_DANCE),
         LEVEL_UP_MOVE(1, MOVE_POISON_POWDER),
         LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
@@ -8270,7 +8274,7 @@ static const struct LevelUpMove sMothimLevelUpLearnset[] = {
         LEVEL_UP_MOVE(41, MOVE_BUG_BUZZ),
         LEVEL_UP_MOVE(43, MOVE_AEROBLAST),
         LEVEL_UP_MOVE(46, MOVE_BATON_PASS),
-        LEVEL_UP_MOVE(50, MOVE_VICTORY_DANCE),
+        LEVEL_UP_MOVE(50, MOVE_VICTORY_DANCE), // No facade but still good on it with Lunge/ giga impact/
         LEVEL_UP_MOVE(55, MOVE_FIRST_IMPRESSION),
         LEVEL_UP_END
 };
@@ -10064,7 +10068,7 @@ static const struct LevelUpMove sTimburrLevelUpLearnset[] = {
         LEVEL_UP_MOVE(28, MOVE_WOOD_HAMMER),
         LEVEL_UP_MOVE(32, MOVE_COUNTER),
         LEVEL_UP_MOVE(35, MOVE_HAMMER_ARM),
-        LEVEL_UP_MOVE(39, MOVE_DYNAMIC_PUNCH),
+        LEVEL_UP_MOVE(39, MOVE_FACADE),
         LEVEL_UP_MOVE(41, MOVE_MACH_PUNCH),
         LEVEL_UP_MOVE(43, MOVE_STONE_EDGE),
         LEVEL_UP_END
@@ -10083,7 +10087,7 @@ static const struct LevelUpMove sGurdurrLevelUpLearnset[] = {
         LEVEL_UP_MOVE(29, MOVE_METEOR_MASH),
         LEVEL_UP_MOVE(34, MOVE_COUNTER),
         LEVEL_UP_MOVE(38, MOVE_HAMMER_ARM),
-        LEVEL_UP_MOVE(42, MOVE_DYNAMIC_PUNCH),
+        LEVEL_UP_MOVE(42, MOVE_FACADE),
         LEVEL_UP_MOVE(45, MOVE_MACH_PUNCH),
         LEVEL_UP_MOVE(48, MOVE_STONE_EDGE),
         LEVEL_UP_MOVE(51, MOVE_GIGATON_HAMMER),
@@ -10103,7 +10107,7 @@ static const struct LevelUpMove sConkeldurrLevelUpLearnset[] = {
         LEVEL_UP_MOVE(29, MOVE_METEOR_MASH),
         LEVEL_UP_MOVE(34, MOVE_COUNTER),
         LEVEL_UP_MOVE(38, MOVE_HAMMER_ARM),
-        LEVEL_UP_MOVE(44, MOVE_DYNAMIC_PUNCH),
+        LEVEL_UP_MOVE(44, MOVE_FACADE),
         LEVEL_UP_MOVE(50, MOVE_MACH_PUNCH),
         LEVEL_UP_MOVE(54, MOVE_STONE_EDGE),
         LEVEL_UP_MOVE(60, MOVE_GIGATON_HAMMER),
@@ -10175,7 +10179,7 @@ static const struct LevelUpMove sThrohLevelUpLearnset[] = {
         LEVEL_UP_MOVE(15, MOVE_CIRCLE_THROW),
         LEVEL_UP_MOVE(19, MOVE_FOCUS_ENERGY),
         LEVEL_UP_MOVE(23, MOVE_LOW_KICK),
-        LEVEL_UP_MOVE(27, MOVE_STORM_THROW),
+        LEVEL_UP_MOVE(27, MOVE_FACADE),
         LEVEL_UP_MOVE(31, MOVE_REVERSAL),
         LEVEL_UP_MOVE(34, MOVE_MAT_BLOCK),
         LEVEL_UP_MOVE(37, MOVE_OCTOLOCK),

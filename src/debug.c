@@ -4335,6 +4335,7 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(HAVE_I_GOT_NEWS_FOR_YOU) \
     X(MUS_VS_EVIL_FUNK) \
     X(MUS_WE_LOVE_YOU_AMY) \
+    X(MUS_VS_TRAINER_TWICKENHAM) \
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

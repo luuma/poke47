@@ -2338,6 +2338,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .formSpeciesIdTable = sWormadamFormSpeciesIdTable,
     },
 
+//+10 SATK +15 DEF
+
 #define MOTHIM_SPECIES_INFO                                                 \
     {                                                                       \
         .baseHP        = 70,                                                \
@@ -2357,7 +2359,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .friendship = STANDARD_FRIENDSHIP,                                  \
         .growthRate = GROWTH_MEDIUM_FAST,                                   \
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),                         \
-        .abilities  = {ABILITY_COMPOUND_EYES, ABILITY_NONE, ABILITY_TINTED_LENS},  \
+        .abilities  = {ABILITY_COMPOUND_EYES, ABILITY_TOXIC_BOOST, ABILITY_TINTED_LENS},  \
         .bodyColor = BODY_COLOR_YELLOW,                                     \
         .speciesName = _("Mothim"),                                         \
         .cryId = CRY_MOTHIM,                                                \

@@ -585,7 +585,7 @@ gSongTable::
 	song have_i_got_news_for_you, MUSIC_PLAYER_BGM, 0
 	song mus_vs_evil_funk, MUSIC_PLAYER_BGM, 0
 	song mus_we_love_you_amy, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0
+	song mus_vs_trainer_twickenham, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

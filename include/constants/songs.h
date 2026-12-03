@@ -499,7 +499,7 @@
 #define MUS_CASINO_PLUS_8           567
 #define MUS_CASINO_PLUS_9           568
 #define MUS_CASINO_PLUS_GACHA       569
-#define END_MUS                     MUS_WE_LOVE_YOU_AMY
+#define END_MUS                     MUS_VS_TRAINER_TWICKENHAM
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
@@ -523,6 +523,7 @@
 #define HAVE_I_GOT_NEWS_FOR_YOU     576
 #define MUS_VS_EVIL_FUNK            577
 #define MUS_WE_LOVE_YOU_AMY         578
+#define MUS_VS_TRAINER_TWICKENHAM   579
 #define PH_DRESS_SOLO               580
 #define PH_FLEECE_BLEND             581
 #define PH_FLEECE_HELD              582
