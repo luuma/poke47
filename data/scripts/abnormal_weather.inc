@@ -144,18 +144,18 @@ AbnormalWeather_EventScript_PlaceTilesRoute129West::
 	return
 
 AbnormalWeather_EventScript_PlaceTilesRoute129East::
-	setmetatile 42, 19, METATILE_General_RoughWater, FALSE
-	setmetatile 43, 19, METATILE_General_RoughWater, FALSE
-	setmetatile 41, 20, METATILE_General_RoughWater, FALSE
-	setmetatile 42, 20, METATILE_General_RoughDeepWater, FALSE
-	setmetatile 43, 20, METATILE_General_RoughDeepWater, FALSE
-	setmetatile 44, 20, METATILE_General_RoughWater, FALSE
-	setmetatile 41, 21, METATILE_General_RoughWater, FALSE
-	setmetatile 42, 21, METATILE_General_RoughDeepWater, FALSE
-	setmetatile 43, 21, METATILE_General_RoughDeepWater, FALSE
-	setmetatile 44, 21, METATILE_General_RoughWater, FALSE
-	setmetatile 42, 22, METATILE_General_RoughWater, FALSE
-	setmetatile 43, 22, METATILE_General_RoughWater, FALSE
+	setmetatile 38, 19, METATILE_General_RoughWater, FALSE
+	setmetatile 39, 19, METATILE_General_RoughWater, FALSE
+	setmetatile 37, 20, METATILE_General_RoughWater, FALSE
+	setmetatile 38, 20, METATILE_General_RoughDeepWater, FALSE
+	setmetatile 39, 20, METATILE_General_RoughDeepWater, FALSE
+	setmetatile 40, 20, METATILE_General_RoughWater, FALSE
+	setmetatile 37, 21, METATILE_General_RoughWater, FALSE
+	setmetatile 38, 21, METATILE_General_RoughDeepWater, FALSE
+	setmetatile 39, 21, METATILE_General_RoughDeepWater, FALSE
+	setmetatile 40, 21, METATILE_General_RoughWater, FALSE
+	setmetatile 38, 22, METATILE_General_RoughWater, FALSE
+	setmetatile 39, 22, METATILE_General_RoughWater, FALSE
 	return
 
 AbnormalWeather_EventScript_HideMapNamePopup::

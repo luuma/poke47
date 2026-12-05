@@ -480,6 +480,8 @@ static const struct {
 // STEVENS room : solrock lunatone bagon
 
 // ALTERING CAVE LOOP 
+
+// put some of these into the swarms and vice versa.
 //ONIX RHYHORN LARVITAR CHARMANDER
 //PINSIR YANMA CATERPIE BULBASAUR
 //PSYDUCK SLOWPOKE MARILL SQUIRTLE
@@ -493,7 +495,7 @@ static const struct {
 // so many. probably not this patch.
 // legendaries
 // ekans ponta, dodo, staryu, tauros, 
-// sentret hoothoot chinchou natu, mareep, sunkern, yanma, murkrow, GLIGAR, qwilf, teddiursa, houndour, stantler, miltank, larv
+// sentret hoothoot chinchou natu, mareep, sunkern, yanma, murkrow, GLIGAR, qwilf, teddiursa, houndour, stantler, miltank,
 // poochyena, lotad, seedot, taillow, slakoth, makuhita, skitty, meditite, electrike, plusle, minun, carv, spinda, zangoos, seviper, solrock, lunatone, barboach, duskull tropius chingling absol, relicanth, luvdisc, 
 // reaper cloth protector magmarizer electirizer
 

@@ -683,13 +683,15 @@ struct BoonGauntlet
     enum BoonType boonType;
     u32 special;
 };
+// CUT eject button, heal pulse, aromatic mist, 
+
 
 const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_NULL] =      {         .name =_("   ?!?!?!  "),         .altar = 0,         .boonType = 0,         .special = 0,     },
 [GB_30_RANDOM_BERRIES] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} 30 RANDOM BERRIES{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_30_BERRIES,         .special = 0,     },
 [GB_INFESTATION] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR INFESTATION{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_INFESTATION,     },
 [GB_POISON_GAS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR POISON GAS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_POISON_GAS,     },
-[GB_HEAL_PULSE] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TUTOR HEAL PULSE{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TUTOR,         .special = MOVE_HEAL_PULSE,     },
+[GB_FAKE_OUT] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TUTOR FAKE OUT{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TUTOR,         .special = MOVE_FAKE_OUT,     },
 [GB_SPOTLIGHT] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TUTOR SPOTLIGHT{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TUTOR,         .special = MOVE_SPOTLIGHT,     },
 [GB_LIFE_DEW] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM LIFE DEW{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_LIFE_DEW,     },
 [GB_LIFE_ORB] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} LIFE ORB{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_ITEM,         .special = ITEM_LIFE_ORB,     },
@@ -704,6 +706,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_SCOPE_LENS] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} SCOPE LENS{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_ITEM,         .special = ITEM_SCOPE_LENS,     },
 [GB_FOCUS_SASH] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} FOCUS SASH{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_ITEM,         .special = ITEM_FOCUS_SASH,     },
 [GB_REROLL_THESE_OPTIONS] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} REROLL THESE OPTIONS{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_REROLL,         .special = 0,     },
+
 [GB_BIG_ROOT] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} BIG ROOT{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_BIG_ROOT,     },
 [GB_20_TERRAIN_SEEDS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} 20 TERRAIN SEEDS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TERRAIN_SEEDS,         .special = 0,     },
 [GB_FIRST_IMPRESSION] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR FIRST IMPRESSION{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_FIRST_IMPRESSION,     },
@@ -720,6 +723,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_ALEMBIC] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} ALEMBIC{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_ALEMBIC,     },
 [GB_LEFTOVERS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} LEFTOVERS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_LEFTOVERS,     },
 [GB_STUFF_CHEEKS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR STUFF CHEEKS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_STUFF_CHEEKS,     },
+
 [GB_AURORA_VEIL] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM AURORA VEIL{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_AURORA_VEIL,     },
 [GB_COVERT_CLOAK] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} COVERT CLOAK{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_ITEM,         .special = ITEM_COVERT_CLOAK,     },
 [GB_DRAINING_KISS] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM DRAINING KISS{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_DRAINING_KISS,     },
@@ -737,6 +741,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_CONFIDE] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TUTOR CONFIDE{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TUTOR,         .special = MOVE_CONFIDE,     },
 [GB_ICY_WIND] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TUTOR ICY WIND{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TUTOR,         .special = MOVE_ICY_WIND,     },
 [GB_LUCKY_EGG] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} LUCKY EGG{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_ITEM,         .special = ITEM_LUCKY_EGG,     },
+
 [GB_LASER_FOCUS] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TUTOR LASER FOCUS{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TUTOR,         .special = MOVE_LASER_FOCUS,     },
 [GB_LOADED_DICE] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} LOADED DICE{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_ITEM,         .special = ITEM_LOADED_DICE,     },
 [GB_MUSCLE_BAND] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} MUSCLE BAND{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_ITEM,         .special = ITEM_MUSCLE_BAND,     },
@@ -754,13 +759,14 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_THUNDER_WAVE] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TM THUNDER WAVE{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TM,         .special = ITEM_TM_THUNDER_WAVE,     },
 [GB_WILL_O_WISP] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TM WILL O WISP{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TM,         .special = ITEM_TM_WILL_O_WISP,     },
 [GB_ZAP_CANNON] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TUTOR ZAP CANNON{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TUTOR,         .special = MOVE_ZAP_CANNON,     },
+
 [GB_CALM_MIND] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM CALM MIND{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_CALM_MIND,     },
 [GB_DARK_PULSE] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM DARK PULSE{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_DARK_PULSE,     },
-[GB_DREAM_EATER] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR DREAM EATER{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_DREAM_EATER,     },
+[GB_NULL_FLOOD] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR NULL: FLOOD{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_NULL_FLOOD,     },
 [GB_HEX] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR HEX{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_HEX,     },
 [GB_HONE_CLAWS] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM HONE CLAWS{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_HONE_CLAWS,     },
 [GB_LIGHT_SCREEN] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM LIGHT SCREEN{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_LIGHT_SCREEN,     },
-[GB_NASTY_PLOT_TUT] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR NASTY PLOT TUT{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_NASTY_PLOT,     },
+[GB_NASTY_PLOT_TUT] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR NASTY PLOT{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_NASTY_PLOT,     },
 [GB_PHANTOM_FORCE] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM PHANTOM FORCE{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_PHANTOM_FORCE,     },
 [GB_POWER_HERB] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} POWER HERB{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_ITEM,         .special = 0,     },
 [GB_PROTECT] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM PROTECT{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_PROTECT,     },
@@ -774,6 +780,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_GUARD_SWAP] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR GUARD SWAP{CLEAR_TO 150}"),         .altar = TYPE_COLOURLESS,         .boonType = BOON_TUTOR,         .special = MOVE_GUARD_SWAP,     },
 [GB_WONDER_ROOM_TERRAFORM] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} WONDER ROOM TERRAFORM{CLEAR_TO 150}"),         .altar = TYPE_COLOURLESS,         .boonType = BOON_STARTINGSTATUS,         .special = 4,     },
 [GB_KNOCK_OFF] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM KNOCK OFF{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_KNOCK_OFF,     },
+
 [GB_10_FULL_RESTORES] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 10 FULL RESTORES{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_10XITEM,         .special = ITEM_FULL_RESTORE,     },
 [GB_10_HYPER_POTIONS] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 10 HYPER POTIONS{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_10XITEM,         .special = ITEM_HYPER_POTION,     },
 [GB_10_X_DEFEND_10_X_SP_DEF] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 10 X DEFEND, 10 X SP.DEF{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_XDEFXSPDEF,         .special = 0,     },
@@ -792,6 +799,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_SANDSTORM] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TM SANDSTORM{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TM,         .special = ITEM_TM_SANDSTORM,     },
 [GB_SHORE_UP] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TUTOR SHORE UP{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TUTOR,         .special = MOVE_SHORE_UP,     },
 [GB_WIDE_GUARD] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TUTOR WIDE GUARD{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TUTOR,         .special = MOVE_WIDE_GUARD,     },
+
 [GB_10_X_SPEEDS] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} 10 X SPEEDS{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_10XITEM,         .special = ITEM_X_SPEED,     },
 [GB_AIR_BALLOON] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} AIR BALLOON{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_ITEM,         .special = ITEM_AIR_BALLOON,     },
 [GB_EJECT_PACK] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} EJECT PACK{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_ITEM,         .special = ITEM_EJECT_PACK,     },
@@ -808,15 +816,17 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_MACH_BIKE] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} MACH BIKE{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_ITEM,         .special = ITEM_MACH_BIKE,     },
 [GB_UPPER_HAND] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TM UPPER HAND{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_TM,         .special = ITEM_TM_UPPER_HAND,     },
 [GB_FIVE_BOONS] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} 5 BOON OPTIONS{CLEAR_TO 150}"),         .altar = TYPE_COLOURLESS,         .boonType = BOON_FLAG,         .special = FLAG_FIVE_BOONS,     },
+
 [GB_KNELL_BELL] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} KNELL BELL{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_KNELL_BELL,     },
 [GB_GIGA_DRAIN] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TM GIGA DRAIN{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TM,         .special = ITEM_TM_GIGA_DRAIN,     },
 [GB_GRASSY_TERRAFORM] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} GRASSY TERRAFORM{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_STARTINGSTATUS,         .special = 1,     },
-[GB_LEECH_LIFE] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR LEECH LIFE{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_LEECH_LIFE,     },
+[GB_ITCHY_POLLEN] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR ITCHY POLLEN{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_ITCHY_POLLEN,     },
 [GB_LUNGE] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TM LUNGE{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TM,         .special = ITEM_TM_LUNGE,     },
-[GB_NATURE_POWER_TUT] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR NATURE POWER TUT{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_NATURE_POWER,     },
+[GB_NATURE_POWER_TUT] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR NATURE POWER{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_NATURE_POWER,     },
 [GB_SLUDGE_BOMB] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TM SLUDGE BOMB{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TM,         .special = ITEM_TM_SLUDGE_BOMB,     },
 [GB_SOLAR_BEAM] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TM SOLAR BEAM{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TM,         .special = ITEM_TM_SOLAR_BEAM,     },
 [GB_TOXIC] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TM TOXIC{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TM,         .special = ITEM_TM_TOXIC,     },
+
 [GB_WEATHER_BALL] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM WEATHER BALL{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_WEATHER_BALL,     },
 [GB_BLIZZARD] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM BLIZZARD{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_BLIZZARD,     },
 [GB_DAZZLING_GLEAM] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM DAZZLING GLEAM{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_DAZZLING_GLEAM,     },
@@ -827,6 +837,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_SURF] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} HM SURF{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_HM,         .special = ITEM_HM_SURF,     },
 [GB_GET_LOTS_OF_MONEY] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} GET LOTS OF MONEY{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_MONEY,         .special = 50000,     },
 [GB_RAINBOW_TERRAFORM] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} RAINBOW TERRAFORM{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_STARTINGSTATUS,         .special = 6,     },
+
 [GB_FLARE_BLITZ] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TUTOR FLARE BLITZ{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TUTOR,         .special = MOVE_FLARE_BLITZ,     },
 [GB_CHOICE_SPECS] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} CHOICE SPECS{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_ITEM,         .special = ITEM_CHOICE_SPECS,     },
 [GB_DRACO_METEOR] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TM DRACO METEOR{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TM,         .special = ITEM_TM_DRACO_METEOR,     },
@@ -837,6 +848,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_VOLT_SWITCH] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TM VOLT SWITCH{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TM,         .special = ITEM_TM_VOLT_SWITCH,     },
 [GB_WHITE_HERB] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} WHITE HERB{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_ITEM,         .special = ITEM_WHITE_HERB,     },
 [GB_SUPERCELL_SLAM] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TUTOR SUPERCELL SLAM{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TUTOR,         .special = MOVE_SUPERCELL_SLAM,     },
+
 [GB_GRAVITY] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR GRAVITY{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_GRAVITY,     },
 [GB_HYPER_BEAM] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM HYPER BEAM{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_HYPER_BEAM,     },
 [GB_NASTY_PLOT] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM NASTY PLOT{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_NASTY_PLOT,     },
@@ -850,6 +862,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_SUCKER_PUNCH] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM SUCKER PUNCH{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_SUCKER_PUNCH,     },
 [GB_SWORDS_DANCE] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM SWORDS DANCE{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_SWORDS_DANCE,     },
 [GB_INVERT_THE_TYPE_CHART] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} INVERT THE TYPE CHART{CLEAR_TO 150}"),         .altar = TYPE_COLOURLESS,         .boonType = BOON_STARTINGSTATUS,         .special = 7,     },
+
 [GB_10_IRON_HP_UP_ZINC] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 10 IRONs, HP UPs & ZINCs{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_10IRON10HPUP10ZINC,         .special = 0,     },
 [GB_3X_PP_MAX] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 3X PP MAX{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_3XITEM,         .special = ITEM_PP_MAX,     },
 [GB_EARTHQUAKE] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TM EARTHQUAKE{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TM,         .special = ITEM_TM_EARTHQUAKE,     },
@@ -858,6 +871,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_STEEL_BEAM] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TM STEEL BEAM{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TM,         .special = ITEM_TM_STEEL_BEAM,     },
 [GB_SANDSTORM_WEATHER] =      {         .name =_("  {HIGHLIGHT LIGHT_RED} SANDSTORM WEATHER{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_WEATHER,         .special = WEATHER_SANDSTORM,     },
 [GB_STONE_EDGE] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TM STONE EDGE{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TM,         .special = ITEM_TM_STONE_EDGE,     },
+
 [GB_EJECT_BUTTON] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} EJECT BUTTON{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_ITEM,         .special = ITEM_EJECT_BUTTON,     },
 [GB_TUTOR_METRONOME_REROLL] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TUTOR METRONOME & REROLL{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_REROLLPLUSTUTOR,         .special = MOVE_METRONOME,     },
 [GB_ACROBATICS] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TM ACROBATICS{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_TM,         .special = ITEM_TM_ACROBATICS,     },
@@ -866,22 +880,28 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_QUASH] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TUTOR QUASH{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_TUTOR,         .special = MOVE_QUASH,     },
 [GB_TUTOR_FLING_REROLL] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TUTOR FLING & REROLL{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_REROLLPLUSTUTOR,         .special = MOVE_FLING,     },
 [GB_TAIL_SLAP] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TUTOR TAIL SLAP{CLEAR_TO 150}"),         .altar = TYPE_COLOURLESS,         .boonType = BOON_TUTOR,         .special = MOVE_TAIL_SLAP,     },
+
 [GB_TOXIC_THREAD] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR TOXIC THREAD{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_TOXIC_THREAD,     },
 [GB_WIZARD_CAPE] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} WIZARD CAPE{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_DAMAGE_BOUNCEABLES,     },
 [GB_SUNNY_WEATHER] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} SUNNY WEATHER{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_WEATHER,         .special = WEATHER_DROUGHT,     },
+
 [GB_DECORATE] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TUTOR DECORATE{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TUTOR,         .special = MOVE_DECORATE,     },
 [GB_HAILSTORM_WEATHER] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} HAILSTORM WEATHER{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_WEATHER,         .special = WEATHER_SNOW_HAIL,     },
 [GB_RAINY_WEATHER] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} RAINY WEATHER{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_WEATHER,         .special = WEATHER_RAIN,     },
+
 [GB_3X_LIFE_ORB] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} 3X LIFE ORB{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_3XITEM,         .special = ITEM_LIFE_ORB,     },
 [GB_RUINATION] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TUTOR RUINATION{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TUTOR,         .special = MOVE_RUINATION,     },
 [GB_REVELATION_DANCE] =      {         .name =_("{HIGHLIGHT BLUE}{COLOR WHITE} TUTOR REVELATION DANCE{CLEAR_TO 150}"),         .altar = TYPE_ELDWYRM,         .boonType = BOON_TUTOR,         .special = MOVE_REVELATION_DANCE,     },
+
 [GB_CURSE] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TM CURSE{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TM,         .special = ITEM_TM_CURSE,     },
 [GB_EXPANDING_FORCE] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR EXPANDING FORCE{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_EXPANDING_FORCE,     },
 [GB_PHOTON_GEYSER] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} TUTOR PHOTON GEYSER{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_TUTOR,         .special = MOVE_PHOTON_GEYSER,     },
 [GB_PSYCHIC_TERRAFORM] =      {         .name =_("{HIGHLIGHT DARK_GRAY}{COLOR WHITE} PSYCHIC TERRAFORM{CLEAR_TO 150}"),         .altar = TYPE_DSOTM,         .boonType = BOON_STARTINGSTATUS,         .special = 0,     },
+
 [GB_3X_MAX_REVIVE] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 3X MAX REVIVE{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_3XITEM,         .special = ITEM_MAX_REVIVE,     },
 [GB_BODY_PRESS] =      {         .name =_("{HIGHLIGHT LIGHT_RED} TUTOR BODY PRESS{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_TUTOR,         .special = MOVE_BODY_PRESS,     },
 [GB_3X_EVIOLITE] =      {         .name =_("{HIGHLIGHT LIGHT_RED} 3X EVIOLITE{CLEAR_TO 150}"),         .altar = TYPE_MONOLITH,         .boonType = BOON_3XITEM,         .special = ITEM_EVIOLITE,     },
+
 [GB_EXTREME_SPEED] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TUTOR EXTREME SPEED{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_TUTOR,         .special = MOVE_EXTREME_SPEED,     },
 [GB_TAILWIND_WEATHER] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TAILWIND WEATHER{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_STARTINGSTATUS,         .special = 5,     },
 [GB_HAWKEYE] =      {         .name =_("{HIGHLIGHT RED}{COLOR WHITE} TUTOR HAWKEYE{CLEAR_TO 150}"),         .altar = TYPE_WINGED_LION,         .boonType = BOON_TUTOR,         .special = MOVE_CRIT_UP_HIT,     },

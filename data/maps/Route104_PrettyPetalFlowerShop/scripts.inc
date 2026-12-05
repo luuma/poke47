@@ -117,7 +117,7 @@ Route104_PrettyPetalFlowerShop_EventScript_berrycount::
         end
 
 Route104_PrettyPetalFlowerShop_GiveGracidea::
-	msgbox Route104_beforesayinggrowflowers, MSGBOX_DEFAULT
+	msgbox Route104_PrettyPetalFlowerShop_text_GiveGracidea, MSGBOX_DEFAULT
         giveitem ITEM_GRACIDEA
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
         setflag FLAG_GRACIDEA
