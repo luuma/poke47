@@ -211,7 +211,7 @@ Debug_EventScript_Script_3::
 	end
 
 Debug_EventScript_Script_4::
-	release
+        goto MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle
 	end
 
 Debug_EventScript_Script_5::
