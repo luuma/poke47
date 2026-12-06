@@ -348,21 +348,28 @@ void RtcCalcLocalTime(void)
 }
 
 
-void FakeRtc_Reset(void)
+void FakeRtc_Reset(void)// should be handling "is this fucking real rtc dead"
 {
 #if OW_USE_FAKE_RTC
     memset(&gSaveBlock3Ptr->fakeRTC, 0, sizeof(gSaveBlock3Ptr->fakeRTC));
-    RtcGetInfoReal(&sRtcreal);
-    gSaveBlock3Ptr->fakeRTC.year = ConvertBcdToBinary(sRtcreal.year);
-    gSaveBlock3Ptr->fakeRTC.month = ConvertBcdToBinary(sRtcreal.month);
-    gSaveBlock3Ptr->fakeRTC.day = ConvertBcdToBinary(sRtcreal.day);
-    gSaveBlock3Ptr->fakeRTC.minute = ConvertBcdToBinary(sRtcreal.minute);
-    gSaveBlock3Ptr->fakeRTC.second = ConvertBcdToBinary(sRtcreal.second);
-    assertf(FALSE, "truereset to yr %d", gSaveBlock3Ptr->fakeRTC.year);
-    //gSaveBlock3Ptr->fakeRTC.year = 0; // offset by gGen3Epoch.year
-    //gSaveBlock3Ptr->fakeRTC.month = gGen3Epoch.month;
-    //gSaveBlock3Ptr->fakeRTC.day = gGen3Epoch.day;
     gSaveBlock3Ptr->fakeRTC.dayOfWeek = gGen3Epoch.dayOfWeek;
+    if (sErrorStatus & RTC_ERR_FLAG_MASK)
+    {
+        gSaveBlock3Ptr->fakeRTC.year = 0; // offset by gGen3Epoch.year
+        gSaveBlock3Ptr->fakeRTC.month = gGen3Epoch.month;
+        gSaveBlock3Ptr->fakeRTC.day = gGen3Epoch.day;
+        gSaveBlock3Ptr->fakeRTC.dayOfWeek = gGen3Epoch.dayOfWeek;
+    }
+    else
+    {
+        RtcGetInfoReal(&sRtcreal);
+        gSaveBlock3Ptr->fakeRTC.year = ConvertBcdToBinary(sRtcreal.year);
+        gSaveBlock3Ptr->fakeRTC.month = ConvertBcdToBinary(sRtcreal.month);
+        gSaveBlock3Ptr->fakeRTC.day = ConvertBcdToBinary(sRtcreal.day);
+        gSaveBlock3Ptr->fakeRTC.minute = ConvertBcdToBinary(sRtcreal.minute);
+        gSaveBlock3Ptr->fakeRTC.second = ConvertBcdToBinary(sRtcreal.second);
+        assertf(FALSE, "truereset to yr %d", gSaveBlock3Ptr->fakeRTC.year);
+    }
 #endif
 }
 

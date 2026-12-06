@@ -3362,7 +3362,7 @@ static bool32 GauntletEventEvolution(u32 partyIndex)
     if (targetSpecies != SPECIES_NONE)
     {
     gSpecialVar_Result = EVO_EVENT_SUCCESSFUL;
-    GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][partyIndex], EVO_MODE_ITEM_USE, 6, NULL, &canStopEvo, DO_EVO, TRUE);
+    GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][partyIndex], EVO_MODE_ITEM_USE, 6, NULL, &canStopEvo, DO_EVO, TRUE); // check this for the - move thing.
     BeginEvolutionScene(&gParties[B_TRAINER_PLAYER][partyIndex], targetSpecies, canStopEvo, partyIndex);
     ScriptContext_Stop();
     return TRUE;

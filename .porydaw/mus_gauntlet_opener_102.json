@@ -1,6 +1,6 @@
 {
     "view": {
-        "editCursorTick": 0,
+        "editCursorTick": 14880,
         "emptyLanes": [
             {
                 "cc": 255,
@@ -10,7 +10,7 @@
         "eventList": false,
         "gridMinDenom": 0,
         "gridTriplet": false,
-        "keyHeight": 7.257293509250913,
+        "keyHeight": 15.556349186104026,
         "laneHeight": 128,
         "laneHeights": {
             "cc:0:10": 36,
@@ -23,12 +23,12 @@
             "voice:4": 128,
             "voice:5": 128
         },
-        "pxPerBeat": 28.92802488508167,
-        "scrollPx": -110,
-        "scrollY": 117.49291898969233,
-        "selectedTrack": 2,
+        "pxPerBeat": 6.861250856166691,
+        "scrollPx": -48,
+        "scrollY": 624.2126958213153,
+        "selectedTrack": 5,
         "splitter": [
-            438,
+            429,
             56,
             332
         ],
