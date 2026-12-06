@@ -348,6 +348,26 @@ void RtcCalcLocalTime(void)
 }
 
 
+void FakeRtc_Reset(void)
+{
+#if OW_USE_FAKE_RTC
+    memset(&gSaveBlock3Ptr->fakeRTC, 0, sizeof(gSaveBlock3Ptr->fakeRTC));
+    RtcGetInfoReal(&sRtcreal);
+    gSaveBlock3Ptr->fakeRTC.year = ConvertBcdToBinary(sRtcreal.year);
+    gSaveBlock3Ptr->fakeRTC.month = ConvertBcdToBinary(sRtcreal.month);
+    gSaveBlock3Ptr->fakeRTC.day = ConvertBcdToBinary(sRtcreal.day);
+    gSaveBlock3Ptr->fakeRTC.minute = ConvertBcdToBinary(sRtcreal.minute);
+    gSaveBlock3Ptr->fakeRTC.second = ConvertBcdToBinary(sRtcreal.second);
+    assertf(FALSE, "truereset to yr %d", gSaveBlock3Ptr->fakeRTC.year);
+    //gSaveBlock3Ptr->fakeRTC.year = 0; // offset by gGen3Epoch.year
+    //gSaveBlock3Ptr->fakeRTC.month = gGen3Epoch.month;
+    //gSaveBlock3Ptr->fakeRTC.day = gGen3Epoch.day;
+    gSaveBlock3Ptr->fakeRTC.dayOfWeek = gGen3Epoch.dayOfWeek;
+#endif
+}
+
+
+
 void RtcWriteTimeToSavefile(void)
 {
     if (sErrorStatus & RTC_ERR_FLAG_MASK)
@@ -360,7 +380,7 @@ void RtcWriteTimeToSavefile(void)
     diff.seconds = 0;
     diff.minutes = 0;
     diff.hours = 0;
-    diff.days = 0;
+    diff.days = 0;// we save only the current date in the month et cetera.  We ignore month.
     gSaveBlock3Ptr->LastSavedTimePresent = TRUE;
     RealRTC_CalcTimeDifference(&gSaveBlock3Ptr->LastSavedTime, &sRtcreal, &diff);// real minus diff gives current time
     //assertf(FALSE, "days %d", gSaveBlock3Ptr->LastSavedTime.days);
@@ -376,12 +396,27 @@ void RtcAddElapsedTimeToFakeRTC(void)
     RtcGetInfoReal(&sRtcreal);
     struct Time diff;
     
-    RealRTC_CalcTimeDifference(&diff, &sRtcreal, &gSaveBlock3Ptr->LastSavedTime);// real minus prev gives diff
-    //assertf(FALSE, "secs %d", diff.seconds);
-    //assertf(FALSE, "mins %d", diff.minutes);
-    //assertf(FALSE, "days %d", diff.days); // wait did these make it break what the fuck.
+// if month is not matching then reset
 
-    FakeRtc_AdvanceTimeBy(diff.days, diff.hours, diff.minutes, diff.seconds);
+    u32 month = ConvertBcdToBinary(sRtcreal.month);
+    u32 year = ConvertBcdToBinary(sRtcreal.year);
+    if (gSaveBlock3Ptr->fakeRTC.year < year || (gSaveBlock3Ptr->fakeRTC.year == year && gSaveBlock3Ptr->fakeRTC.month < month))
+    {
+        gSaveBlock3Ptr->fakeRTC.month = month;
+        gSaveBlock3Ptr->fakeRTC.year = year;
+        gSaveBlock3Ptr->fakeRTC.day = ConvertBcdToBinary(sRtcreal.day);
+        gSaveBlock3Ptr->fakeRTC.minute = ConvertBcdToBinary(sRtcreal.minute);
+        gSaveBlock3Ptr->fakeRTC.second = ConvertBcdToBinary(sRtcreal.second);
+        assertf(FALSE, "reset to yr %d", gSaveBlock3Ptr->fakeRTC.year);
+    }
+    else
+    {
+        RealRTC_CalcTimeDifference(&diff, &sRtcreal, &gSaveBlock3Ptr->LastSavedTime);// real minus prev gives diff. We ignore month
+        FakeRtc_AdvanceTimeBy(diff.days, diff.hours, diff.minutes, diff.seconds);
+        assertf(FALSE, "advanced secs %d", diff.seconds);
+        assertf(FALSE, "advanced mins %d", diff.minutes);
+        assertf(FALSE, "advanced days %d", diff.days);// Advac
+    }
 }
 
 bool8 IsBetweenHours(s32 hours, s32 begin, s32 end)
@@ -445,6 +480,14 @@ static void RealRTC_CalcTimeDifference(struct Time *result, struct SiiRtcInfo *t
         result->hours += HOURS_PER_DAY;
         --result->days;
     }
+
+    if (result->days < 0)
+    {
+        result->days += sNumDaysInMonths[ConvertBcdToBinary(t1->month)];
+        if (result->days < 0);
+            result->days += 3;
+    }
+
 }
 
 

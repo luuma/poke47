@@ -3,7 +3,6 @@
 
 #include "siirtc.h"
 
-void FakeRtc_Reset(void);
 struct SiiRtcInfo* FakeRtc_GetCurrentTime(void);
 void FakeRtc_GetRawInfo(struct SiiRtcInfo *rtc);
 void FakeRtc_AdvanceTimeBy(u32 days, u32 hours, u32 minutes, u32 seconds);

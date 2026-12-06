@@ -47,5 +47,7 @@ void RtcAddElapsedTimeToFakeRTC(void);
 u16 RtcGetDayCountReal(struct SiiRtcInfo *rtc);
 void RtcGetInfoReal(struct SiiRtcInfo *rtc);
 
+void FakeRtc_Reset(void);//moved
+
 
 #endif // GUARD_RTC_UTIL_H

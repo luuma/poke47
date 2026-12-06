@@ -20,6 +20,9 @@
 #include "event_data.h"
 #include "constants/event_objects.h"
 
+#include "rtc.h"
+
+
 static void ApplyNewEncryptionKeyToAllEncryptedData(u32 encryptionKey);
 
 #define SAVEBLOCK_MOVE_RANGE    128
@@ -63,7 +66,7 @@ void CheckForFlashMemory(void)
 void ClearSav3(void)
 {
     CpuFill16(0, &gSaveblock3, sizeof(struct SaveBlock3));
-    FakeRtc_Reset();
+    FakeRtc_Reset();// sets to curr datetime.
 }
 
 void ClearSav2(void)
