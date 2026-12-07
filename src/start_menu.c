@@ -573,9 +573,12 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
     return FALSE;
 }
 
+
+
 static bool32 InitStartMenuStep(void)
 {
     s8 state = sInitStartMenuData[0];
+    gSaveBlock2Ptr->optionsEmuSpeedSuppress = 1;
 
     switch (state)
     {
@@ -608,6 +611,7 @@ static bool32 InitStartMenuStep(void)
     case 5:
         sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
+        gSaveBlock2Ptr->optionsEmuSpeedSuppress = 0;
         return TRUE;
     }
 

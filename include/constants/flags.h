@@ -534,9 +534,9 @@
 
 #define FLAG_ITEM_RT100_1                    0x1DE // Unused Flag
 #define FLAG_ITEM_RT100_2                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
+#define FLAG_RECEIVED_VENDING_OVERWORLD                    0x1E0 // Unused Flag
+#define FLAG_RECEIVED_POT_OVERWORLD                    0x1E1 // Unused Flag
+#define FLAG_RECEIVED_MIMI_DOLL_OVERWORLD                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
 
 // Mystery Gift Flags (Unknown)
@@ -1624,9 +1624,9 @@
 #define FLAG_DAILY_LAPRAS                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
 #define FLAG_DAILY_KECLEON                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
 #define FLAG_NORMAN_TALKED_TODAY                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
+#define FLAG_MINING_1                           (DAILY_FLAGS_START + 0x20) // Unused Flag
+#define FLAG_MINING_2                           (DAILY_FLAGS_START + 0x21) // Unused Flag
+#define FLAG_MINING_3                           (DAILY_FLAGS_START + 0x22) // Unused Flag
 #define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
 #define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
 #define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag

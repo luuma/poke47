@@ -4315,7 +4315,7 @@
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_SPIRITOMB"
+                "species": "SPECIES_LAMPENT"
               },
               {
                 "min_level": 25,
@@ -4384,12 +4384,12 @@
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_SPIRITOMB"
+                "species": "SPECIES_LAMPENT"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_SPIRITOMB"
+                "species": "SPECIES_LAMPENT"
               },
               {
                 "min_level": 29,
@@ -4428,12 +4428,12 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_SPIRITOMB"
+                "species": "SPECIES_LAMPENT"
               },
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_SPIRITOMB"
+                "species": "SPECIES_LITWICK"
               },
               {
                 "min_level": 27,
@@ -4453,7 +4453,7 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_SPIRITOMB"
+                "species": "SPECIES_LITWICK"
               },
               {
                 "min_level": 26,

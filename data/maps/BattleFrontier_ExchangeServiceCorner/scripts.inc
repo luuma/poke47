@@ -165,7 +165,8 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2::
 	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_VenusaurDoll
 	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll
 	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll
-	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_Feeder
+	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -194,6 +195,10 @@ BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll::
 
 BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll::
 	setitemandprice DECOR_BLASTOISE_DOLL, 32
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Feeder::
+	setitemandprice DECOR_FEEDER, 36
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
 
 BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk::
@@ -464,6 +469,11 @@ BattleFrontier_ExchangeServiceCorner_Text_TotodileDollDesc::
 BattleFrontier_ExchangeServiceCorner_Text_LargeDollDesc::
 	.string "A large DOLL.\n"
 	.string "Place it on a mat or a desk.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_feederdesc::
+	.string "A POKéMON FEEDER that lures\n"
+	.string "POKéMON to your SECRET BASE.$"
+
 
 BattleFrontier_ExchangeServiceCorner_Text_ProteinDesc::
 	.string "Raises the ATTACK growth of one\n"

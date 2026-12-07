@@ -121,9 +121,11 @@ MauvilleCity_GameCorner_EventScript_Snake::
 	playse SE_SHOP
 	delay 40
 	hidecoinsbox 0, 5
+        callnative scr_speedoff
 	playbgm MUS_NONE, FALSE
 	special StartSnake
 	waitstate
+        callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -143,9 +145,11 @@ MauvilleCity_GameCorner_EventScript_FlappyBird::
 	playse SE_SHOP
 	delay 40
 	hidecoinsbox 0, 5
+        callnative scr_speedoff
 	playbgm MUS_NONE, FALSE
 	special StartFlappyBird
 	waitstate
+        callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -165,9 +169,11 @@ MauvilleCity_GameCorner_EventScript_BlockStacker::
 	playse SE_SHOP
 	delay 40
 	hidecoinsbox 0, 5
+        callnative scr_speedoff
 	playbgm MUS_CASINO_PLUS_1, FALSE
 	special StartBlockStacker
     waitstate
+        callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -208,10 +214,12 @@ MauvilleCity_GameCorner_EventScript_Pachinko::
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	msgbox MauvilleCity_GameCorner_Text_Pachinko, MSGBOX_YESNO
 	closemessage
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_GameCorner_CancelVF	
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_GameCorner_CancelVF
+        callnative scr_speedoff
 	playbgm MUS_RG_ROUTE1, FALSE
 	callnative PlayPachinko
     waitstate
+        callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
@@ -231,10 +239,12 @@ MauvilleCity_GameCorner_EventScript_PinballMeowth::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	delay 40
+        callnative scr_speedoff
 	hidecoinsbox 0, 5
-	playbgm MUS_RG_POKE_CENTER, FALSE
 	callnative PlayMeowthPinballGame
+	playbgm MUS_RG_POKE_CENTER, FALSE
     waitstate
+	callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -253,10 +263,12 @@ MauvilleCity_GameCorner_EventScript_PinballDiglett::
 	updatecoinsbox 1, 1
 	playse SE_SHOP
 	delay 40
+        callnative scr_speedoff
 	hidecoinsbox 0, 5
 	playbgm MUS_RG_POKE_JUMP, FALSE
 	callnative PlayDiglettPinballGame
     waitstate
+	callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -276,9 +288,11 @@ MauvilleCity_GameCorner_EventScript_PinballSeel::
 	playse SE_SHOP
 	delay 40
 	hidecoinsbox 0, 5
+        callnative scr_speedoff
 	playbgm MUS_RG_SS_ANNE, FALSE
 	callnative PlaySeelPinballGame
     waitstate 
+	callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -298,9 +312,11 @@ MauvilleCity_GameCorner_EventScript_PinballGengar::
 	playse SE_SHOP
 	delay 40
 	hidecoinsbox 0, 5
+        callnative scr_speedoff
 	playbgm MUS_RG_POKE_TOWER, FALSE
 	callnative PlayGengarPinballGame
     waitstate
+        callnative scr_speedon
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	goto MauvilleCity_GameCorner_EventScript_CheckWinnings
@@ -320,10 +336,12 @@ MauvilleCity_GameCorner_EventScript_VoltorbFlip::
 	playse SE_SHOP
 	delay 40
 	hidecoinsbox 0, 5
+        callnative scr_speedoff
 	playbgm MUS_HGSS_CASINO, FALSE
 	setvar GAME_CORNER_VAR_WINNINGS, 0
 	special Special_ViewVoltorbFlip
 	waitstate
+        callnative scr_speedon
 	goto_if_eq VAR_RESULT, 0, VF_Come_Again
 	goto_if_eq VAR_RESULT, 1, VF_Go_On
 	releaseall

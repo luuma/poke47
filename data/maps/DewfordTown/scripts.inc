@@ -4,7 +4,29 @@ DewfordTown_MapScripts::
 
 DewfordTown_OnTransition:
 	setflag FLAG_VISITED_DEWFORD_TOWN
+        call DewfordTown_SpiritombCheck
 	end
+
+DewfordTown_SpiritombCheck:
+        goto_if_unset FLAG_NORMAN_TALKED_TODAY, DewfordTown_SpiritombCheck_return
+        goto_if_set FLAG_SPIRITOMB_CHARGED, DewfordTown_SpiritombCheck_return
+        getplayerxy VAR_TEMP_0, VAR_TEMP_1
+        goto_if_gt VAR_TEMP_1, 10, DewfordTown_SpiritombCheck_return @ east side
+        goto_if_lt VAR_TEMP_0, 10, DewfordTown_SpiritombCheck_return @ north edge
+        callnative scr_spiritombbagcheck
+        goto_if_eq VAR_RESULT, FALSE, DewfordTown_SpiritombCheck_return
+        setweather WEATHER_SHADE
+	doweather
+	special Script_FadeOutMapMusic
+	@message DewfordTown_Text_OddKeystoneRattled
+	@waitmessage
+        setflag FLAG_SPIRITOMB_CHARGED
+DewfordTown_SpiritombCheck_return:
+        return
+
+DewfordTown_Text_OddKeystoneRattled:
+	.string "A stone shook in your bag.$"
+
 
 DewfordTown_EventScript_Briney::
 	lock

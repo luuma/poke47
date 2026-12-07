@@ -64,6 +64,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:
 	.2byte DECOR_GRASS_CUSHION
 	.2byte DECOR_FIRE_CUSHION
 	.2byte DECOR_WATER_CUSHION
+	.2byte DECOR_BED
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight::
@@ -78,6 +79,7 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight::
 
 	.align 2
 LilycoveCity_DepartmentStore_5F_Pokemart_Posters:
+	.2byte DECOR_CLOCK
 	.2byte DECOR_BALL_POSTER
 	.2byte DECOR_GREEN_POSTER
 	.2byte DECOR_RED_POSTER

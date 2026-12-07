@@ -2005,7 +2005,7 @@ const struct Decoration gDecorations[] =
         .icon = {NULL, NULL},
     },
 
-    [DECOR_BED] = // from aaron maybe??
+    [DECOR_BED] = // from aaron maybe?? //aaron and dept store
     {
         .id = DECOR_BED,
         .name = _("CAMPING BED"),
@@ -2020,7 +2020,7 @@ const struct Decoration gDecorations[] =
         .tiles = DecorGfx_BED,
         .icon = {NULL, NULL},
     },
-    [DECOR_CLOCK] = // from tate
+    [DECOR_CLOCK] = // from tate // dept store
     {
         .id = DECOR_CLOCK,
         .name = _("CLOCK"),
@@ -2034,7 +2034,7 @@ const struct Decoration gDecorations[] =
         .tiles = DecorGfx_CLOCK_BLUE,
         .icon = {NULL, NULL},
     },
-    [DECOR_FEEDER] = // from winona. maybe. means i have to code failsafes for full ornament pockets
+    [DECOR_FEEDER] = // from winona. maybe. means i have to code failsafes for full ornament pockets// frontier 36bp
     {
         .id = DECOR_FEEDER,
         .name = _("{POKEBLOCK} FEEDER"),
@@ -2049,7 +2049,7 @@ const struct Decoration gDecorations[] =
         .tiles = DecorGfx_FEEDER,
         .icon = {NULL, NULL},
     },
-    [DECOR_POT] = // maybe from dad gym
+    [DECOR_POT] = // maybe from dad gym// in rt 136 pai
     {
         .id = DECOR_POT,
         .name = _("BERRY POT"),
@@ -2064,7 +2064,7 @@ const struct Decoration gDecorations[] =
         .tiles = DecorGfx_POT,
         .icon = {NULL, NULL},
     },
-    [DECOR_VENDING] = // would be funny if sold in sale and, once bought, a setmaptile deleted a vending machine on the top floor.
+    [DECOR_VENDING] = // would be funny if sold in sale and, once bought, a setmaptile deleted a vending machine on the top floor. FOR NOW is in new mauv.
     {
         .id = DECOR_VENDING,
         .name = _("VENDING MCHN"),

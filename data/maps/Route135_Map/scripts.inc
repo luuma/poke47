@@ -26,6 +26,37 @@ Route135_rocks::
 	clearflag FLAG_TEMP_1
 	goto EventScript_RockSmash
 
+Route135_mine_1::
+	lock
+	goto_if_set FLAG_MINING_1, Route135_mine_none_message
+    setflag FLAG_MINING_1
+	goto Route135_MiningMinigame
+
+Route135_mine_2::
+	lock
+	goto_if_set FLAG_MINING_2, Route135_mine_none_message
+    setflag FLAG_MINING_2
+
+Route135_mine_3::
+	lock
+	goto_if_set FLAG_MINING_3, Route135_mine_none_message
+    setflag FLAG_MINING_3
+
+
+Route135_MiningMinigame::
+	fadescreen FADE_TO_BLACK
+	special StartMining
+	release
+	end
+
+Route135_mine_none_message::
+	msgbox Route135_alreadytoday
+	release
+	end
+
+Route135_alreadytoday:
+	.string "You already mined this section today…$"
+
 @PEOPLE
 
 Route135_Tune_Guy::	
@@ -91,7 +122,9 @@ Route135_Guitarist2::
 Route135_OlMineGo:
 	.string "Sad to watch the old mine go but\n"
 	.string "heck I'm glad I don't have to\l"
-	.string "drown in the sea alongside her!$"
+	.string "drown in the sea alongside her!\p"
+	.string "Heck I still MINE the base of the pit\p"
+	.string "for ITEMS from time to time… Hehehe…$"
 
 Route135_runner::
 	msgbox Route135_setalarm, MSGBOX_NPC

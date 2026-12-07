@@ -1,3 +1,39 @@
+OverworldGiveVending::
+	lock
+	msgbox generalGiveDecor, MSGBOX_DEFAULT
+        removeobject VAR_LAST_TALKED
+	givedecoration DECOR_VENDING
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowNoRoomForDecor
+	setflag FLAG_RECEIVED_VENDING_OVERWORLD
+	release
+	end
+
+OverworldGivePot::
+	lock
+	msgbox generalGiveDecor, MSGBOX_DEFAULT
+        removeobject VAR_LAST_TALKED
+	givedecoration DECOR_POT
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowNoRoomForDecor
+	setflag FLAG_RECEIVED_POT_OVERWORLD
+	release
+	end
+
+OverworldGiveMimikyuDoll::
+	lock
+	msgbox generalGiveDecor, MSGBOX_DEFAULT
+        removeobject VAR_LAST_TALKED
+	givedecoration DECOR_PICHU_DOLL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowNoRoomForDecor
+	setflag FLAG_RECEIVED_MIMI_DOLL_OVERWORLD
+        removeobject VAR_LAST_TALKED
+	release
+	end
+
+
+generalGiveDecor:
+	.string "It's a SECRET BASE decoration!$"
+
+
 Route114_LanettesHouse_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route114_LanettesHouse_OnTransition
 	.byte 0

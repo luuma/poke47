@@ -759,3 +759,25 @@ void Script_returnbasespecies(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = GET_BASE_SPECIES_ID(gSpecialVar_0x8005);
 }
+
+
+void scr_spiritombbagcheck(struct ScriptContext *ctx)
+{
+    struct ItemSlot tempItem = BagPocket_GetSlotData(&gBagPockets[GetItemPocket(ITEM_ODD_KEYSTONE)], 5);// 5 because it's zero indexed.
+    if (tempItem.itemId == ITEM_ODD_KEYSTONE)
+    {
+        assertf(FALSE, "BINGO");
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+    gSpecialVar_Result = FALSE;
+}
+
+void scr_speedoff(struct ScriptContext *ctx)
+{
+    gSaveBlock2Ptr->optionsEmuSpeedSuppress = 1;
+}
+void scr_speedon(struct ScriptContext *ctx)
+{
+    gSaveBlock2Ptr->optionsEmuSpeedSuppress = 0;
+}

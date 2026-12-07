@@ -130,11 +130,19 @@
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 7,
+      "x": 9,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MtPyre_Exterior_Spiritomb"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MtPyre_SpiritombSign"
     }
   ],
   "region": "REGION_HOENN"
