@@ -10476,7 +10476,7 @@ bool32 AreMultiPartiesFullTeams(void)
         return FALSE;
     }
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && gBattleTypeFlags)// may not fix in all cases. FUCKING LTOOOOO
     {
         gSpecialVar_Result = TRUE;
         return TRUE;
