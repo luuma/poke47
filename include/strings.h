@@ -2165,6 +2165,7 @@ extern const u8 gText_bountyspacer1[];
 extern const u8 gText_bountyspacer2[];
 extern const u8 gText_bountyspacer3[];
 extern const u8 gText_BOUNTIES[];
+extern const u8 gText_CollectYourBounty[];
 extern const u8 gText_para[];
 
 #endif // GUARD_STRINGS_H

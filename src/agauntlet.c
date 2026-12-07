@@ -102,13 +102,13 @@ static const u16 sGauntletRewardPokemon[][3] = // IF FLAG UNSET, THIS IS ADDED T
     [7] = {SPECIES_ZEKROM, SPECIES_PALKIA, 50},
     [8] = {SPECIES_KYUREM, SPECIES_GIRATINA, 50},
     [9] = {SPECIES_HEATMOR, SPECIES_HEATRAN, 25},
-    [10] = {SPECIES_GLAMEOW, SPECIES_REGIGIGAS, 5},///
+    [10] = {SPECIES_AUDINO, SPECIES_REGIGIGAS, 5},
     [11] = {SPECIES_GRUBBIN, SPECIES_COBALION, 20},/////////
     [12] = {SPECIES_POPPLIO, SPECIES_XERNEAS, 50},
     [13] = {SPECIES_LITTEN, SPECIES_YVELTAL, 50},
     [14] = {SPECIES_ROWLET, SPECIES_ZYGARDE, 50},
     [15] = {SPECIES_AXEW, SPECIES_NECROZMA, 45},
-    [16] = {SPECIES_REGIGIGAS, SPECIES_ARCEUS_NORMAL, 80},
+    [16] = {SPECIES_REGIGIGAS, SPECIES_ARCEUS_NORMAL, 80}, //
     [17] = {SPECIES_PUMPKABOO, SPECIES_MAGEARNA, 15},////////////////BALL FETCH HA
     [18] = {SPECIES_KRICKETOT, SPECIES_MELOETTA, 15},////////
     [19] = {SPECIES_TAPU_FINI, SPECIES_VICTINI, 50},
@@ -159,8 +159,16 @@ static void Task_DisplayBounties(u8 taskId)
         break;
     case 1:
         // Print header text
-    u32 i;
-            StringCopy(gStringVar4, gText_BOUNTIES);
+        u32 i;
+        StringCopy(gStringVar4, gText_BOUNTIES);
+        if (FlagGet(FLAG_ALTERING_CAVE_ENC))
+        {
+            StringAppend(gStringVar4, gText_CollectYourBounty);
+            AddTextPrinterParameterized3(tWindowId, FONT_SMALL, 1, 1, sTextColor, 0, gStringVar4);
+            CopyWindowToVram(tWindowId, COPYWIN_FULL);
+            break;
+        }
+
     for(i=0; i<23;i++)
     {
         if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(sGauntletRewardPokemon[i][1]), FLAG_GET_CAUGHT))

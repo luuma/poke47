@@ -984,6 +984,7 @@ const u8 gText_bountyspacer2[] = _("{CLEAR_TO 94}");
 const u8 gText_bountyspacer1[] = _("{CLEAR_TO 47}");
 const u8 gText_para[] = _("\n");
 const u8 gText_BOUNTIES[] = _("{CLEAR_TO 19}{FONT_NORMAL}GAUNTLET CHALLENGE BOUNTIES\n{CLEAR_TO 9}{FONT_SMALL}{COLOR WHITE}Beat 4th ALTAR and visit Altering Cave\n");
+const u8 gText_CollectYourBounty[] = _("{COLOR GREEN}BOUNTY COMPLETE!\n{COLOR DARK_GRAY}Something powerful waits for you\nin Altering Cave!");
 const u8 gText_ThreeQuestionMarks[] = _("???");
 const u8 gText_MaxHP[] = _("MAX. HP");
 const u8 gText_Attack[] = _("ATTACK");
