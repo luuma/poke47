@@ -2470,7 +2470,10 @@ bool32 BerryTreeGrow(struct BerryTree *tree)
         break;
     case BERRY_STAGE_BERRIES:
         if (OW_BERRY_IMMORTAL)
+        {
+            tree->stopGrowth = TRUE;// this is set so as to avoid an intensive loop when a lot of time passes.
             break;
+        }
         tree->watered = 0;
         tree->berryYield = 0;
         tree->stage = BERRY_STAGE_SPROUTED;
@@ -2512,7 +2515,12 @@ void BerryTreeTimeUpdate(s32 minutes)
             else
             {
                 s32 time = minutes;
-
+                if (minutes >= 14400 && OW_BERRY_IMMORTAL)// fast exit for more than growth time 240 hrs.
+                {
+                    tree->berryYield = CalcBerryYield(tree);
+                    tree->stage = BERRY_STAGE_BERRIES;
+                    tree->stopGrowth = TRUE;
+                }
                 // Check moisture gradient, pests and weeds
                 while (time > 0 && tree->stage != BERRY_STAGE_BERRIES)
                 {
