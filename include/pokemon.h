@@ -1,6 +1,7 @@
 #ifndef GUARD_POKEMON_H
 #define GUARD_POKEMON_H
 
+#include "amie_refresh.h"
 #include "contest_effect.h"
 #include "sprite.h"
 #include "wild_encounter_ow.h"
@@ -523,6 +524,8 @@ struct SpeciesInfo /*0xC4*/
 #endif //OW_POKEMON_OBJECT_EVENTS
     u32 autobattleMovementType:8;// Note this should become enum MovementType
     enum OverworldWildEncounterBehaviors overworldEncounterBehavior;
+enum AmiePetZones amiePetZone;
+enum AmieFeedZones amieFeedZone;
 };
 
 struct EggData

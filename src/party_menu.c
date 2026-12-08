@@ -1,5 +1,6 @@
 #include "global.h"
 #include "malloc.h"
+#include "amie_refresh.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -723,6 +724,8 @@ static bool8 ShowPartyMenu(void)
         {
             sPartyMenuInternal->data[0] = 0;
             gMain.state++;
+            if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG))
+                LoadAmiePartyMenuSprite();
         }
         break;
     case 16:
@@ -1541,21 +1544,46 @@ void Task_HandleChooseMonInput(u8 taskId)
                 Task_ClosePartyMenu(taskId);
             }
             break;
-        case L_BUTTON: // Only used in full-team multis to cycle player/partner parties
-            PlaySE(SE_M_HARDEN);
-            UpdatePartyToFieldOrder();
+        case L_BUTTON: // used in full-team multis to cycle player/partner parties
+            if (gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL || gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER)
+            {
+                PlaySE(SE_M_HARDEN);
+                UpdatePartyToFieldOrder();
 
-            if (gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL)
-                gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL_PARTNER;
-            else
-                gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL;
+                if (gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL)
+                    gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL_PARTNER;
+                else
+                    gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL;
 
-            gPartyMenu.slotId = 0;
-            sPartyMenuInternal->lastSelectedSlot = 0;
+                gPartyMenu.slotId = 0;
+                sPartyMenuInternal->lastSelectedSlot = 0;
 
-            LoadBattlePartyCurrentOrderForLayout();
-            UpdatePartyToBattleOrder();
-            RefreshPartyMenu();
+                LoadBattlePartyCurrentOrderForLayout();
+                UpdatePartyToBattleOrder();
+                RefreshPartyMenu();
+                break;
+            }
+            // used elsewhere to amie
+            else if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG))
+            {
+                u32 species = GetMonData(&gPlayerParty[*slotPtr], MON_DATA_SPECIES_OR_EGG);
+                if (species < SPECIES_TURTWIG || species > SPECIES_EMPOLEON)
+                {
+                    break;
+                }
+                else if (species == SPECIES_EGG || GetMonData(&gPlayerParty[*slotPtr], MON_DATA_HP) == 0)
+                {
+                    PlaySE(SE_FAILURE);
+                }
+                else
+                {
+                    PlaySE(SE_SELECT);
+                    gSpecialVar_0x8004 = *slotPtr;
+                    gPartyMenu.exitCallback = CB2_InitAmie;
+                    Task_ClosePartyMenu(taskId);
+                    return;
+                }
+            }
             break;
         }
     }
@@ -1623,7 +1651,6 @@ static void HandleChooseMonSelection(u8 taskId, s8 *slotPtr)
             }
             break;
         case PARTY_ACTION_GIVE_ITEM:
-        case PARTY_ACTION_GIVE_PC_ITEM:
             if (IsSelectedMonNotEgg((u8 *)slotPtr))
             {
                 PlaySE(SE_SELECT);
@@ -1856,14 +1883,10 @@ static u16 PartyMenuButtonHandler(s8 *slotPtr)
     if (JOY_NEW(START_BUTTON))
         return START_BUTTON;
 
-    // Cycling player and party teams for in-battle party menu in full-team multis
-    if ((gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL || gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER)
-     && (JOY_NEW(L_BUTTON)))
-    {
+    if (JOY_NEW(L_BUTTON))
         return L_BUTTON;
-    }
 
-    if (movementDir && gPartiesCount[B_TRAINER_PLAYER] != 0)
+    if (movementDir && gPlayerPartyCount != 0)
     {
         UpdateCurrentPartySelection(slotPtr, movementDir);
         return 0;
