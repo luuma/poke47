@@ -1144,29 +1144,31 @@ static u8 GetCurrentPettingArea(void)
     u32 i;
     u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
     struct Sprite *hand = &gSprites[gAmieData->handSpriteId];
-
-    for (i = 0; i < NUM_AMIE_PET_AREAS; i++)
+    if (AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].type == PET_TYPE_NONE)// handle no data.
     {
-        if (i == 0 && AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].type == PET_TYPE_NONE)
-        {
-            u32 size;
+        u32 size;
 
-            #if P_GENDER_DIFFERENCES
-            if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
-                size = gSpeciesInfo[species].frontPicSizeFemale;
-            else
-            #endif
-            size = gSpeciesInfo[species].frontPicSize;
+        #if P_GENDER_DIFFERENCES
+        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
+            size = gSpeciesInfo[species].frontPicSizeFemale;
+        else
+        #endif
+        size = gSpeciesInfo[species].frontPicSize;
 
-            if (hand->x > (gSprites[gAmieData->monSpriteId].x - 32 + HAND_OFFSET + (64 - GET_MON_COORDS_WIDTH(size))) && hand->x < (gSprites[gAmieData->monSpriteId].x + 96 - (64 - GET_MON_COORDS_WIDTH(size))))
-                if (hand->y > (gSprites[gAmieData->monSpriteId].y - 32 + HAND_OFFSET + (64 - GET_MON_COORDS_HEIGHT(size))) && hand->y < (gSprites[gAmieData->monSpriteId].y + 96 - (64 - GET_MON_COORDS_HEIGHT(size))))
-                    return PET_TYPE_GOOD;
-        }
-        else if (hand->x > AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].leftX && hand->x < AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].rightX)
-        {
-            if (hand->y > AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].topY && hand->y < AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].bottomY)
-                return AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].type;
-        }
+        if (hand->x > (gSprites[gAmieData->monSpriteId].x - 32 + HAND_OFFSET + (64 - GET_MON_COORDS_WIDTH(size))) && hand->x < (gSprites[gAmieData->monSpriteId].x + 96 - (64 - GET_MON_COORDS_WIDTH(size))))
+            if (hand->y > (gSprites[gAmieData->monSpriteId].y - 32 + HAND_OFFSET + (64 - GET_MON_COORDS_HEIGHT(size))) && hand->y < (gSprites[gAmieData->monSpriteId].y + 96 - (64 - GET_MON_COORDS_HEIGHT(size))))
+                return PET_TYPE_GOOD;
+
+        return PET_TYPE_NONE;// always early return.
+    }
+    
+    for (i = 1; i < NUM_AMIE_PET_AREAS; i++)// 1 RESERVED FOR EAT BIT
+    {
+        if (hand->x >= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].leftX) - 32 + gSprites[gAmieData->monSpriteId].x) 
+         && hand->x <= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].rightX) - 32 + gSprites[gAmieData->monSpriteId].x)
+         && hand->y >= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].topY) - 32  + gSprites[gAmieData->monSpriteId].y) 
+         && hand->y <=((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].bottomY) - 32 + gSprites[gAmieData->monSpriteId].y))
+            return AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][i].type;
     }
 
     return PET_TYPE_NONE;
@@ -1177,7 +1179,7 @@ static bool32 IsPokeblockinFeedingZone(void)
     u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
     struct Sprite *pokeblock = &gSprites[gAmieData->pokeblockSpriteIds[gAmieData->selectorPos]];
 
-    if (AmieRefreshFeedZones[gSpeciesInfo[species].amieFeedZone].leftX == 0)
+    if (AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].type != PET_TYPE_EAT)
     {
         u32 size;
 
@@ -1192,11 +1194,11 @@ static bool32 IsPokeblockinFeedingZone(void)
             if (pokeblock->y > (gSprites[gAmieData->monSpriteId].y + HAND_OFFSET + (64 - GET_MON_COORDS_HEIGHT(size))) && pokeblock->y < (gSprites[gAmieData->monSpriteId].y + 96 - (64 - GET_MON_COORDS_HEIGHT(size))))
                 return TRUE;
     }
-    else if (pokeblock->x > AmieRefreshFeedZones[gSpeciesInfo[species].amieFeedZone].leftX && pokeblock->x < AmieRefreshFeedZones[gSpeciesInfo[species].amieFeedZone].rightX)
-    {
-        if (pokeblock->y > AmieRefreshFeedZones[gSpeciesInfo[species].amieFeedZone].topY && pokeblock->y < AmieRefreshFeedZones[gSpeciesInfo[species].amieFeedZone].bottomY)
-            return TRUE;
-    }
+    else if (pokeblock->x >= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].leftX) - 32  + gSprites[gAmieData->monSpriteId].x) 
+         && pokeblock->x <= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].rightX) - 32 + gSprites[gAmieData->monSpriteId].x)
+         && pokeblock->y >= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].topY) - 32  + gSprites[gAmieData->monSpriteId].y) 
+         && pokeblock->y <= ((2 * AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].bottomY) - 32  + gSprites[gAmieData->monSpriteId].y))
+        return TRUE;
     
     return FALSE;
 }

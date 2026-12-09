@@ -1564,7 +1564,7 @@ void Task_HandleChooseMonInput(u8 taskId)
                 break;
             }
             // used elsewhere to amie
-            else if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG))
+            else if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD)// && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG)
             {
                 u32 species = GetMonData(&gPlayerParty[*slotPtr], MON_DATA_SPECIES_OR_EGG);
                 if (species < SPECIES_TURTWIG || species > SPECIES_EMPOLEON)

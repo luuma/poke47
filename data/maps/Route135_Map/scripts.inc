@@ -27,22 +27,23 @@ Route135_rocks::
 	goto EventScript_RockSmash
 
 Route135_mine_1::
-	lock
+        lock
 	goto_if_set FLAG_MINING_1, Route135_mine_none_message
     setflag FLAG_MINING_1
 	goto Route135_MiningMinigame
+        end
 
 Route135_mine_2::
-	lock
+        lock
 	goto_if_set FLAG_MINING_2, Route135_mine_none_message
     setflag FLAG_MINING_2
+	goto Route135_MiningMinigame
+        end
 
 Route135_mine_3::
-	lock
+        lock
 	goto_if_set FLAG_MINING_3, Route135_mine_none_message
-    setflag FLAG_MINING_3
-
-
+        setflag FLAG_MINING_3
 Route135_MiningMinigame::
 	fadescreen FADE_TO_BLACK
 	special StartMining
@@ -50,6 +51,7 @@ Route135_MiningMinigame::
 	end
 
 Route135_mine_none_message::
+        lock
 	msgbox Route135_alreadytoday
 	release
 	end

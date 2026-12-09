@@ -73,6 +73,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .teachableLearnset = sTurtwigTeachableLearnset,
         .eggMoveLearnset = sTurtwigEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_GROTLE}),
+        .amiePetZone = PET_ZONES_TURTWIG,
+        .amieFeedZone = FEED_ZONE_BASIC,
     },
 
     [SPECIES_GROTLE] =
@@ -144,6 +146,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .levelUpLearnset = sGrotleLevelUpLearnset,
         .teachableLearnset = sGrotleTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_TORTERRA}),
+        .amiePetZone = PET_ZONES_GROTLE,
+        .amieFeedZone = FEED_ZONE_BASIC,
     },
 
     [SPECIES_TORTERRA] =
@@ -220,6 +224,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // OWE_CHASE_PLAYER_SLOW OWE_IGNORE_PLAYER OWE_FLEE_PLAYER_NORMAL OWE_WATCH_PLAYER_NORMAL OWE_DESPAWN_ON_NOTICE OWE_APPROACH_PLAYER_SLOW
         .levelUpLearnset = sTorterraLevelUpLearnset,
         .teachableLearnset = sTorterraTeachableLearnset,
+        .amiePetZone = PET_ZONES_TORTERRA,
+        .amieFeedZone = FEED_ZONE_BASIC,
     },
 #endif //P_FAMILY_TURTWIG
 
@@ -297,6 +303,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .teachableLearnset = sChimcharTeachableLearnset,
         .eggMoveLearnset = sChimcharEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 14, SPECIES_MONFERNO}),
+        .amiePetZone = PET_ZONES_CHIMCHAR,
     },
 
     [SPECIES_MONFERNO] =
@@ -371,6 +378,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .levelUpLearnset = sMonfernoLevelUpLearnset,
         .teachableLearnset = sMonfernoTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_INFERNAPE}),
+        .amiePetZone = PET_ZONES_MONFERNO,
     },
 
     [SPECIES_INFERNAPE] =
@@ -448,6 +456,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // OWE_CHASE_PLAYER_SLOW OWE_IGNORE_PLAYER OWE_FLEE_PLAYER_NORMAL OWE_WATCH_PLAYER_NORMAL OWE_DESPAWN_ON_NOTICE OWE_APPROACH_PLAYER_SLOW
         .levelUpLearnset = sInfernapeLevelUpLearnset,
         .teachableLearnset = sInfernapeTeachableLearnset,
+        .amiePetZone = PET_ZONES_INFERNAPE,
     },
 #endif //P_FAMILY_CHIMCHAR
 
@@ -525,6 +534,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .teachableLearnset = sPiplupTeachableLearnset,
         .eggMoveLearnset = sPiplupEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_PRINPLUP}),
+        .amiePetZone = PET_ZONES_PIPLUP,
     },
 
     [SPECIES_PRINPLUP] =
@@ -605,6 +615,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .levelUpLearnset = sPrinplupLevelUpLearnset,
         .teachableLearnset = sPrinplupTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_EMPOLEON}),
+        .amiePetZone = PET_ZONES_PRINPLUP,
     },
 
     [SPECIES_EMPOLEON] =
@@ -680,6 +691,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // OWE_CHASE_PLAYER_SLOW OWE_IGNORE_PLAYER OWE_FLEE_PLAYER_NORMAL OWE_WATCH_PLAYER_NORMAL OWE_DESPAWN_ON_NOTICE OWE_APPROACH_PLAYER_SLOW
         .levelUpLearnset = sEmpoleonLevelUpLearnset,
         .teachableLearnset = sEmpoleonTeachableLearnset,
+        .amiePetZone = PET_ZONES_EMPOLEON,
     },
 #endif //P_FAMILY_PIPLUP
 
