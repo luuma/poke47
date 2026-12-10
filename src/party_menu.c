@@ -111,6 +111,7 @@ enum {
     MENU_CATALOG_MOWER,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
+    MENU_AMIE,
     MENU_FIELD_MOVES
 };
 
@@ -467,6 +468,7 @@ static void ShiftMoveSlot(struct BoxPokemon *, u8, u8);
 static void BlitBitmapToPartyWindow_LeftColumn(u8, u8, u8, u8, u8, bool8);
 static void BlitBitmapToPartyWindow_RightColumn(u8, u8, u8, u8, u8, bool8);
 static void CursorCb_Summary(u8);
+static void CursorCb_Amie(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
@@ -724,7 +726,7 @@ static bool8 ShowPartyMenu(void)
         {
             sPartyMenuInternal->data[0] = 0;
             gMain.state++;
-            if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG))
+            if (CanUseBoxFromPartyMenu())
                 LoadAmiePartyMenuSprite();
         }
         break;
@@ -1563,8 +1565,9 @@ void Task_HandleChooseMonInput(u8 taskId)
                 RefreshPartyMenu();
                 break;
             }
-            // used elsewhere to amie
-            else if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD)// && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG)
+            // used elsewhere to amie. zero indication of this. lmao
+            /*
+            else if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && AR_ENABLE_AMIE_REFRESH && FlagGet(AR_ENABLE_AMIE_FLAG))
             {
                 u32 species = GetMonData(&gPlayerParty[*slotPtr], MON_DATA_SPECIES_OR_EGG);
                 if (species < SPECIES_TURTWIG || species > SPECIES_EMPOLEON)
@@ -1584,6 +1587,7 @@ void Task_HandleChooseMonInput(u8 taskId)
                     return;
                 }
             }
+            */
             break;
         }
     }
@@ -3069,6 +3073,12 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_MAIL);
         else
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);
+        u32 species = GetMonData(&mons[slotId], MON_DATA_SPECIES_OR_EGG);
+        if (species >= SPECIES_TURTWIG && species <= SPECIES_EMPOLEON)
+        {
+            gSpecialVar_0x8004 = slotId;//    gSpecialVar_0x8004 = *slotPtr;
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_AMIE);
+        }
     }
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
 }
@@ -3218,6 +3228,14 @@ static void CursorCb_Summary(u8 taskId)
 {
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_ShowPokemonSummaryScreen;
+    Task_ClosePartyMenu(taskId);
+}
+
+
+static void CursorCb_Amie(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = CB2_InitAmie;
     Task_ClosePartyMenu(taskId);
 }
 

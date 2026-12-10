@@ -754,9 +754,9 @@ static void SetAmieMonData(u32 *species, u32 *isShiny, u32 *personality)
 {
     gAmieData->partySlot = gSpecialVar_0x8004;
 
-    *species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES_OR_EGG);
-    *isShiny = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_IS_SHINY);
-    *personality = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY);
+    *species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES_OR_EGG);
+    *isShiny = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_IS_SHINY);
+    *personality = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY);
 }
 
 static void CB2_Amie(void)
@@ -1054,7 +1054,7 @@ static void Task_TurnMonAroundWaitFadeIn(u8 taskId)
     {
         CreateMusicEmote();
         StartHappyAnim();
-        PlayCry_ByMode(GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
+        PlayCry_ByMode(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
         gTasks[taskId].func = Task_AmieMain;
     }
 }
@@ -1142,14 +1142,14 @@ static void MoveSpriteFromInput(struct Sprite *sprite, u8 taskId)
 static u8 GetCurrentPettingArea(void)
 {
     u32 i;
-    u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
+    u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES);
     struct Sprite *hand = &gSprites[gAmieData->handSpriteId];
     if (AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].type == PET_TYPE_NONE)// handle no data.
     {
         u32 size;
 
         #if P_GENDER_DIFFERENCES
-        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
+        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
             size = gSpeciesInfo[species].frontPicSizeFemale;
         else
         #endif
@@ -1176,7 +1176,7 @@ static u8 GetCurrentPettingArea(void)
 
 static bool32 IsPokeblockinFeedingZone(void)
 {
-    u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
+    u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES);
     struct Sprite *pokeblock = &gSprites[gAmieData->pokeblockSpriteIds[gAmieData->selectorPos]];
 
     if (AmieRefreshPetZones[gSpeciesInfo[species].amiePetZone][0].type != PET_TYPE_EAT)
@@ -1184,7 +1184,7 @@ static bool32 IsPokeblockinFeedingZone(void)
         u32 size;
 
         #if P_GENDER_DIFFERENCES
-        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
+        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
             size = gSpeciesInfo[species].frontPicSizeFemale;
         else
         #endif
@@ -1231,10 +1231,10 @@ static void CreateHeartSprites(u32 num)
 static void CreateAngrySprite(void)
 {
     u32 size;
-    u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
+    u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES);
 
     #if P_GENDER_DIFFERENCES
-        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
+        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
             size = gSpeciesInfo[species].frontPicSizeFemale;
         else
     #endif
@@ -1250,10 +1250,10 @@ static void CreateAngrySprite(void)
 static void CreateSurprisedEmote(void)
 {
     u32 size;
-    u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
+    u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES);
 
     #if P_GENDER_DIFFERENCES
-        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
+        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
             size = gSpeciesInfo[species].frontPicSizeFemale;
         else
     #endif
@@ -1269,10 +1269,10 @@ static void CreateSurprisedEmote(void)
 static void CreateMusicEmote(void)
 {
     u32 size;
-    u32 species = GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES);
+    u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES);
 
     #if P_GENDER_DIFFERENCES
-        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
+        if (gSpeciesInfo[species].frontPicFemale != NULL && GetGenderFromSpeciesAndPersonality(species, GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY)) == MON_FEMALE)
             size = gSpeciesInfo[species].frontPicSizeFemale;
         else
     #endif
@@ -1583,7 +1583,8 @@ static void AmieHandHandleInput(u8 taskId)
                         {
                             CreateHeartSprites(3);
                             StartHappyAnim();
-                            PlayCry_ByMode(GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
+                            AdjustFriendship(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], FRIENDSHIP_EVENT_AMIE);//2/1/1
+                            PlayCry_ByMode(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
                             TryStopGoopHand();
                             gSprites[gAmieData->handSpriteId].invisible = TRUE;
                             tPetScore = 0;
@@ -1611,7 +1612,7 @@ static void AmieHandHandleInput(u8 taskId)
                         {
                             CreateAngrySprite();
                             StartAngryAnim();
-                            PlayCry_ByMode(GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_FAINT);
+                            PlayCry_ByMode(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_FAINT);
                             gSprites[gAmieData->handSpriteId].invisible = TRUE;
                             tPetScore = 0;
                             tCounter = 0;
@@ -1731,7 +1732,7 @@ static void AmieFeedHandleInput(u8 taskId)
             }
             else
             {
-                struct Pokemon *mon = &gPlayerParty[gAmieData->partySlot];
+                struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gAmieData->partySlot];
                 struct Pokeblock *block = &gSaveBlock1Ptr->pokeblocks[gAmieData->selectorPos + gAmieData->pokeblockListStart];
 
                 FreeSpritePaletteByTag(TAG_PKBL_0 + gAmieData->selectorPos);
@@ -1739,7 +1740,8 @@ static void AmieFeedHandleInput(u8 taskId)
                 CreateHeartSprites(3);
                 gSprites[gAmieData->monSpriteId].y2 = 0;
                 StartHappyAnim();
-                PlayCry_ByMode(GetMonData(&gPlayerParty[gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
+                AdjustFriendship(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], FRIENDSHIP_EVENT_AMIE_FEED);//5/3/2
+                PlayCry_ByMode(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
                 tState = AMIE_TASK_NORMAL;
                 ResetAmieHand();
                 gSprites[gAmieData->handSpriteId].invisible = TRUE;
