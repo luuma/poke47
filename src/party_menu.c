@@ -3074,7 +3074,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         else
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);
         u32 species = GetMonData(&mons[slotId], MON_DATA_SPECIES_OR_EGG);
-        if (species >= SPECIES_TURTWIG && species <= SPECIES_EMPOLEON)
+        if (species >= SPECIES_TURTWIG && species <= SPECIES_EMPOLEON && sPartyMenuInternal->numActions < 7)// hard cap on total things displayed.
         {
             gSpecialVar_0x8004 = slotId;//    gSpecialVar_0x8004 = *slotPtr;
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_AMIE);

@@ -3606,29 +3606,29 @@ const struct {
     {
         .species = SPECIES_THROH,
         .moves = {MOVE_DECORATE, MOVE_KNOCK_OFF, MOVE_CIRCLE_THROW, MOVE_FOLLOW_ME},
-        .level = 36,// 4040 NO ai
+        .level = 35,// 4040 NO ai//nerfed again.
         .dynlevel = 10,
         .item = ITEM_LEFTOVERS,
         .speciesBuddy = SPECIES_SAWK,
-        .levelBuddy = 36,
+        .levelBuddy = 35,// dONt go below 34.
     },
     {
         .species = SPECIES_BRAVIARY,
         .moves = {MOVE_DOUBLE_EDGE, MOVE_BRAVE_BIRD, MOVE_SKY_DROP, MOVE_SUPERPOWER},
-        .level = 40,// 44 35 NO ai
+        .level = 38,// 44 35 NO ai
         .dynlevel = 10,
         .item = ITEM_CLEAR_AMULET,
         .speciesBuddy = SPECIES_PACHIRISU,
-        .levelBuddy = 35,
+        .levelBuddy = 34,//dont go below 33
     },
     {
         .species = SPECIES_LUCARIO,
         .moves = {MOVE_DRAIN_PUNCH, MOVE_ME_FIRST, MOVE_BULK_UP, MOVE_BULLET_PUNCH},
-        .level = 36,// 38 36 NO ai
+        .level = 35,// 38 36 NO ai
         .dynlevel = 10,
         .item = ITEM_CLEAR_AMULET,
         .speciesBuddy = SPECIES_INCINEROAR,
-        .levelBuddy = 35,
+        .levelBuddy = 34,// no dipping below 33
     },
 /// altar 5, CUT, sdef AND satk, saprotroph //ScriptSetTotemBoost must be used lmao. 12-14
     {
@@ -3663,27 +3663,27 @@ const struct {
     {
         .species = SPECIES_KYOGRE,
         .moves = {MOVE_ORIGIN_PULSE, MOVE_ICY_WIND, MOVE_DAZZLING_GLEAM, MOVE_WAVE_CRASH},
-        .level = 52,
+        .level = 50,// i was surprised to find out this wiped me pretty handily at lv52.
         .dynlevel = 10,
         .item = ITEM_COVERT_CLOAK,
     },
     {
         .species = SPECIES_KYUREM,
         .moves = {MOVE_GLACIATE, MOVE_HAZE, MOVE_BREAKING_SWIPE, MOVE_CALM_MIND},
-        .level = 52,
+        .level = 50,
         .item = ITEM_CLEAR_AMULET,
     },
     {
         .species = SPECIES_GUZZLORD,
         .moves = {MOVE_EXPANDING_FORCE, MOVE_PSYCHIC_TERRAIN, MOVE_BRUTAL_SWING, MOVE_BREAKING_SWIPE},
-        .level = 52,
+        .level = 50,
         .dynlevel = 10,
         .item = ITEM_CLEAR_AMULET,
     },
     {
         .species = SPECIES_GROUDON,
         .moves = {MOVE_PRECIPICE_BLADES, MOVE_ROCK_SLIDE, MOVE_EARTH_POWER, MOVE_ERUPTION},
-        .level = 52,
+        .level = 50,
         .dynlevel = 10,
         .item = ITEM_COVERT_CLOAK,
     },

@@ -579,8 +579,8 @@
     },
     {
       "warp_id": "WARP_ID_FLY_ROUTE_110",
-      "x": 22,
-      "y": 40,
+      "x": 11,
+      "y": 69,
       "elevation": 0,
       "dest_map": "MAP_ROUTE110",
       "dest_warp_id": "0"

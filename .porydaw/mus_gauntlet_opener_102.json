@@ -1,6 +1,6 @@
 {
     "view": {
-        "editCursorTick": 14880,
+        "editCursorTick": 0,
         "emptyLanes": [
             {
                 "cc": 255,
@@ -24,11 +24,11 @@
             "voice:5": 128
         },
         "pxPerBeat": 6.861250856166691,
-        "scrollPx": -48,
+        "scrollPx": -121,
         "scrollY": 624.2126958213153,
         "selectedTrack": 5,
         "splitter": [
-            429,
+            438,
             56,
             332
         ],

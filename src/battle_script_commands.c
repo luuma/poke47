@@ -13790,7 +13790,7 @@ void BS_JumpIfPranksterBlocked(void)
 void BS_TryToClearPrimalWeather(void)
 {
     NATIVE_ARGS();
-    bool32 shouldNotClear = FALSE;
+    bool32 shouldNotClear = FlagGet(FLAG_GAUNTLET_CHALLENGE);// EVEN on faint don't clear during challenge.
 
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {

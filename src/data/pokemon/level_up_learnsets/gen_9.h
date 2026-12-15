@@ -12389,7 +12389,7 @@ static const struct LevelUpMove sMandibuzzLevelUpLearnset[] = {
         LEVEL_UP_MOVE(12, MOVE_BONE_RUSH),// could be bone club but would rather more multihits.
         LEVEL_UP_MOVE(15, MOVE_AIR_SLASH),
         LEVEL_UP_MOVE(18, MOVE_TAUNT),
-        LEVEL_UP_MOVE(21, MOVE_SHELTER),
+        LEVEL_UP_MOVE(21, MOVE_SPIKE_CANNON),// shelter looks weird
         LEVEL_UP_MOVE(24, MOVE_STOMPING_TANTRUM),
         LEVEL_UP_MOVE(27, MOVE_FAKE_TEARS),
         LEVEL_UP_MOVE(30, MOVE_TOXIC),
@@ -14579,7 +14579,7 @@ static const struct LevelUpMove sIncineroarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(16, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(19, MOVE_ROAR),
     LEVEL_UP_MOVE(24, MOVE_BITE),
-    LEVEL_UP_MOVE(28, MOVE_SWAGGER),
+    LEVEL_UP_MOVE(28, MOVE_FIRE_PUNCH),//  for trainer battle and for gauntlet island.
     LEVEL_UP_MOVE(33, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(38, MOVE_THRASH),
     LEVEL_UP_MOVE(44, MOVE_FLAMETHROWER),
