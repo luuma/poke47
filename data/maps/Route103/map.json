@@ -27,6 +27,11 @@
       "map": "MAP_INGY_BINGY_ISLAND",
       "offset": 8,
       "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE102",
+      "offset": 22,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -318,6 +323,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route103_EventScript_RouteSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 17,
+      "elevation": 3,
+      "item": "ITEM_REPEL",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM"
     }
   ],
   "region": "REGION_HOENN"

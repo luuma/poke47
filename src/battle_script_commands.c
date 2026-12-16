@@ -7889,6 +7889,9 @@ static void Cmd_transformdataexecution(void)
             else
                 gBattleMons[gBattlerAttacker].pp[i] = 5;
         }
+        // clear illusion
+        if (gBattleStruct->illusion[gBattlerAttacker].state == ILLUSION_ON)
+            gBattleStruct->illusion[gBattlerAttacker].state = ILLUSION_OFF;// quietly override illusion so we don't see it visually transform back into, say, zoroark, or something crazy like that
 
         // update AI knowledge
         RecordAllMoves(gBattlerAttacker);

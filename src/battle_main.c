@@ -4163,21 +4163,47 @@ static void HandleTurnActionSelectionState(void)
         enum BattlerPosition position = GetBattlerPosition(battler);
         switch (gBattleCommunication[battler])
         {
-        case STATE_TURN_START_RECORD: // Recorded battle related action on start of every turn.
-                    if (gBattleMons[battler].volatiles.somethingSpecial)
+        case STATE_TURN_START_RECORD: // Recorded battle related action on start of every turn. Before any of the normal shit, we loop through battlers en masse giving them their randomised selectable moves for the turn
+            if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_RANDOMISER && GetActiveGimmick(battler) != GIMMICK_DYNAMAX && !IsBattlersFirstTurn(battler))
+            {
+                u32 metronomeval = min(gBattleMons[battler].volatiles.metronomeItemCounter, 4);
+                for (u32 i = 0; i < MAX_MON_MOVES; i++)
+                {
+                    u32 j = 0; 
+                    enum Move moveFound = MOVE_METRONOME;
+                    u32 movepp = 0;
+                    do
                     {
-            		enum Move moveFound = MOVE_METRONOME;
-            		do
-            		{
-                	    moveFound = RandomUniform(RNG_METRONOME, 1, MOVES_COUNT -1);// skip move none and move count (breakneck blitz)
-                        } while ( IsBattleMovePhysical(moveFound)  || 
-                     moveFound == gBattleMons[battler].moves[0]
-                      || moveFound == gBattleMons[battler].moves[1]
-                      || moveFound == gBattleMons[battler].moves[2]
-                      || moveFound == gBattleMons[battler].moves[3]);
-                        gBattleMons[battler].pp[gBattleMons[battler].volatiles.somethingSpecialSlot] = GetMovePP(moveFound);// overwrites pp deduction. 
-            	        gBattleMons[battler].moves[gBattleMons[battler].volatiles.somethingSpecialSlot] = moveFound;
-                    }// must go before we determine unusability. this is probably the wrong place
+                        moveFound = RandomUniform(RNG_METRONOME, 1, MOVES_COUNT -1);// skip move none, stop before breakneck blitz
+                        movepp = GetMovePP(moveFound);
+                        j++;
+                    } while (   ((movepp > (45 - (10 * metronomeval)) || movepp < (20 - (5 * metronomeval)) )  && j<200) 
+                            || (GetBattleMoveType(moveFound) != GetBattleMoveType(gBattleMons[battler].moves[i])) 
+                            || moveFound == gBattleMons[battler].moves[0]
+                            || moveFound == gBattleMons[battler].moves[1]
+                            || moveFound == gBattleMons[battler].moves[2]
+                            || moveFound == gBattleMons[battler].moves[3]);
+
+                    gBattleMons[battler].pp[i] = movepp;// overwrites pp deduction. If it wasn't for the fact this provides access to any and every move in the game, this could create infinite stall scenarios.
+                    gBattleMons[battler].moves[i] = moveFound;
+                }
+            }
+            else if (gBattleMons[battler].volatiles.somethingSpecial) // if not already overwritten by magic roulette, do flux move
+            {
+                enum Move moveFound = MOVE_METRONOME;
+                do
+                {
+                    moveFound = RandomUniform(RNG_METRONOME, 1, MOVES_COUNT -1);// skip move none and move count (breakneck blitz)
+                } while ( IsBattleMovePhysical(moveFound)  || 
+                moveFound == gBattleMons[battler].moves[0]
+                || moveFound == gBattleMons[battler].moves[1]
+                || moveFound == gBattleMons[battler].moves[2]
+                || moveFound == gBattleMons[battler].moves[3]);
+                gBattleMons[battler].pp[gBattleMons[battler].volatiles.somethingSpecialSlot] = GetMovePP(moveFound);// overwrites pp deduction. 
+                gBattleMons[battler].moves[gBattleMons[battler].volatiles.somethingSpecialSlot] = moveFound;
+            }
+
+// must go before we determine unusability. turns out this might be correct place. Don't like doing this for all battlers simultaneously though.
 
             RecordedBattle_CopyBattlerMoves(battler);
             gBattleCommunication[battler] = STATE_BEFORE_ACTION_CHOSEN;

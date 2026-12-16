@@ -1182,7 +1182,7 @@
 #define FLAG_ITEM_ROTOM_CATALOG_MOSSDEEP	                 0x465 // tOTOM CATALOG
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_119_CALCIUM                                          0x468 // Unused Flag
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
@@ -1562,8 +1562,8 @@
 #define FLAG_ALTERING_CAVE_ENC                           (SYSTEM_FLAGS + 0xA5) // Unused Flag// 860 + a5 = 2,309 
 #define FLAG_ALTERING_CAVE_ENCOUNTER_OBJECT                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
 #define FLAG_FALSE_MEMORY                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
-#define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
-#define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
+#define FLAG_112_BURN_HEAL                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
+#define FLAG_110_MAX_REV_2                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
 #define FLAG_UNUSED_0x90A                           (SYSTEM_FLAGS + 0xAA) // Unused Flag
 #define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
 #define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag

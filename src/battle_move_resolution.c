@@ -1025,40 +1025,13 @@ static enum CancelerResult CancelerPPDeduction(struct BattleCalcValues *cv)
     }
 
     // For item Metronome, echoed voice
+    if ((cv->move != gLastResultingMoves[cv->battlerAtk] || gBattleStruct->unableToUseMove) && GetBattlerHoldEffect(cv->battlerAtk) != HOLD_EFFECT_RANDOMISER)
+        gBattleMons[cv->battlerAtk].volatiles.metronomeItemCounter = 0;// don't reset if holding it. Moved after pp reduction. This is unlikely to affect jack shit.
 
     if (gBattleMons[cv->battlerAtk].pp[movePosition] > ppToDeduct)
         gBattleMons[cv->battlerAtk].pp[movePosition] -= ppToDeduct;
     else
         gBattleMons[cv->battlerAtk].pp[movePosition] = 0;
-
-    if (GetBattlerHoldEffect(cv->battlerAtk) == HOLD_EFFECT_RANDOMISER && GetActiveGimmick(cv->battlerAtk) != GIMMICK_DYNAMAX)
-    {
-        u32 metronomeval = min(gBattleMons[cv->battlerAtk].volatiles.metronomeItemCounter, 3);
-        for (u32 i = 0; i < MAX_MON_MOVES; i++)
-        {
-            u32 j = 0; 
-            enum Move moveFound = MOVE_METRONOME;
-            u32 movepp = 0;
-            do
-            {
-                moveFound = RandomUniform(RNG_METRONOME, 1, MOVES_COUNT);// skip move none
-                movepp = GetMovePP(moveFound);
-                j++;
-            } while (   ((movepp > (35 - (10 * metronomeval)) || movepp < (15 - (5 * metronomeval)) )  && j<200) 
-                      || (GetBattleMoveType(moveFound) != GetBattleMoveType(gBattleMons[cv->battlerAtk].moves[i])) 
-                      || moveFound == gBattleMons[cv->battlerAtk].moves[0]
-                      || moveFound == gBattleMons[cv->battlerAtk].moves[1]
-                      || moveFound == gBattleMons[cv->battlerAtk].moves[2]
-                      || moveFound == gBattleMons[cv->battlerAtk].moves[3]);
-
-            gBattleMons[gBattlerAttacker].pp[i] = movepp;// overwrites pp deduction. If it wasn't for the fact this provides access to any and every move in the game, this could create infinite stall scenarios.
-            gBattleMons[gBattlerAttacker].moves[i] = moveFound;
-        }
-    }
-    else if (cv->move != gLastResultingMoves[cv->battlerAtk] || gBattleStruct->unableToUseMove)
-        gBattleMons[cv->battlerAtk].volatiles.metronomeItemCounter = 0;// don't reset if holding it. Moved after pp reduction. This is unlikely to affect jack shit.
-// in theory it is similarly plausible to add a move that becomes a random special move every turn. youd just search for it at start of battle, set mimic's thing and run something like this. 
-// Also it's really easy to make this happen at start of turn and the reason I'm not doing that is so it's a banger with fake out/ first imp/ uturn but also especially funny with trick.
 
     gLastMoves[cv->battlerAtk] = gChosenMove;
 
