@@ -21,6 +21,7 @@
 #include "text.h"
 #include "trainer_pokemon_sprites.h"
 #include "trig.h"
+#include "util.h"
 #include "window.h"
 #include "constants/songs.h"
 #include "constants/rgb.h"
@@ -79,6 +80,7 @@ static const u32 gHandCut_Gfx[] = INCBIN_U32("graphics/amie_refresh/hand_cut.4bp
 
 static void CreateAmieSprites(void);
 static void Task_AmieFadeIn(u8 taskId);
+static void Task_AmieFadeIn2(u8 taskId);
 static void Task_AmieMain(u8 taskId);
 static void Task_TurnMonAroundWaitSurprisedEmote(u8 taskId);
 static void Task_TurnMonAroundWaitFadeOut(u8 taskId);
@@ -90,6 +92,7 @@ static void StartBiteAnim(void);
 static void ResetAmieHand(void);
 static void AmieHandHandleInput(u8 taskId);
 static void AmieFeedHandleInput(u8 taskId);
+static void AmieTryClearStatus(u32 status, u8 pal);
 static bool32 IsPokeblockinFeedingZone(void);
 static void DestroySelectorSprite(void);
 static void DestroyPokeblockSprites(u8 taskId);
@@ -750,13 +753,14 @@ void LoadAmiePartyMenuSprite(void)
     CreateSprite(&sSpriteTemplate_Party_Icon, 47, 114, 0);
 }
 
-static void SetAmieMonData(u32 *species, u32 *isShiny, u32 *personality)
+static void SetAmieMonData(u32 *species, u32 *isShiny, u32 *personality, u32 *status)
 {
     gAmieData->partySlot = gSpecialVar_0x8004;
 
     *species = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES_OR_EGG);
     *isShiny = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_IS_SHINY);
     *personality = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_PERSONALITY);
+    *status = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_STATUS);
 }
 
 static void CB2_Amie(void)
@@ -849,10 +853,10 @@ void CB2_InitAmie(void)
         break;
     case 7:
         // Set mon data and create mon sprite
-        u32 species = 0, isShiny = 0, personality = 0;
+        u32 species = 0, isShiny = 0, personality = 0, status = 0;
 
-        SetAmieMonData(&species, &isShiny, &personality);
-        
+        SetAmieMonData(&species, &isShiny, &personality, &status);// Do some shit that also gets its status conditions.
+
         // Create Pokémon sprite
         gAmieData->monSpriteId = CreateMonPicSprite_Affine(species, isShiny, personality, MON_PIC_AFFINE_FRONT, 90, 65, 0, TAG_MON);
         gSprites[gAmieData->monSpriteId].affineAnims = sAffineAnims_Mon;
@@ -864,7 +868,7 @@ void CB2_InitAmie(void)
         StartSpriteAffineAnim(&gSprites[gAmieData->monSpriteId], 0);
 
         // Create Pokémon back sprite
-        if (Random() % 100 < AR_FACE_AWAY_CHANCE)
+        if (Random() % 100 < AR_FACE_AWAY_CHANCE && !(status & STATUS1_ANY))
         {
             gSprites[gAmieData->monSpriteId].invisible = TRUE;
             gAmieData->monBackSpriteId = CreateMonPicSprite_Affine(species, isShiny, personality, MON_PIC_AFFINE_BACK, 90, 92, 0, TAG_MON);
@@ -901,6 +905,33 @@ static void CreateAmieSprites(void)
 }
 
 static void Task_AmieFadeIn(u8 taskId)
+{
+    //Wait for screen to finish fading in
+    if (!gPaletteFade.active)
+    {
+        u32 status = GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_STATUS);
+        if ((status & STATUS1_ANY) && !(gSprites[gAmieData->monSpriteId].invisible))
+        {
+            //u8 pal = gSprites[gAmieData->monSpriteId].oam.paletteNum;// caused me no end of bother. Turns out this is the palette offset and the palette mask used by all blending funcs is this but turned into a bitmask 
+            if (status & STATUS1_PSN_ANY)
+                BeginNormalPaletteFade(1 << (16 + gSprites[gAmieData->monSpriteId].oam.paletteNum), 10,0,8, RGB(20, 0, 20));
+            else if (status & STATUS1_BURN)
+                BeginNormalPaletteFade(1 << (16 + gSprites[gAmieData->monSpriteId].oam.paletteNum), 10,0,8, RGB(20, 0, 0));
+            else if (status & STATUS1_ICY_ANY)
+                BeginNormalPaletteFade(1 << (16 + gSprites[gAmieData->monSpriteId].oam.paletteNum), 10,0,8, RGB(10,10,30));
+            else if (status & STATUS1_PARALYSIS)
+                BeginNormalPaletteFade(1 << (16 + gSprites[gAmieData->monSpriteId].oam.paletteNum), 10,0,8, RGB(20, 20, 0));
+
+            else if (status & STATUS1_SLEEP)
+                BeginNormalPaletteFade(1 << (16 + gSprites[gAmieData->monSpriteId].oam.paletteNum), 10,0,8, RGB(20, 20, 20));
+
+            gTasks[taskId].func = Task_AmieFadeIn2;
+        }
+        gTasks[taskId].func = Task_AmieMain;
+
+    }
+}
+static void Task_AmieFadeIn2(u8 taskId)
 {
     //Wait for screen to finish fading in
     if (!gPaletteFade.active)
@@ -1584,6 +1615,7 @@ static void AmieHandHandleInput(u8 taskId)
                             CreateHeartSprites(3);
                             StartHappyAnim();
                             AdjustFriendship(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], FRIENDSHIP_EVENT_AMIE);//2/1/1
+                            AmieTryClearStatus(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_STATUS), OBJ_PLTT_ID(gSprites[gAmieData->monSpriteId].oam.paletteNum));
                             PlayCry_ByMode(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
                             TryStopGoopHand();
                             gSprites[gAmieData->handSpriteId].invisible = TRUE;
@@ -1701,6 +1733,16 @@ static void AmieHandHandleInput(u8 taskId)
     MoveSpriteFromInput(&gSprites[gAmieData->handSpriteId], taskId);
 }
 
+static void AmieTryClearStatus(u32 status, u8 pal)
+{
+    if (status)
+    {
+        TintPalette_RGB_Copy(OBJ_PLTT_ID(gSprites[gAmieData->monSpriteId].oam.paletteNum), RGB_WHITE);
+        status = STATUS1_NONE;
+        SetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_STATUS, &status);//5/3/2
+    }
+}
+
 static void AmieFeedHandleInput(u8 taskId)
 {
     if (JOY_NEW(EXIT_BUTTON))
@@ -1741,6 +1783,7 @@ static void AmieFeedHandleInput(u8 taskId)
                 gSprites[gAmieData->monSpriteId].y2 = 0;
                 StartHappyAnim();
                 AdjustFriendship(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], FRIENDSHIP_EVENT_AMIE_FEED);//5/3/2
+                AmieTryClearStatus(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_STATUS), OBJ_PLTT_ID(gSprites[gAmieData->monSpriteId].oam.paletteNum));
                 PlayCry_ByMode(GetMonData(&gParties[B_TRAINER_PLAYER][gAmieData->partySlot], MON_DATA_SPECIES), 0, CRY_MODE_GROWL_2);
                 tState = AMIE_TASK_NORMAL;
                 ResetAmieHand();

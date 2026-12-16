@@ -1784,6 +1784,8 @@ extern const u32 gItemIcon_KnellBell[];
 extern const u16 gItemIconPalette_KnellBell[];
 extern const u32 gItemIcon_MagicRoulette[];
 
+extern const u32 gItemIcon_ConductorsBaton[];
+extern const u16 gItemIconPalette_ConductorsBaton[];
 
 extern const u32 gItemIcon_ReturnToFieldArrow[];
 extern const u16 gItemIconPalette_ReturnToFieldArrow[];

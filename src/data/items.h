@@ -16175,8 +16175,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_Leek,
-        .iconPalette = gItemIconPalette_Leek,
+        .iconPic = gItemIcon_ConductorsBaton,
+        .iconPalette = gItemIconPalette_ConductorsBaton,
     },
 };
 

@@ -13,6 +13,10 @@ const u16 gItemIconPalette_WizardCape[] = INCGFX_U16("graphics/items/icon_palett
 
 const u32 gItemIcon_MagicRoulette[] = INCGFX_U32("graphics/items/icons/magic_roulette.png", ".4bpp.smol");
 
+const u32 gItemIcon_ConductorsBaton[] = INCGFX_U32("graphics/items/icons/conductors_baton.png", ".4bpp.smol");
+const u16 gItemIconPalette_ConductorsBaton[] = INCGFX_U16("graphics/items/icon_palettes/conductors_baton.pal", ".gbapal");
+
+
 const u32 gItemIcon_Alembic[] = INCGFX_U32("graphics/items/icons/alembic.png", ".4bpp.smol");
 
 const u32 gItemIcon_SpandexFlares[] = INCGFX_U32("graphics/items/icons/spandex_flares.png", ".4bpp.smol");
