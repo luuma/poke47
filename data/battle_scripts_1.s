@@ -2240,6 +2240,7 @@ BattleScript_CurseStatChange:
 	trymovestatchanges
 	goto BattleScript_MoveEnd
 
+BattleScript_EffectParry::
 BattleScript_EffectProtect::
 BattleScript_EffectEndure::
 	attackcanceler

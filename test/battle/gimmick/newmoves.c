@@ -1222,3 +1222,27 @@ SINGLE_BATTLE_TEST("POKE47: Itchy Pollen")
         EXPECT_EQ(opponent->item, ITEM_NONE);
     }
 }
+
+SINGLE_BATTLE_TEST("POKE47: Parry", s16 damage)
+{
+    enum Move move;
+
+    PARAMETRIZE { move = MOVE_HELPING_HAND; }
+    PARAMETRIZE { move = MOVE_PARRY; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, move); MOVE(opponent, MOVE_DARK_PULSE);}
+    } SCENE {
+        if (move == MOVE_PARRY) {
+            MESSAGE("Wobbuffet used Parry!");
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_PARRY, player);
+        }
+        HP_BAR(player, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(4), results[1].damage);
+    }
+}
+

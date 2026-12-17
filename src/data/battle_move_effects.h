@@ -1978,5 +1978,11 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 5, // TODO: Assign points
     },
+    [EFFECT_PARRY] =
+    {
+        .battleScript = BattleScript_EffectParry,
+        .battleTvScore = 4,
+        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
+    },
 };
 

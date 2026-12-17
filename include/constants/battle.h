@@ -329,6 +329,7 @@ enum VolatileFlags
     F(VOLATILE_SOMETHINGSPECIAL,         somethingSpecial,                (u32, 1)) \
     F(VOLATILE_SOMETHINGSPECIALSLOT,         somethingSpecialSlot,                (u32, 3)) \
     F(VOLATILE_CLEARHOTCOCOAONMOVEEND,         clearhotcocoaonmoveend,                (u32, 1)) \
+    F(VOLATILE_PARRY,         parry,                (u32, 1)) \
 
 /* somethingspecial modes could go in the somethingspecial bool. like idk "pick phys"*/
 /* Use within a macro to get the maximum allowed value for a volatile. Requires _typeMaxValue as input. */

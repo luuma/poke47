@@ -902,6 +902,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_QUIVERINGPALM]				= COMPOUND_STRING("Impossible…!? Could it actually be…!?\nIt's the Quivering Palm technique!\l{B_DEF_NAME_WITH_PREFIX} faints in 3 turns!"),
     [STRINGID_PKMNHOTCOCOA]                       = COMPOUND_STRING("The next move with secondary effects used by {B_ATK_TEAM2} team will get lucky!"),
     [STRINGID_SACRIFICEDMADECOPY]               =  COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} converted its health into a clone!"),
+    [STRINGID_PKMNPARRYINGTHISTURN]               =  COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} parries incoming attacks this turn, weakening them!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
@@ -1076,6 +1077,7 @@ const u16 gProtectLikeUsedStringIds[] =
     [B_MSG_PROTECTED_ITSELF] = STRINGID_PKMNPROTECTEDITSELF2,
     [B_MSG_BRACED_ITSELF]    = STRINGID_PKMNBRACEDITSELF,
     [B_MSG_PROTECTED_TEAM]   = STRINGID_PROTECTEDTEAM,
+    [B_MSG_PARRYING]   = STRINGID_PKMNPARRYINGTHISTURN
 };
 
 const u16 gBrokeProtectionStringIds[] =

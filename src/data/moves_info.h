@@ -24930,6 +24930,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = COMBO_STARTER_FAKE_OUT,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Powder,
-        .validApprenticeMove = TRUE,
     },
+    [MOVE_PARRY] =
+    {
+        .name = COMPOUND_STRING("Parry"),
+        .description = COMPOUND_STRING(
+            "Parries, reducing incoming\n"
+            "attacks by 75% for a turn."),
+        .effect = EFFECT_PARRY,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 4,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .protectMethod = PROTECT_NONE },
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .gravityBanned = TRUE,//protectgrav
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {COMBO_STARTER_HARDEN},
+        .battleAnimScript = gBattleAnimMove_Detect,
+    },
+
 };

@@ -724,6 +724,7 @@ enum StringID
     STRINGID_QUIVERINGPALM,///////////////////
     STRINGID_PKMNHOTCOCOA,///////////////////
     STRINGID_SACRIFICEDMADECOPY,////////////
+    STRINGID_PKMNPARRYINGTHISTURN,////////////
     STRINGID_COUNT
 };
 
@@ -841,6 +842,7 @@ enum ProtectLikeUsedStringID
     B_MSG_PROTECTED_ITSELF,
     B_MSG_BRACED_ITSELF,
     B_MSG_PROTECTED_TEAM,
+    B_MSG_PARRYING,
 };
 
 // gBrokeProtectionStringIds

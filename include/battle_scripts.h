@@ -760,6 +760,7 @@ extern const u8 BattleScript_EffectSnatchAE[];
 extern const u8 BattleScript_EffectMagicCoatAE[];
 extern const u8 BattleScript_Broil[];
 extern const u8 BattleScript_VoltAbsorbTerrainActivates[];
+extern const u8 BattleScript_EffectParry[];
 
 // mine
 

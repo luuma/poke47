@@ -935,11 +935,6 @@ enum __attribute__((packed)) Move
     MOVE_MITOSIS,// Concept: clone yourself at half health im reuniclus fuck yeah.
     MOVE_SEA_GUARDIAN,// Concept: make a phione. Expect to cut some of these but phione passive based.
     MOVE_CRACK_THE_SUSPECT,// Conditional fast roar that confuses: cycle enemy team into spikes a la riolu prankster copycat - but with requirements, and with 45 base speed. puzzle for players to theorycraft round, I hope. Decent midgame utility.
-    MOVE_NULL_FACTOR,
-    MOVE_NULL_FLOOD,
-    MOVE_ITCHY_POLLEN,
-
-
 /// ADDITIONS FOR ALTERED EMERALD
     MOVE_BROIL,// burn maximise def
     MOVE_SHIELD_SLAM,//literally suing nintendo
@@ -962,6 +957,14 @@ enum __attribute__((packed)) Move
 //heavily editeds with no current equivalent
     MOVE_SNATCH_AE,//HOODWINK
     MOVE_MAGIC_COAT_AE,//MAGIC MIRROR
+
+
+///more new shit
+    MOVE_NULL_FACTOR,
+    MOVE_NULL_FLOOD,// cool enough overall.
+    MOVE_ITCHY_POLLEN,//you flinched idiot say goodbye to your item
+    MOVE_PARRY,
+
     MOVES_COUNT,
 
     // Z Moves

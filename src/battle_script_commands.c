@@ -7013,6 +7013,11 @@ static void Cmd_setprotectlike(void)
         gBattleMons[gBattlerAttacker].volatiles.endured = TRUE;
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_BRACED_ITSELF;
     }
+    else if (GetMoveEffect(gCurrentMove) == EFFECT_PARRY)
+    {
+        gProtectStructs[gBattlerAttacker].parry = TRUE;
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PARRYING;
+    }
     else if (GetProtectType(protectMethod) == PROTECT_TYPE_SIDE)
     {
         gProtectStructs[gBattlerAttacker].protected = protectMethod;
