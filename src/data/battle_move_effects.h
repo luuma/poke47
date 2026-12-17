@@ -1983,6 +1983,8 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleScript = BattleScript_EffectParry,
         .battleTvScore = 4,
         .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
+        .encourageEncore = TRUE,
+        .usesProtectCounter = TRUE,
     },
 };
 
