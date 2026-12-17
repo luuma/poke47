@@ -1,6 +1,6 @@
 #include "global.h"
 
-
+#include "diploma.h"
 #include "event_data.h"
 #include "field_specials.h"
 #include "item.h"
@@ -589,6 +589,13 @@ const int GauntletItemsEnd[G_LEN_END] = {
     ITEM_ABILITY_PATCH
 };
 
+void Callnative_ShowGauntletIslandMap(void)
+{
+    SetMainCallback2(CB2_ShowGauntletIslandMap);
+    LockPlayerFieldControls();//waitstate
+}
+
+
 void CallnativeGauntletItemBall(struct ScriptContext *ctx)
 {
    enum ItemPool itemPool = ScriptReadByte(ctx);
@@ -730,7 +737,7 @@ const struct BoonGauntlet BoonList[GB_LENGTH] = {
 [GB_SLEEP_POWDER] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR SLEEP POWDER{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_SLEEP_POWDER,     },
 [GB_ALEMBIC] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} ALEMBIC{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_ALEMBIC,     },
 [GB_LEFTOVERS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} LEFTOVERS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_ITEM,         .special = ITEM_LEFTOVERS,     },
-[GB_STUFF_CHEEKS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR STUFF CHEEKS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_STUFF_CHEEKS,     },
+[GB_STUFF_CHEEKS] =      {         .name =_("{HIGHLIGHT LIGHT_GREEN} TUTOR JUST DESSERTS{CLEAR_TO 150}"),         .altar = TYPE_SAPROTROPH,         .boonType = BOON_TUTOR,         .special = MOVE_JUST_DESSERTS,     },
 
 [GB_AURORA_VEIL] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} TM AURORA VEIL{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_TM,         .special = ITEM_TM_AURORA_VEIL,     },
 [GB_COVERT_CLOAK] =      {         .name =_("{HIGHLIGHT LIGHT_BLUE} COVERT CLOAK{CLEAR_TO 150}"),         .altar = TYPE_NEREID,         .boonType = BOON_ITEM,         .special = ITEM_COVERT_CLOAK,     },

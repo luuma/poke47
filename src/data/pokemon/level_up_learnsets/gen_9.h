@@ -12347,7 +12347,7 @@ static const struct LevelUpMove sBraviaryHisuiLevelUpLearnset[] = {
         LEVEL_UP_MOVE(48, MOVE_SWORDS_DANCE),
         LEVEL_UP_MOVE(51, MOVE_BLIZZARD),
         LEVEL_UP_MOVE(54, MOVE_HYPNOSIS),
-        LEVEL_UP_MOVE(57, MOVE_DOUBLE_EDGE),
+        LEVEL_UP_MOVE(57, MOVE_STORED_POWER),
         LEVEL_UP_MOVE(59, MOVE_HURRICANE),
         LEVEL_UP_END
 };

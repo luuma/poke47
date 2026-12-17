@@ -14,7 +14,6 @@ GauntletIslandSouth_MapScripts_WarpIntoMap:
 	map_script_2 VAR_GAUNTLET_9, 0, GauntletIslandSouth_MapScripts_OnEnterSetup
 	.2byte 0
 
-
 GauntletIslandSouth_MapScripts_OnEnterSetup::
     hideobjectat LOCALID_PLAYER, MAP_GAUNTLET_ISLAND_SOUTH
     setobjectxyperm LOCALID_BOAT, 33, 50
@@ -214,6 +213,19 @@ GauntletIsland_GauntletTIPS:
 
    	.string "It's rare to be blessed by more\n"
    	.string "than 3 different DEITIES at a time.$"
+
+GauntletIslandSouth_MapSignpost::
+	lock
+	message Common_Text_LookCloserAtGauntletIslandMap
+	waitbuttonpress
+	callnative Callnative_ShowGauntletIslandMap
+	waitstate
+	release
+	end
+
+Common_Text_LookCloserAtGauntletIslandMap::
+	.string "{PLAYER} took a closer look at the\n"
+	.string "GAUNTLET ISLAND map.$"
 
 GauntletIsland_south:
    	.string "SOUTH$"

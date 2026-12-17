@@ -25,8 +25,10 @@ static void Task_DiplomaFadeIn(u8);
 static void Task_DiplomaWaitForKeyPress(u8);
 static void Task_DiplomaFadeOut(u8);
 static void DisplayDiplomaText(void);
+static void DisplayGauntletIslandText(void);
 static void InitDiplomaBg(void);
 static void InitDiplomaWindow(void);
+static void InitIslandMapWindow(void);
 static void PrintDiplomaText(u8 *, u8, u8);
 
 EWRAM_DATA static u8 *sDiplomaTilemapPtr = NULL;
@@ -44,8 +46,16 @@ static const u16 sDiplomaPalettes[][16] =
     INCGFX_U16("graphics/diploma/hoenn.pal", ".gbapal"),
 };
 
+
 static const u32 sDiplomaTilemap[] = INCGFX_U32("graphics/diploma/tilemap.bin", ".smolTM");
 static const u32 sDiplomaTiles[] = INCGFX_U32("graphics/diploma/tiles.png", ".4bpp.smol");
+
+static const u32 sMap1Tilemap[] = INCGFX_U32("graphics/diploma/TinyIslandTilemap30x21.bin", ".smolTM");
+static const u32 sMap1Tiles[] = INCGFX_U32("graphics/diploma/TinyIslandTilemap30x21.png", ".4bpp.smol");
+
+static const u16 sMap1Palette[] = INCGFX_U16("graphics/diploma/TinyIsland.pal", ".gbapal");
+
+
 
 void CB2_ShowDiploma(void)
 {
@@ -90,6 +100,52 @@ void CB2_ShowDiploma(void)
     SetMainCallback2(MainCB2);
     CreateTask(Task_DiplomaFadeIn, 0);
 }
+
+void CB2_ShowGauntletIslandMap(void)
+{
+    SetVBlankCallback(NULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0);
+    SetGpuReg(REG_OFFSET_BG3CNT, 0);
+    SetGpuReg(REG_OFFSET_BG2CNT, 0);
+    SetGpuReg(REG_OFFSET_BG1CNT, 0);
+    SetGpuReg(REG_OFFSET_BG0CNT, 0);
+    SetGpuReg(REG_OFFSET_BG3HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG3VOFS, 0);
+    SetGpuReg(REG_OFFSET_BG2HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG2VOFS, 0);
+    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG1VOFS, 0);
+    SetGpuReg(REG_OFFSET_BG0HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG0VOFS, 0);
+    // why doesn't this one use the dma manager either?
+    DmaFill16(3, 0, VRAM, VRAM_SIZE);
+    DmaFill32(3, 0, OAM, OAM_SIZE);
+    DmaFill16(3, 0, PLTT, PLTT_SIZE);
+    ScanlineEffect_Stop();
+    ResetTasks();
+    ResetSpriteData();
+    ResetPaletteFade();
+    FreeAllSpritePalettes();
+    LoadPalette(sMap1Palette, BG_PLTT_ID(0), sizeof(sMap1Palette));
+    sDiplomaTilemapPtr = Alloc(sizeof(sMap1Tiles));
+    InitDiplomaBg();
+    InitIslandMapWindow();
+    ResetTempTileDataBuffers();
+    DecompressAndCopyTileDataToVram(0, &sMap1Tiles, 0, 0, 0);
+    DecompressAndCopyTileDataToVram(0, &sMap1Tilemap, 0, 0, 1);
+    while (FreeTempTileDataBuffersIfPossible())
+        ;
+    DecompressDataWithHeaderWram(sMap1Tilemap, sDiplomaTilemapPtr);
+    CopyBgTilemapBufferToVram(1);
+    //DisplayGauntletIslandText(); writes over itself lol idk how to point the text printer elsewhere.
+    BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    EnableInterrupts(1);
+    SetVBlankCallback(VBlankCB);
+    SetMainCallback2(MainCB2);
+    CreateTask(Task_DiplomaFadeIn, 0);
+}
+
 
 static void MainCB2(void)
 {
@@ -143,6 +199,16 @@ static void DisplayDiplomaText(void)
     CopyWindowToVram(0, COPYWIN_FULL);
 }
 
+static void DisplayGauntletIslandText(void)
+{
+    //SetGpuReg(REG_OFFSET_BG1HOFS, 0);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Gauntlet Island"));
+    PrintDiplomaText(gStringVar4, 0, 1);
+    PutWindowTilemap(0);
+    CopyWindowToVram(0, COPYWIN_FULL);
+}
+
+
 static const struct BgTemplate sDiplomaBgTemplates[2] =
 {
     {
@@ -191,6 +257,29 @@ static const struct WindowTemplate sDiplomaWinTemplates[2] =
     },
     DUMMY_WIN_TEMPLATE,
 };
+
+static const struct WindowTemplate sIslandMapTemplates[2] =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 6,
+        .tilemapTop = 3,
+        .width = 7,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 1,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static void InitIslandMapWindow(void)
+{
+    InitWindows(sIslandMapTemplates);
+    DeactivateAllTextPrinters();
+    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    FillWindowPixelBuffer(0, PIXEL_FILL(0));
+    PutWindowTilemap(0);
+}
 
 static void InitDiplomaWindow(void)
 {
