@@ -5583,7 +5583,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .priority = 2,
         #endif
         .category = DAMAGE_CATEGORY_STATUS,
-        .argument = { .protectMethod = PROTECT_NONE },
+        .argument = { .protectMethod = PROTECT_ENDURE_PARRY },
         .zMove = { .effect = Z_EFFECT_RESET_STATS },
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
@@ -24935,8 +24935,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Parry"),
         .description = COMPOUND_STRING(
-            "Parries, reducing incoming\n"
-            "attacks by 75% for a turn."),
+            "Blocks STATUS. Reduces foes'\n"
+            "attacks 75% for a turn."),
         .effect = EFFECT_PARRY,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -24945,7 +24945,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .target = TARGET_USER,
         .priority = 4,
         .category = DAMAGE_CATEGORY_STATUS,
-        .argument = { .protectMethod = PROTECT_NONE },
+        .argument = { .protectMethod = PROTECT_ENDURE_PARRY },
         .zMove = { .effect = Z_EFFECT_RESET_STATS },
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
