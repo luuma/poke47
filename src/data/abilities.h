@@ -2621,4 +2621,27 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Boosts speed by % lost HP."),
         .aiRating = 6,
     },
+
+    [ABILITY_WING_COMMANDER] =
+    {
+        .name = _("Wing Commander"),
+        .description = COMPOUND_STRING("Commands from Mantine."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
+    [ABILITY_WINGMANNED] =
+    {
+        .name = _("Wingmanned"),
+        .description = COMPOUND_STRING("Remoraid fires if hit."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
 };

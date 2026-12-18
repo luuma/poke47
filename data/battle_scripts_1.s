@@ -1228,6 +1228,18 @@ BattleScript_MoveEffectOverwriteAbility::
 	tryendneutralizinggas
 	return
 
+BattleScript_WingmannedOverwriteAbility::
+	copybyte gBattlerAbility, gBattlerTarget
+	call BattleScript_AbilityPopUpOverwriteThenNormal
+	recordability BS_TARGET
+	printstring STRINGID_PKMNACQUIREDABILITYATKER
+	waitmessage B_WAIT_TIME_LONG
+	trytoclearprimalweather
+	tryrevertweatherform
+	flushtextbox
+	tryendneutralizinggas
+	return
+
 BattleScript_EffectPowerSplit::
 	attackcanceler
 	averagestats STAT_ATK
