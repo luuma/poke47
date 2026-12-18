@@ -72,7 +72,7 @@ static void UpdatePerDay(struct Time *localTime)
         DailyResetApricornTrees();
         ResetLilycoveLadyForRecordMix();
         *days = localTime->days;
-        assertf(FALSE, "daysSince = %d", daysSince);
+        //assertf(FALSE, "daysSince = %d", daysSince);
     }
 }
 

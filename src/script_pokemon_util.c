@@ -766,7 +766,7 @@ void scr_spiritombbagcheck(struct ScriptContext *ctx)
     struct ItemSlot tempItem = BagPocket_GetSlotData(&gBagPockets[GetItemPocket(ITEM_ODD_KEYSTONE)], 5);// 5 because it's zero indexed.
     if (tempItem.itemId == ITEM_ODD_KEYSTONE)
     {
-        assertf(FALSE, "BINGO");
+        //assertf(FALSE, "BINGO");
         gSpecialVar_Result = TRUE;
         return;
     }

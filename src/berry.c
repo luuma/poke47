@@ -3212,7 +3212,7 @@ static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
         tree->moistureLevel = bonus % 10;
     }
     bonus /= 10;
-    assertf(FALSE, "BONUS=%d",bonus);
+    //assertf(FALSE, "BONUS=%d",bonus);
     if (bonus + tree->berryYield > GetBerryInfo(tree->berry)->maxYield)
         tree->berryYield = GetBerryInfo(tree->berry)->maxYield;
     else

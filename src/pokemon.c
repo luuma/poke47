@@ -7306,7 +7306,7 @@ enum Species GetSpeciesLowestPreEvolution(enum Species species)//unused. who car
     } while (i != loopPoint);
     if (i == SPECIES_NONE)
         return SPECIES_NONE;
-    assertf(FALSE, "here, %d", i)
+    //assertf(FALSE, "here, %d", i)
     do
     {
         if (!IsSpeciesEnabled(j))

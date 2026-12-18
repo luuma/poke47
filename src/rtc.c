@@ -420,9 +420,9 @@ void RtcAddElapsedTimeToFakeRTC(void)
     {
         RealRTC_CalcTimeDifference(&diff, &sRtcreal, &gSaveBlock3Ptr->LastSavedTime);// real minus prev gives diff. We ignore month
         FakeRtc_AdvanceTimeBy(diff.days, diff.hours, diff.minutes, diff.seconds);
-        assertf(FALSE, "advanced secs %d", diff.seconds);
-        assertf(FALSE, "advanced mins %d", diff.minutes);
-        assertf(FALSE, "advanced days %d", diff.days);// Advac
+        //assertf(FALSE, "advanced secs %d", diff.seconds);
+        //assertf(FALSE, "advanced mins %d", diff.minutes);
+        //assertf(FALSE, "advanced days %d", diff.days);// Advac
     }
 }
 
