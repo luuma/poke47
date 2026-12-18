@@ -364,6 +364,8 @@ enum __attribute__((packed)) Ability
     ABILITY_LIFELINK,// Umbreon gliscor. heal 1/3 on KO or 1/2 if night time. to be tuned.
     ABILITY_GOURMAND,//lickitung sig
     ABILITY_SUGAR_RUSH,//mesprit currently
+    ABILITY_WING_COMMANDER,
+    ABILITY_WINGMANNED,
     ABILITIES_COUNT,
 };
 

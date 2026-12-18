@@ -4042,26 +4042,58 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
-        case ABILITY_GOURMAND:
+        case ABILITY_WINGMANNED:
             if (IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(battler)
-&& !gSpecialStatuses[gBattlerTarget].dancerUsedMove
-&& !gBattleStruct->unableToUseMove)
-    {
-        gSpecialStatuses[gBattlerAbility].backUpTarget = gBattleStruct->moveTarget[gBattlerAttacker] + 1;
-        gEffectBattler = gBattlerAbility = battler;
-        // Set the target to the original attacker
-        gBattlerTarget = gBattlerAttacker;
+            && IsBattlerAlive(GetPartnerBattler(battler))
+            && gBattleMons[GetPartnerBattler(battler)].moves[0] != MOVE_NONE
+            && gBattleStruct->battlerState[GetPartnerBattler(battler)].commandingDondozo == TRUE
+            && !gSpecialStatuses[gBattlerTarget].dancerUsedMove
+            && !gBattleStruct->unableToUseMove)
+            {
+                partner = GetPartnerBattler(battler);
+                u32 i = 0, j=0;
+                do {
+                    j=Random() % 4;
+                    if (gBattleMons[partner].pp[j]!=0)// reduce pp, ignorig e.g pressure because cba.
+                    {
+                        gCalledMove = gBattleMons[partner].moves[j];
+                        gBattleMons[partner].pp[j] = gBattleMons[partner].pp[j] -1;
+                        if (MOVE_IS_PERMANENT(partner, j))
+                        {
+                            BtlController_EmitSetMonData(
+                                partner,
+                                B_COMM_TO_CONTROLLER,
+                                REQUEST_PPMOVE1_BATTLE + j,
+                                0,
+                                sizeof(gBattleMons[partner].pp[j]),
+                                &gBattleMons[partner].pp[j]);
+                            MarkBattlerForControllerExec(partner);
+                        }
+                    }
+                    else 
+                    {
+                        gCalledMove = MOVE_NONE;
+                    }
+                    i++;
+                }
+                while (gCalledMove == MOVE_NONE && i<20);// pull moves until 20 tries 
+                if (gCalledMove != MOVE_NONE)
+                {
+                    gSpecialStatuses[battler].backUpTarget = gBattleStruct->moveTarget[gBattlerAttacker] + 1;
+                    
+                    // Set the target to the original attacker
+                    gBattlerTarget = gBattlerAttacker;
 
-        // set the attacker to the affected target.
-        gBattlerAttacker = gBattlerAbility;
-        gCalledMove = MOVE_LICK;
-        gLastUsedAbility = ABILITY_GOURMAND;
-        RecordAbilityBattle(gBattlerAttacker, ABILITY_GOURMAND);
-        gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // this is leveraged to mean "bonus action is spent".
+                    // set the attacker to the affected target.
+                    gBattlerAttacker = gEffectBattler = gBattlerAbility = battler;
 
-        BattleScriptCall(BattleScript_DancerActivates);
-                effect++;
+                    gLastUsedAbility = ABILITY_WINGMANNED;
+                    RecordAbilityBattle(gBattlerAttacker, ABILITY_WINGMANNED);
+                    gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // this is leveraged to mean "bonus action is spent".
+                    BattleScriptCall(BattleScript_DancerActivates);
+                    effect++;
+                }
             }
             break;
 
@@ -5050,6 +5082,46 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_WING_COMMANDER:
+            if (IsBattlerAlive(partner)
+             && !HasPartnerTrainer(battler)
+             && gBattleStruct->battlerState[partner].commanderSpecies == SPECIES_NONE
+             && gBattleMons[partner].species == SPECIES_MANTINE
+             && (gChosenActionByBattler[battler] != B_ACTION_SWITCH || HasBattlerActedThisTurn(battler))
+             && (gChosenActionByBattler[partner] != B_ACTION_SWITCH || HasBattlerActedThisTurn(partner))
+             && GET_BASE_SPECIES_ID(GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES)) == SPECIES_REMORAID)
+            {
+                gEffectBattler = partner;
+                PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, partner, gBattlerPartyIndexes[partner]);
+                gBattleStruct->battlerState[battler].commandingDondozo = TRUE;
+                gBattleStruct->battlerState[partner].commanderSpecies = gBattleMons[battler].species;
+                gBattleMons[battler].volatiles.semiInvulnerable = STATE_COMMANDER;
+                if ((gBattleStruct->gimmick.toActivate & (1u << battler)) && gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
+                    gBattleStruct->gimmick.toActivate &= ~(1u << battler);
+                if (gBattleMons[battler].volatiles.confusionTurns > 0 && !gBattleMons[battler].volatiles.infiniteConfusion)
+                    gBattleMons[battler].volatiles.confusionTurns--;
+                BtlController_EmitSpriteInvisibility(battler, B_COMM_TO_CONTROLLER, TRUE);
+                MarkBattlerForControllerExec(battler);
+                SetStatChange(partner, STAT_DEF, 2);
+                SetStatChange(partner, STAT_SPDEF, 2);
+                SetStatChange(partner, STAT_SPEED, 2);
+                if (GetBattlerHoldEffectIgnoreAbility(partner) == HOLD_EFFECT_ABILITY_SHIELD)
+                {
+                    RecordItemEffectBattle(partner, HOLD_EFFECT_ABILITY_SHIELD);
+                    BattleScriptCall(BattleScript_CommanderActivates);
+                    effect++;
+                    break;
+                }
+
+                RemoveAbilityFlags(partner);
+                gLastUsedAbility = gBattleMons[partner].ability;
+                gBattleMons[partner].ability = gBattleMons[partner].volatiles.overwrittenAbility = ABILITY_WINGMANNED;
+                BattleScriptCall(BattleScript_WingmannedOverwriteAbility);
+                BattleScriptCall(BattleScript_CommanderActivates);
+                effect++;
+            }
+            break;
+
         case ABILITY_HOSPITALITY:
             if (shouldAbilityTrigger
              && IsDoubleBattle()

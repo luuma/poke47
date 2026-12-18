@@ -195,22 +195,23 @@ static const struct {
     u8 location;
 } sPokeOutbreakSpeciesList[] = {
     {
-        .species = SPECIES_LICKITUNG,
-        .moves = {MOVE_LICK},
+        .species = SPECIES_POOCHYENA,
+        .moves = {MOVE_POUND},
         .level = 3,
         .location = MAP_NUM(MAP_ROUTE101)
     },
     {
-        .species = SPECIES_HOPPIP,
-        .moves = {MOVE_SAFEGUARD, MOVE_TAIL_WHIP, MOVE_POISON_POWDER},
+        .species = SPECIES_LOTAD,
+        .moves = {MOVE_ASTONISH},
         .level = 4,
-        .location = MAP_NUM(MAP_ROUTE102)
+        .location = MAP_NUM(MAP_ROUTE103)
     },
     {
         .species = SPECIES_RALTS,
         .moves = {MOVE_GROWL, MOVE_GRAVITY, MOVE_DOUBLE_TEAM},
         .level = 4,
-        .location = MAP_NUM(MAP_ROUTE103)
+        .location = MAP_NUM(MAP_ROUTE102) 
+
     },
     {
         .species = SPECIES_PARAS,
@@ -243,8 +244,8 @@ static const struct {
         .location = MAP_NUM(MAP_ROUTE108),
     },
     {
-        .species = SPECIES_REMORAID,
-        .moves = {MOVE_BUBBLE_BEAM, MOVE_AURORA_BEAM, MOVE_LOCK_ON, MOVE_LASER_FOCUS},
+        .species = SPECIES_CARVANHA,
+        .moves = {MOVE_BITE, MOVE_AQUA_JET, MOVE_SCARY_FACE, MOVE_RAGE},
         .level = 25,
         .location = MAP_NUM(MAP_ROUTE109),
     },
@@ -496,7 +497,7 @@ static const struct {
 // legendaries
 // ekans ponta, dodo, staryu, tauros, 
 // sentret hoothoot chinchou natu, mareep, sunkern, yanma, murkrow, GLIGAR, qwilf, teddiursa, houndour, stantler, miltank,
-// poochyena, lotad, seedot, taillow, slakoth, makuhita, skitty, meditite, electrike, plusle, minun, carv, spinda, zangoos, seviper, solrock, lunatone, barboach, duskull tropius chingling absol, relicanth, luvdisc, 
+// poochyena, lotad, seedot, taillow, slakoth, makuhita, skitty, meditite, electrike, plusle, minun, spinda, zangoos, seviper, solrock, lunatone, barboach, duskull tropius chingling absol, relicanth, luvdisc, 
 // reaper cloth protector magmarizer electirizer
 
 

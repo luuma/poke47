@@ -10734,7 +10734,7 @@
               {
                 "min_level": 38,
                 "max_level": 38,
-                "species": "SPECIES_LOUDRED"
+                "species": "SPECIES_LICKITUNG"
               },
               {
                 "min_level": 42,
@@ -10752,8 +10752,8 @@
                 "species": "SPECIES_LEDYBA"
               },
               {
-                "min_level": 44,
-                "max_level": 44,
+                "min_level": 42,
+                "max_level": 42,
                 "species": "SPECIES_LOUDRED"
               },
               {
@@ -39739,7 +39739,7 @@
               {
                 "min_level": 20,
                 "max_level": 30,
-                "species": "SPECIES_GOLDEEN"
+                "species": "SPECIES_REMORAID"
               },
               {
                 "min_level": 20,
@@ -39754,7 +39754,7 @@
               {
                 "min_level": 30,
                 "max_level": 35,
-                "species": "SPECIES_GOLDEEN"
+                "species": "SPECIES_REMORAID"
               },
               {
                 "min_level": 30,
@@ -39818,7 +39818,7 @@
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_MAGIKARP"
+                "species": "SPECIES_REMORAID"
               },
               {
                 "min_level": 20,
@@ -39828,7 +39828,7 @@
               {
                 "min_level": 20,
                 "max_level": 30,
-                "species": "SPECIES_GOLDEEN"
+                "species": "SPECIES_REMORAID"
               },
               {
                 "min_level": 20,
@@ -39843,7 +39843,7 @@
               {
                 "min_level": 30,
                 "max_level": 35,
-                "species": "SPECIES_GOLDEEN"
+                "species": "SPECIES_OCTILLERY"
               },
               {
                 "min_level": 30,

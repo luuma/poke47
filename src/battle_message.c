@@ -903,6 +903,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNHOTCOCOA]                       = COMPOUND_STRING("The next move with secondary effects used by {B_ATK_TEAM2} team will get lucky!"),
     [STRINGID_SACRIFICEDMADECOPY]               =  COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} converted its health into a clone!"),
     [STRINGID_PKMNPARRYINGTHISTURN]               =  COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} parries incoming attacks this turn, weakening them!"),
+    [STRINGID_PKMNACQUIREDABILITYATKER]                  = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} acquired {B_SCR_ABILITY}!"),
+
 };
 
 const u16 gTrainerUsedItemStringIds[] =
