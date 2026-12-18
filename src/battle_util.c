@@ -4042,6 +4042,29 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_GOURMAND:
+            if (IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
+             && IsBattlerAlive(battler)
+&& !gSpecialStatuses[gBattlerTarget].dancerUsedMove
+&& !gBattleStruct->unableToUseMove)
+    {
+        gSpecialStatuses[gBattlerAbility].backUpTarget = gBattleStruct->moveTarget[gBattlerAttacker] + 1;
+        gEffectBattler = gBattlerAbility = battler;
+        // Set the target to the original attacker
+        gBattlerTarget = gBattlerAttacker;
+
+        // set the attacker to the affected target.
+        gBattlerAttacker = gBattlerAbility;
+        gCalledMove = MOVE_LICK;
+        gLastUsedAbility = ABILITY_GOURMAND;
+        RecordAbilityBattle(gBattlerAttacker, ABILITY_GOURMAND);
+        gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // this is leveraged to mean "bonus action is spent".
+
+        BattleScriptCall(BattleScript_DancerActivates);
+                effect++;
+            }
+            break;
+
         case ABILITY_SLOW_START:
             if (gBattleMons[battler].volatiles.slowStartTimer != 0)
                 break;
@@ -4579,6 +4602,30 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;// could make it target just struck foes. 
             }
             break;
+
+        case ABILITY_GOURMAND:
+            if (IsBattlerAlive(gBattlerTarget)
+&& !gBattleStruct->unableToUseMove
+&& !gSpecialStatuses[gBattlerAttacker].dancerUsedMove
+&& GetMoveCategory(gCurrentMove) == DAMAGE_CATEGORY_STATUS)
+    {
+        gSpecialStatuses[gBattlerAttacker].backUpTarget = gBattleStruct->moveTarget[gBattlerAttacker] + 1;
+        gEffectBattler = gBattlerAttacker = battler;
+        if (gBattlerAttacker == gBattlerTarget)// if targeting self
+        {
+            gBattlerTarget++;
+            gBattlerTarget = gBattlerTarget % 4;// target foe opposite
+        }
+        gCalledMove = MOVE_LICK;
+        gLastUsedAbility = ABILITY_GOURMAND;
+        RecordAbilityBattle(gBattlerAttacker, ABILITY_GOURMAND);
+        gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // this is leveraged to mean "bonus action is spent".
+
+        BattleScriptCall(BattleScript_DancerActivates);
+                effect++;
+            }
+            break;
+
 
         case ABILITY_STATIC_TOUCH:
             if (IsBattlerAlive(gBattlerTarget)
@@ -6263,6 +6310,7 @@ enum ProtectType GetProtectType(enum ProtectMethod method)
     case PROTECT_OBSTRUCT:
     case PROTECT_SILK_TRAP:
     case PROTECT_MAX_GUARD:
+    case PROTECT_ENDURE_PARRY:
         return PROTECT_TYPE_SINGLE;
     case PROTECT_WIDE_GUARD:
     case PROTECT_QUICK_GUARD:

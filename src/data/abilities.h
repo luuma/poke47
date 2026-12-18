@@ -2611,7 +2611,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_GOURMAND] =
     {
         .name = _("Gourmand"),
-        .description = COMPOUND_STRING("Licks when using status."),
-        .aiRating = 7,
+        .description = COMPOUND_STRING("Licks if hurt/using status."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_SUGAR_RUSH] =
+    {
+        .name = _("Sugar Rush"),
+        .description = COMPOUND_STRING("Boosts speed by % lost HP."),
+        .aiRating = 6,
     },
 };
