@@ -2752,6 +2752,9 @@ static enum MoveEndResult MoveEndAbilitiesAttacker(struct BattleCalcValues *cv)
 
 static enum MoveEndResult MoveEndQueueDancer(struct BattleCalcValues *cv)
 {
+    if (cv->abilities[cv->battlerDef] == ABILITY_WINGMANNED && IsBattlerTurnDamaged(cv->battlerDef, EXCLUDING_SUBSTITUTES))
+        gBattleMons[cv->battlerDef].volatiles.activateDancer = TRUE;
+
     if ((!IsDanceMove(cv->move) && !IsSoundMove(cv->move))
      || IsBattlerUnaffectedByMove(cv->battlerDef)
      || gBattleStruct->unableToUseMove
@@ -4428,8 +4431,17 @@ static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
 static enum MoveEndResult MoveEndDancer(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+    if (cv->abilities[cv->battlerDef] == ABILITY_WINGMANNED)
+        if (AbilityBattleEffects(ABILITYEFFECT_DANCER, cv->battlerDef, ABILITY_WINGMANNED, 0, TRUE))
+            result = MOVEEND_RESULT_RUN_SCRIPT;
 
-    if (AbilityBattleEffects(ABILITYEFFECT_DANCER, cv->battlerAtk, ABILITY_DANCER, cv->move, TRUE)|| AbilityBattleEffects(ABILITYEFFECT_DANCER, cv->battlerAtk, ABILITY_PARROT, cv->move, TRUE))
+    if (cv->abilities[cv->battlerAtk] == ABILITY_GOURMAND)
+        if (AbilityBattleEffects(ABILITYEFFECT_DANCER, cv->battlerAtk, ABILITY_GOURMAND, 0, TRUE))
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+
+
+    if (AbilityBattleEffects(ABILITYEFFECT_DANCER, cv->battlerAtk, ABILITY_DANCER, cv->move, TRUE)
+     || AbilityBattleEffects(ABILITYEFFECT_DANCER, cv->battlerAtk, ABILITY_PARROT, cv->move, TRUE))
         result = MOVEEND_RESULT_RUN_SCRIPT;
 
     gBattleScripting.moveendState++;

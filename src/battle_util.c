@@ -4042,61 +4042,6 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
-        case ABILITY_WINGMANNED:
-            if (IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
-             && IsBattlerAlive(battler)
-            && IsBattlerAlive(GetPartnerBattler(battler))
-            && gBattleMons[GetPartnerBattler(battler)].moves[0] != MOVE_NONE
-            && gBattleStruct->battlerState[GetPartnerBattler(battler)].commandingDondozo == TRUE
-            && !gSpecialStatuses[gBattlerTarget].dancerUsedMove
-            && !gBattleStruct->unableToUseMove)
-            {
-                partner = GetPartnerBattler(battler);
-                u32 i = 0, j=0;
-                do {
-                    j=Random() % 4;
-                    if (gBattleMons[partner].pp[j]!=0)// reduce pp, ignorig e.g pressure because cba.
-                    {
-                        gCalledMove = gBattleMons[partner].moves[j];
-                        gBattleMons[partner].pp[j] = gBattleMons[partner].pp[j] -1;
-                        if (MOVE_IS_PERMANENT(partner, j))
-                        {
-                            BtlController_EmitSetMonData(
-                                partner,
-                                B_COMM_TO_CONTROLLER,
-                                REQUEST_PPMOVE1_BATTLE + j,
-                                0,
-                                sizeof(gBattleMons[partner].pp[j]),
-                                &gBattleMons[partner].pp[j]);
-                            MarkBattlerForControllerExec(partner);
-                        }
-                    }
-                    else 
-                    {
-                        gCalledMove = MOVE_NONE;
-                    }
-                    i++;
-                }
-                while (gCalledMove == MOVE_NONE && i<20);// pull moves until 20 tries 
-                if (gCalledMove != MOVE_NONE)
-                {
-                    gSpecialStatuses[battler].backUpTarget = gBattleStruct->moveTarget[gBattlerAttacker] + 1;
-                    
-                    // Set the target to the original attacker
-                    gBattlerTarget = gBattlerAttacker;
-
-                    // set the attacker to the affected target.
-                    gBattlerAttacker = gEffectBattler = gBattlerAbility = battler;
-
-                    gLastUsedAbility = ABILITY_WINGMANNED;
-                    RecordAbilityBattle(gBattlerAttacker, ABILITY_WINGMANNED);
-                    gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // this is leveraged to mean "bonus action is spent".
-                    BattleScriptCall(BattleScript_DancerActivates);
-                    effect++;
-                }
-            }
-            break;
-
         case ABILITY_SLOW_START:
             if (gBattleMons[battler].volatiles.slowStartTimer != 0)
                 break;
@@ -4635,29 +4580,6 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
 
-        case ABILITY_GOURMAND:
-            if (IsBattlerAlive(gBattlerTarget)
-&& !gBattleStruct->unableToUseMove
-&& !gSpecialStatuses[gBattlerAttacker].dancerUsedMove
-&& GetMoveCategory(gCurrentMove) == DAMAGE_CATEGORY_STATUS)
-    {
-        gSpecialStatuses[gBattlerAttacker].backUpTarget = gBattleStruct->moveTarget[gBattlerAttacker] + 1;
-        gEffectBattler = gBattlerAttacker = battler;
-        if (gBattlerAttacker == gBattlerTarget)// if targeting self
-        {
-            gBattlerTarget++;
-            gBattlerTarget = gBattlerTarget % 4;// target foe opposite
-        }
-        gCalledMove = MOVE_LICK;
-        gLastUsedAbility = ABILITY_GOURMAND;
-        RecordAbilityBattle(gBattlerAttacker, ABILITY_GOURMAND);
-        gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // this is leveraged to mean "bonus action is spent".
-
-        BattleScriptCall(BattleScript_DancerActivates);
-                effect++;
-            }
-            break;
-
 
         case ABILITY_STATIC_TOUCH:
             if (IsBattlerAlive(gBattlerTarget)
@@ -4786,8 +4708,92 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         }
         break;
-    case ABILITYEFFECT_DANCER:
-        return TryDancer();
+    case ABILITYEFFECT_DANCER:// activateDancer is here used to mean "queued to proc a move at moveend".  
+// This is necessary so that moves can fire off after all other effects of the previous attack have fully resolved.
+// me whiteknighting for cannonade remoraid
+        switch (ability)
+        {
+        case ABILITY_WINGMANNED:
+            if (gBattleMons[battler].volatiles.activateDancer
+             && IsBattlerAlive(battler)
+            && IsBattlerAlive(GetPartnerBattler(battler))
+            && gBattleMons[GetPartnerBattler(battler)].moves[0] != MOVE_NONE
+            && gBattleStruct->battlerState[GetPartnerBattler(battler)].commandingDondozo == TRUE)
+            {
+                partner = GetPartnerBattler(battler);
+                u32 i = 0, j=0;
+                do {
+                    j=Random() % 4;
+                    if (gBattleMons[partner].pp[j]!=0)// reduce pp, ignorig e.g pressure because cba.
+                    {
+                        gCalledMove = gBattleMons[partner].moves[j];
+                        gBattleMons[partner].pp[j] = gBattleMons[partner].pp[j] -1;
+                        if (MOVE_IS_PERMANENT(partner, j))
+                        {
+                            BtlController_EmitSetMonData(
+                                partner,
+                                B_COMM_TO_CONTROLLER,
+                                REQUEST_PPMOVE1_BATTLE + j,
+                                0,
+                                sizeof(gBattleMons[partner].pp[j]),
+                                &gBattleMons[partner].pp[j]);
+                            MarkBattlerForControllerExec(partner);
+                        }
+                    }
+                    else 
+                    {
+                        gCalledMove = MOVE_NONE;
+                    }
+                    i++;
+                }
+                while (gCalledMove == MOVE_NONE && i<20);// pull moves until 20 tries 
+                if (gCalledMove != MOVE_NONE)
+                {
+                    // tests: doesn't get damaged post usign moves, does popup with mantine gained wingmanned, still has rocky helmet, etc
+                    // Set the target to the original attacker
+                    gBattlerTarget = gBattlerAttacker;
+
+                    // set the attacker to the affected target.
+                    gBattlerAttacker = gEffectBattler = gBattlerAbility = battler;
+                    gSpecialStatuses[battler].backUpTarget = gBattleStruct->moveTarget[battler] + 1;
+                    gBattleMons[battler].volatiles.activateDancer = FALSE;
+
+                    gLastUsedAbility = ABILITY_WINGMANNED;
+                    RecordAbilityBattle(gBattlerAttacker, ABILITY_WINGMANNED);
+                    BattleScriptExecute(BattleScript_DancerActivates);
+                    return TRUE;
+                }
+            }
+            break;
+        case ABILITY_GOURMAND:
+            if (IsBattlerAlive(gBattlerTarget)
+            && !gBattleStruct->unableToUseMove
+            && !gSpecialStatuses[battler].dancerUsedMove
+            && GetMoveCategory(gCurrentMove) == DAMAGE_CATEGORY_STATUS)
+            {
+                gSpecialStatuses[battler].backUpTarget = gBattleStruct->moveTarget[battler] + 1;
+                gEffectBattler = gBattlerAttacker = battler;
+                if (gBattlerAttacker == gBattlerTarget)// if targeting self
+                {
+                    gBattlerTarget++;
+                    gBattlerTarget = gBattlerTarget % 4;// target foe opposite
+                }
+                gCalledMove = MOVE_LICK;
+                gLastUsedAbility = ABILITY_GOURMAND;
+                RecordAbilityBattle(gBattlerAttacker, ABILITY_GOURMAND);
+                gSpecialStatuses[gBattlerAttacker].dancerUsedMove = TRUE; // used wrong but fuckiit.
+
+                BattleScriptCall(BattleScript_DancerActivates);
+                effect++;
+            }
+            break;
+
+
+        case ABILITY_DANCER:
+        case ABILITY_PARROT:
+        default:
+            return TryDancer();
+        }
     case ABILITYEFFECT_MOVE_END_FOES_FAINTED:
         switch (ability)
         {
